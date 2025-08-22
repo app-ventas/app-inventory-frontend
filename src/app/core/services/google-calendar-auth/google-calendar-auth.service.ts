@@ -18,7 +18,7 @@ export interface AuthTokenData {
 export class GoogleCalendarAuthService {
 
     private readonly clientId = environment.googleAuth.clientId;
-    private readonly clientSecret = environment.googleAuth.clientSecret;
+    private readonly clientSecret = "environment.googleAuth.clientSecret";
     private readonly redirectUri = environment.googleAuth.redirectUri;
     private readonly scope = environment.googleAuth.scope;
 
