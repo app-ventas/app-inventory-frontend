@@ -1,0 +1,14 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Mis Turnos</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <!--Table Sort Header-->
+  <app-sort-table id="shiftSalesTable" [sortHeaders]="sortHeaders" [sortState]="sortState" [dataList]="sales"
+    noDataText="No hay registro de turnos registarados">
+  </app-sort-table>
+
+</ion-content>

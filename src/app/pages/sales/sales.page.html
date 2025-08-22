@@ -1,0 +1,360 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-label class="ion-align-self-center margin-left-1 margin-right-1">
+        Fecha de Venta:
+      </ion-label>
+      <ion-datetime-button datetime="sale-datetime"></ion-datetime-button>
+    </ion-buttons>
+
+    <ion-buttons slot="end">
+
+      <!-- Cliente seleccionado o default -->
+      <div class="border-client-div" [style.paddingTop]="clientSelected?.phone ? '0.5rem' : '1rem'"
+        (click)="goToTab(2)">
+        <div>
+          {{ clientSelected ? clientSelected.name: 'Seleccionar Cliente' }}
+        </div>
+
+        <div class="margin-left-1" *ngIf="clientSelected?.phone">
+          <strong>Celular</strong> {{ clientSelected?.phone }}
+        </div>
+
+        <div class="close-client-selected" [style.marginTop]="clientSelected?.phone ? '-3.5rem' : '-2rem'">
+          <ion-icon name="create-outline"></ion-icon>
+        </div>
+      </div>
+
+      <!-- Selector de Turno -->
+      <ion-button (click)="onOpenShift()" fill="clear">
+        <ion-badge color="medium" class="badge-shift">
+          <ng-container *ngIf="activeEmployeeShift; else sinTurno">
+            {{ activeEmployeeShift.shift?.name }} <br />
+            {{ activeEmployeeShift.location?.name }}
+          </ng-container>
+          <ng-template #sinTurno>Sin Turno</ng-template>
+          <ion-icon name="chevron-down-outline" class="margin-left-1"></ion-icon>
+        </ion-badge>
+      </ion-button>
+
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+
+<ion-content [fullscreen]="true" class="ion-padding">
+
+  <!-- Grilla principal -->
+  <ion-grid>
+    <ion-row [@animImageSlider]="counter" [ngClass]="{'margin-top-5': isSmallScreen}">
+
+      <!-- TAB 1: Detalles de Venta -->
+      <ion-col *ngIf="counter === 1" [style.padding]="searchProduct ? '1rem 6rem' : ''"
+        [ngClass]="{'padding-top-0': isSmallScreen, 'margin-top-0': isSmallScreen}">
+
+        <ion-modal trigger="sale-datetime" [keepContentsMounted]="true">
+          <ng-template>
+            <ion-datetime id="sale-datetime" [value]="dateSale" (ionChange)="onDateSaleChange($event)">
+            </ion-datetime>
+          </ng-template>
+        </ion-modal>
+
+        <!-- Busqueda de productos -->
+        <ion-row class="table-header padding-1">
+          <!-- Cabecera tabla productos -->
+          <div class="col-size-100 display-flex align-items-center">
+            <div class="margin-left-2 width-20">Código o nombre del producto</div>
+            <div class="margin-left-1 width-10">Unidad</div>
+          </div>
+          <!-- Nuevo detalle de venta -->
+          <div class="col-size-100 display-flex align-items-center">
+            <ion-searchbar placeholder="Ingresa el valor de búsqueda" class="normal-searchbar-input"
+              [class.small]="searchProductName && searchProductName.length == 0" [(ngModel)]="searchProductName"
+              (ionChange)="onSearchProduct($event)" (ionInput)="onSearchProduct($event)"
+              (ionFocus)="productInputFocused()" (ionBlur)="isProductInputFocused = false">
+            </ion-searchbar>
+            <ion-input type="number" min="1" placeholder="Cantidad" class="margin-left-1 width-10 input-white"
+              [(ngModel)]="newQuantity" (ionBlur)="isProductInputFocused = false" (ionFocus)="productInputFocused()">
+            </ion-input>
+          </div>
+        </ion-row>
+
+        <!-- Filas de productos -->
+        <ng-container *ngIf="searchProduct">
+          <ion-row class="margin-top-1 margin-bottom-1">
+            Lista de productos encontrados:
+          </ion-row>
+
+          <!-- Cabecera -->
+          <ion-row class="table-header">
+            <ion-col size="2"><strong class="margin-left-1">Código</strong></ion-col>
+            <ion-col size="4"><strong>Nombre</strong></ion-col>
+            <ion-col size="3"><strong>Categoria</strong></ion-col>
+            <ion-col size="3"><strong>Precio</strong></ion-col>
+          </ion-row>
+
+          <ion-row class="product-price" *ngFor="let productPrice of productPriceListFiltered; let i = index"
+            [ngClass]="{'focused-row': i === focusedIndex}" (click)="selectProductPrice(productPrice)">
+            <ion-col size="2">{{ productPrice.offerCode }}</ion-col>
+            <ion-col size="4">{{ productPrice.name }}</ion-col>
+            <ion-col size="3">{{ productPrice.category?.name }}</ion-col>
+            <ion-col size="3">{{ productPrice.unitPrice | COP }}</ion-col>
+          </ion-row>
+
+        </ng-container>
+
+        <!-- Detalles de la venta -->
+        <ng-container *ngIf="!searchProduct">
+          <ion-row class="margin-top-1">
+            <ion-col size="12" class="ion-text-center">
+              <ion-card color="light" class="sale-details-card">
+                <ion-card-content>
+                  <ion-grid>
+                    <ion-row>
+                      <ion-col [size]=" isSmallScreen ? 12 : 4" class="sale-details-title">
+                        <ion-icon name="list-outline" class="margin-right-05"></ion-icon>
+                        Detalles de la venta
+                      </ion-col>
+                      <ion-col [size]=" isSmallScreen ? 12 : 4">
+                        <ion-icon name="cube-outline" color="primary" class="margin-right-05"></ion-icon>
+                        <span>
+                          Cantidad de productos: {{ saleDetailList.length}}
+                        </span>
+                      </ion-col>
+                      <ion-col [size]=" isSmallScreen ? 12 : 4">
+                        <ion-icon name="cash-outline" color="success" class="margin-right-05"></ion-icon>
+                        <span>
+                          Total de la venta: {{ subtotal | COP }}
+                        </span>
+                      </ion-col>
+                    </ion-row>
+                    <ion-row class="margin-top-1">
+                      Aquí aparecerán los productos agregados a la venta. Utiliza los campos de arriba para añadir
+                      productos.
+                    </ion-row>
+                  </ion-grid>
+                </ion-card-content>
+              </ion-card>
+            </ion-col>
+          </ion-row>
+
+          <ion-row class="table-header margin-top-1">
+            <ion-col size="2"><strong class="margin-left-1">Código</strong></ion-col>
+            <ion-col size="3"><strong>Nombre</strong></ion-col>
+            <ion-col size="2"><strong>Unidad</strong></ion-col>
+            <ion-col size="2"><strong>Precio</strong></ion-col>
+            <ion-col size="2"><strong>Total</strong></ion-col>
+            <ion-col size="1"></ion-col>
+          </ion-row>
+
+          <ion-row *ngFor="let detail of saleDetailList; let i = index" [ngClass]="{'striped-row': i % 2 === 0}"
+            class="table-sale-detail">
+            <ion-col size="2">
+              <ion-label class="table-cell margin-left-1">{{ detail.offerCode }}</ion-label>
+            </ion-col>
+            <ion-col size="3" class="ellipsis-txt">
+              <ion-label class="table-cell">{{ detail.name }}</ion-label>
+            </ion-col>
+            <ion-col size="2">
+              <ion-label class="table-cell">{{ detail.quantity }}</ion-label>
+            </ion-col>
+            <ion-col size="2">
+              <ion-label class="table-cell">{{ detail.unitPrice | COP }}</ion-label>
+            </ion-col>
+            <ion-col size="2">
+              <ion-label class="table-cell">{{ detail.totalPrice | COP }}</ion-label>
+            </ion-col>
+            <ion-col size="1" class="ion-text-center">
+              <ion-button color="danger" fill="clear" size="small" (click)="removeSaleDetail(detail)">
+                <ion-icon name="trash-outline"></ion-icon>
+              </ion-button>
+            </ion-col>
+          </ion-row>
+
+          <!-- Totales -->
+          <ion-row class="totals-row margin-top-2 align-items-center">
+            <ion-col size="8" class="ion-text-right">
+              <ion-label class="total-label"><strong>Subtotal de la venta:</strong></ion-label>
+            </ion-col>
+            <ion-col size="4" class="ion-text-left">
+              <span class="total-text">
+                {{ subtotal | COP }}
+              </span>
+            </ion-col>
+          </ion-row>
+          <ion-row class="margin-top-2">
+            <ion-col size="12" class="ion-text-right">
+              <ion-button color="secondary" size="small" (click)="goToTab(3)" class="height-3"
+                [disabled]="!saleDetailList.length">
+                <ion-icon name="chevron-forward-outline" slot="end"></ion-icon>
+                Siguiente
+              </ion-button>
+            </ion-col>
+          </ion-row>
+        </ng-container>
+
+      </ion-col>
+
+      <!-- TAB 2: Buscar Cliente -->
+      <ion-col *ngIf="counter === 2">
+        <div class="border-lightgray .border-radius-1">
+
+          <!-- Botón volver -->
+          <ion-button expand="block" fill="outline" (click)="goToTab(1)">
+            <ion-icon slot="start" name="arrow-back-outline"></ion-icon>
+            Regresar a Detalles de Venta
+          </ion-button>
+
+          <!-- Buscador -->
+          <ion-grid>
+            <ion-row>
+              <ion-col size="12">
+                <div class="header-with-icon">
+                  <h6 class="margin-top-0">Buscar cliente</h6>
+                </div>
+              </ion-col>
+            </ion-row>
+
+            <ion-row>
+              <ion-col size="12" size-md="6">
+                <ion-label position="stacked">Buscar por nombre</ion-label>
+                <ion-input [(ngModel)]="filterName" (ionInput)="setFilterClient('name')"
+                  placeholder="Nombre del cliente"></ion-input>
+                <ion-icon class="icon-seach-in-input" name="search-outline"></ion-icon>
+              </ion-col>
+
+              <ion-col size="12" size-md="6">
+                <ion-label position="stacked">Buscar por celular o cédula</ion-label>
+                <ion-input [(ngModel)]="filterNumber" (ionInput)="setFilterClient('number')"
+                  placeholder="Celular"></ion-input>
+                <ion-icon class="icon-seach-in-input" name="search-outline"></ion-icon>
+              </ion-col>
+            </ion-row>
+
+            <!-- Coincidencias -->
+            <ion-row>
+              <ion-col size="12">
+                <ion-item lines="none">
+                  <ion-label *ngIf="filteredClients.length > 0">
+                    Coincidencias encontradas: {{ filteredClients.length }}
+                  </ion-label>
+                </ion-item>
+              </ion-col>
+            </ion-row>
+
+            <!-- Tabla resultados -->
+            <ion-row class="table-header">
+              <ion-col><strong>Nombre</strong></ion-col>
+              <ion-col><strong>Número ID</strong></ion-col>
+              <ion-col><strong>Email</strong></ion-col>
+              <ion-col><strong>Teléfono</strong></ion-col>
+              <ion-col><strong>Comentarios</strong></ion-col>
+            </ion-row>
+
+            <ion-row *ngFor="let client of filteredClients" (click)="selectClient(client)" class="client-list-select">
+              <ion-col>{{ client.name }}</ion-col>
+              <ion-col>{{ client.identificationType }} {{ client.identificationNumber }}</ion-col>
+              <ion-col>{{ client.email }}</ion-col>
+              <ion-col>{{ client.phone || '-' }}</ion-col>
+              <ion-col>{{ client.comments || '-' }}</ion-col>
+            </ion-row>
+
+            <!-- Mensaje no hay datos -->
+            <ion-row *ngIf="filteredClients.length == 0" class="no-data-found">
+              <ion-label *ngIf="(filterName.length >= 3 || filterNumber.length >= 3)">
+                No se encontraron coincidencias
+              </ion-label>
+              <ion-label *ngIf="filterName.length < 3 && filterNumber.length < 3">
+                Ingresa algún ítem para la búsqueda
+              </ion-label>
+            </ion-row>
+          </ion-grid>
+
+        </div>
+      </ion-col>
+
+      <!-- TAB 3: Confirmar Precios y metodos de pago -->
+      <ion-col *ngIf="counter === 3" class="border-lightgray border-radius-1 padding-3">
+
+        <ion-item class="total-sale-final">
+          <div class="unread-indicator-wrapper" slot="start">
+            <ion-icon name="cash-outline" color="success" class="margin-right-05 font-size-2"></ion-icon>
+          </div>
+          <ion-label>
+            <ion-text>Total de la venta: <strong>{{ subtotal | COP }}</strong></ion-text><br />
+            <ion-note color="medium" class="ion-text-wrap font-size-80 opacity-07">
+              <strong *ngIf="pendingAmount >= 0">Saldo pendiente: {{ pendingAmount | COP }}</strong>
+              <span *ngIf="pendingAmount < 0" class="danger-color">Error en registro de pago, Saldo pendiente: {{
+                pendingAmount | COP }}</span>
+            </ion-note>
+          </ion-label>
+        </ion-item>
+        <ion-item>
+          <ion-row class="col-size-100">
+            <!-- Métodos de pago-->
+            <ion-col [ngClass]="{'col-size-100': isSmallScreen, 'col-size-50': !isSmallScreen}" class="payment-section">
+              <h4>Forma de Pago</h4>
+              <ion-list [inset]="true">
+                <ion-item [button]="true" *ngFor="let salePayment of salePaymentMethods; let index = index;"
+                  (click)="onSelectPayment(salePayment)">
+                  <ng-container *ngIf="salePayment.paymentMethod">
+                    <ion-icon [style.backgroundColor]="salePayment.paymentMethod.background"
+                      [style.color]="salePayment.paymentMethod.fontColor" slot="start"
+                      [name]="salePayment.paymentMethod.iconName" size="large" class="icon-size"></ion-icon>
+                    <ion-label>{{ salePayment.paymentMethod.name }}</ion-label>
+                    <ion-note slot="end"> {{ salePayment.amount | COP }} </ion-note>
+                  </ng-container>
+                </ion-item>
+              </ion-list>
+            </ion-col>
+            <!-- Selección de descuentos/domicilio -->
+            <ion-col [ngClass]="{'col-size-100': isSmallScreen, 'col-size-50': !isSmallScreen}"
+              class="delivery-section">
+              <ion-item>
+                <ion-label class="ion-text-left discount-btn" (click)="showInputDiscountModal()">
+                  <ion-icon name="pricetag-outline" slot="start"></ion-icon>
+                  <ion-text class="margin-left-1">Descuentos:
+                    <strong>{{ discountAmount | COP }}</strong>
+                  </ion-text>
+                </ion-label>
+              </ion-item>
+              <ion-item>
+                <div>
+                  <ion-label class="ion-text-left discount-btn" (click)="toggleDeliveyrModal()">
+                    <ion-icon [name]="hasDelivery ? 'checkbox-outline': 'stop-outline'"></ion-icon>
+                    <ion-text class="margin-left-1">
+                      Incluir domicilio
+                    </ion-text>
+                  </ion-label>
+                  <div *ngIf="hasDelivery" class="delivery-cost">
+                    <label for="delivery-cost-input">Costo de transporte:</label>
+                    <input id="delivery-cost-input" type="number" [(ngModel)]="deliveryCost" readonly min="0"
+                      step="1000" />
+                  </div>
+                </div>
+              </ion-item>
+
+              <ion-item>
+                <ion-button class="alert-medium-confirm" color="medium" size="small" (click)="goToTab(1)"
+                  class="height-3">
+                  <ion-icon name="chevron-back-outline" slot="end"></ion-icon>
+                  Atrás
+                </ion-button>
+                <ion-button color="secondary" size="small" (click)="onFinishCompleteSale()" class="height-3"
+                  [disabled]="!saleDetailList.length">
+                  <ion-icon name="checkmark-done-outline" slot="end"></ion-icon>
+                  Finalizar Venta
+                </ion-button>
+              </ion-item>
+
+            </ion-col>
+          </ion-row>
+        </ion-item>
+
+
+
+      </ion-col>
+
+    </ion-row>
+  </ion-grid>
+</ion-content>

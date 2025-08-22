@@ -1,0 +1,88 @@
+<ion-header>
+  <ion-toolbar class="background-color-dark-blue">
+    <ion-title class="font-weight-500">
+      {{ isNew ? 'Nuevo Cliente' : 'Modificar Cliente' }}
+    </ion-title>
+    <ion-buttons slot="end">
+      <ion-button fill="clear" color="light" size="small" (click)="closeModal()" class="icon-close">
+        <ion-icon slot="icon-only" name="close"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+
+  <form class="padding-2" novalidate [formGroup]="clientForm" (ngSubmit)="validateSaveClient()">
+
+    <ion-grid class="padding-0 form-wrapper">
+
+      <!-- Nombre del Cliente -->
+      <ion-row class="margin-top-1">
+        <ion-col size="12">
+          <ion-input mode="md" label="Nombre Cliente" formControlName="name" [clearInput]="true"
+            label-placement="stacked" fill="outline" placeholder="Ingresa el nombre del cliente"
+            (ionInput)="onInputName($event)">
+          </ion-input>
+        </ion-col>
+      </ion-row>
+
+      <!-- Tipo y Número de Documento -->
+      <ion-row class="margin-top-1">
+        <ion-col size="4">
+          <ion-select mode="md" interface="popover" formControlName="documentType" label="Tipo"
+            label-placement="stacked" fill="outline">
+            <ion-select-option value="CC">CC</ion-select-option>
+            <ion-select-option value="NIT">NIT</ion-select-option>
+            <ion-select-option value="PE">PE</ion-select-option>
+            <ion-select-option value="DIN">DIN</ion-select-option>
+          </ion-select>
+        </ion-col>
+        <ion-col size="8">
+          <ion-input mode="md" formControlName="documentNumber" label="Número Documento" label-placement="stacked"
+            fill="outline" type="text" placeholder="Ingresa el número">
+          </ion-input>
+        </ion-col>
+      </ion-row>
+
+      <!-- Email -->
+      <ion-row class="margin-top-1">
+        <ion-col size="12">
+          <ion-input mode="md" label="Correo Electrónico" formControlName="email" label-placement="stacked"
+            fill="outline" type="email" placeholder="Ingresa el correo">
+          </ion-input>
+        </ion-col>
+      </ion-row>
+
+      <!-- Selección de Servicio -->
+      <ion-row class="margin-top-1">
+        <ion-col size="12">
+          <ion-select [class.cursor-blocked]="!services || services.length === 0" mode="md" interface="popover"
+            [placeholder]="services && services.length > 0 ? 'Selecciona el servicio' : 'No hay servicios disponibles'"
+            formControlName="processId" label="Selecciona el servicio" label-placement="stacked" fill="outline">
+            <ion-select-option [value]="service.id" *ngFor="let service of services">
+              {{service.name}}
+            </ion-select-option>
+          </ion-select>
+        </ion-col>
+      </ion-row>
+
+      <!-- Botones en una fila -->
+      <ion-row class="ion-padding-vertical ion-justify-content-end margin-top-1">
+        <ion-col size="6" size-md="auto">
+          <ion-button color="medium" fill="outline" expand="block" (click)="closeModal()">
+            Cancelar
+          </ion-button>
+        </ion-col>
+        <ion-col size="6" size-md="auto">
+          <ion-button type="submit" color="secondary" expand="block" [disabled]="clientForm.invalid">
+            Crear Cliente
+          </ion-button>
+        </ion-col>
+      </ion-row>
+
+    </ion-grid>
+
+  </form>
+
+</ion-content>

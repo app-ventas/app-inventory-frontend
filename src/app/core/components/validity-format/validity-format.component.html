@@ -1,0 +1,55 @@
+<div class="string-format border-lightgray"
+  [innerHTML]="validity.formatValidity || 'Selecciona los elementos para la validación'"></div>
+
+
+<div *ngIf="showAction === 'showAction'">
+  <ion-grid>
+    <ion-row>
+      <ion-col class="col-size-40">
+
+        <div class="ion-activatable ripple-parent rounded-rectangle" [ngClass]="{'error-empty':showErrorModule}"
+          (click)="presenterChangeFormat()">
+          <ion-ripple-effect></ion-ripple-effect>
+          <div class="module-label" *ngIf="!validity.moduleLeft"> Módulo </div>
+
+          <div class="font-size-08" [style.marginTop]="getModuleLeftName(validity).length >= 60 ? '-0.4rem':
+          getModuleLeftName(validity).length >= 40 ? '0rem' :
+          '0.7rem'" *ngIf="validity.moduleLeft" [innerHTML]="getModuleLeftName(validity)">
+          </div>
+        </div>
+
+      </ion-col>
+
+      <ion-col class="col-size-20 padding-top-1">
+
+        <div class="action-label"> Acción </div>
+
+        <div class="ion-activatable ripple-parent rounded-action" (click)="onShowOperatorSelect($event)">
+          <ion-ripple-effect></ion-ripple-effect>
+          <div class="module-label" [style.paddingTop]="validity.action.sign.length >= 7 ? '0.3rem':  '0.7rem'"
+            *ngIf="validity.action && validity.action.sign"> {{validity.action.sign}} </div>
+        </div>
+
+      </ion-col>
+      <ion-col class="col-size-40">
+        <ion-input [(ngModel)]="validity.valueRight" (keydown)="onInputRightKey($event)"></ion-input>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+</div>
+
+
+
+
+<!--Action Buttons-->
+<ion-popover #popoverValidityOperator [isOpen]="showOperatorSelect" (didDismiss)="showOperatorSelect = false">
+  <ng-template>
+    <ion-content class="ion-padding">
+      <ion-list *ngFor="let action of actionList">
+        <ion-item [button]="true" [detail]="false" (click)="selectItemOperator(action)">
+          <ion-label>{{action.operator}}</ion-label>
+        </ion-item>
+      </ion-list>
+    </ion-content>
+  </ng-template>
+</ion-popover>

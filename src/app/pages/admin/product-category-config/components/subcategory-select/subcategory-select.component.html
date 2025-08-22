@@ -1,0 +1,52 @@
+<!-- Input de búsqueda -->
+
+<div class="p-3"> 
+  <ion-searchbar [(ngModel)]="searchTerm" placeholder="Buscar categoría o subcategoría 🔍" class="margin-bottom-1">
+  </ion-searchbar>
+  <ng-container *ngFor="let category of categories; trackBy: trackByCategoryId">
+    <ng-container *ngTemplateOutlet="renderCategory; context: { category: category, level: 0 }"></ng-container>
+  </ng-container>
+</div>
+
+<ng-template #renderCategory let-category="category" let-parentCategory="parentCategory" let-level="level">
+
+  <ng-container
+    *ngIf="(searchTerm.length === 0 || category.name.toLowerCase().includes(searchTerm.toLowerCase()) || category.offerCode?.toLowerCase().includes(searchTerm.toLowerCase()))"
+  >
+    <ion-item class="tree-item" *ngIf="category"
+    (click)="onCategorySelected(category)">
+
+    <!-- Botones de la izquierda (íconos jerárquicos) -->
+    <ion-buttons slot="start" [ngClass]="{'margin-0' : category.offerCode }">
+      <ion-icon name="folder-outline" class="mr-1"></ion-icon>
+      <ion-icon [name]="category.subcategories && category.subcategories.length > 0 ? 'chevron-down-outline' : 'chevron-forward-outline'"></ion-icon>
+    </ion-buttons>
+
+    <!-- Nombre de categoría y precio -->
+    <div class="product-content" *ngIf="category.offerCode">
+      <div class="product-name ellipsis-txt">
+        {{ category.name }} <strong> ({{ category.offerCode }})</strong>
+      </div>
+    </div>
+    <div class="product-content" *ngIf="!category.offerCode">
+      <div class="product-name ellipsis-txt margin-0">
+        {{ category.name }}
+      </div>
+    </div>
+
+    <div class="product-price">
+      {{ showCategoryPrice(category) }}
+    </div>
+
+    </ion-item>
+  </ng-container>
+
+  <div class="sub-category-list">
+
+    <!-- Subcategorías -->
+    <ng-container *ngFor="let sub of category.subcategories; trackBy: trackByCategoryId">
+      <ng-container *ngTemplateOutlet="renderCategory; context: { parentCategory: category, category: sub, level: level + 1 }"></ng-container>
+    </ng-container>
+    
+  </div>
+</ng-template>

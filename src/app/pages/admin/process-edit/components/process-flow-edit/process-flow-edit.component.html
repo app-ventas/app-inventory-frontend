@@ -1,0 +1,71 @@
+<ion-content id="containment" #containment>
+ 
+  <div class="scroll-container"> 
+    <ng-container *ngFor="let step of stepsCss">
+
+      <div class="stepCss position-absolute user-select-none {{ step.keyCode }}" *ngIf="step.state == 'A'"
+        [id]="step.id" [style.left.px]="step.coords.x" [style.top.px]="step.coords.y"
+        (dblclick)="onSelectStep($event, step)"
+        [ngClass]="{'step-selected':stepSelected && stepSelected.id == step.id && step.keyCode != 'start' && step.keyCode != 'validity'  && step.keyCode != 'end' }">
+        <div class="btn-edit" *ngIf="step.keyCode !== 'start'" (click)="onSelectStep($event, step)">
+          <ion-icon name="create-outline"></ion-icon>
+        </div>
+
+        <div class="act-container {{ step.class }}"
+          *ngIf="step.keyCode === 'notify' || step.keyCode === 'process' || step.keyCode === 'task'  || step.keyCode === 'agenda' ">
+          <div class="panel-task display-flex" (dblclick)="onShowFormSelected($event, step)">
+            <ion-icon slot="end" name="send-outline" *ngIf="step.keyCode === 'notify'"></ion-icon>
+            <ion-icon slot="end" name="calendar-outline" *ngIf="step.keyCode === 'agenda'"></ion-icon>
+            <h6 class="title margin-left-05" *ngIf="step.keyCode === 'notify'">Notificación</h6>
+            <h6 class="title margin-left-05 ion-text-center" *ngIf="step.keyCode === 'agenda'">Agenda</h6>
+            <h6 class="title margin-left-05 ion-text-center" *ngIf="step.keyCode === 'process'">Proceso</h6>
+            <h6 class="title margin-left-05 ion-text-center" *ngIf="step.keyCode === 'task'">Tarea</h6>
+          </div>
+        </div>
+
+        <div class="draggable-item {{ step.class }}" *ngIf="step.keyCode !== 'validity'">
+          <div class="label {{ step.subClass }}">
+            <ion-icon name="calendar-outline" *ngIf="step.keyCode == 'agend'"></ion-icon>
+            {{ step.keyCode == 'process' && step.process ? step.process.name :
+            step.label }}
+          </div>
+        </div>
+
+        <div class="validity {{ step.class}}" *ngIf="step.keyCode === 'validity' && step.validity">
+          <div class="rotate" [ngClass]="{'step-selected':stepSelected && stepSelected.id == step.id}">
+          </div>
+          <div class="validity-yes {{step.validity.anchorPartYes}}"
+            [style.top]="step.validity.positionPartYes.top + 'rem !important'"
+            [style.left]="step.validity.positionPartYes.left + 'rem !important'"
+            [style.width]="step.validity.widthLabelPartYes + 'rem !important'"
+            [ngClass]="{'border-lightgray':step.id == validityMovPositionYes}">
+            {{ step.validity.labelYes || 'Si' }}
+          </div>
+          <div class="validity-no {{step.validity.anchorPartNo}}"
+            [style.top]="step.validity.positionPartNo.top + 'rem !important'"
+            [style.left]="step.validity.positionPartNo.left + 'rem !important'"
+            [style.width]="step.validity.widthLabelPartNo + 'rem !important'"
+            [ngClass]="{'border-lightgray':step.id == validityMovPositionNo}">
+            {{ step.validity.labelNo || 'No' }}
+          </div>
+          <div [style.top]="step.validity.positionLabel.top + 'rem !important'"
+            [style.left]="step.validity.positionLabel.left + 'rem !important'"
+            [style.width]="step.validity.widthLabel + 'rem !important'"
+            [ngClass]="{'border-lightgray':step.id == validityMovPositionLabel}" class="position-absolute">
+            {{ step.label }}
+          </div>
+        </div>
+
+        <div class="act-container {{ step.class }}" *ngIf="step.keyCode === 'form'">
+          <div class="panel-task" (dblclick)="onShowFormSelected($event, step)">
+            <h6 class="title">Formulario</h6>
+            <img src="assets/icon/folder-info.png" class="icon">
+          </div>
+        </div>
+
+      </div>
+    </ng-container>
+  </div>
+
+
+</ion-content>

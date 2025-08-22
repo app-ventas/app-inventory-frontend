@@ -1,0 +1,97 @@
+<div class="container-category-tree">
+  <ion-item>
+    <ion-searchbar [(ngModel)]="searchTerm" placeholder="Buscar categoría, producto o servicio...">
+    </ion-searchbar>
+  </ion-item>
+  <ion-item lines="none">
+    <ion-checkbox slot="start" [(ngModel)]="expandAll" (ionChange)="onToggleExpandAll()"></ion-checkbox>
+    <ion-label>{{ expandAll ? 'Contraer Todos' : 'Expandir Todos' }}</ion-label>
+  </ion-item>
+  <ng-container *ngFor="let category of categories; trackBy: trackByCategoryId">
+    <ng-container *ngTemplateOutlet="renderCategory; context: { category: category, level: 0 }"></ng-container>
+  </ng-container>
+</div>
+
+<ng-template #renderCategory let-category="category" let-parentCategory="parentCategory" let-level="level">
+
+  <ng-container
+    *ngIf="(searchTerm.length === 0 || category.name.toLowerCase().includes(searchTerm.toLowerCase()) || category.offerCode?.toLowerCase().includes(searchTerm.toLowerCase()))">
+    <ion-item id="category-{{ category.id }}" class="tree-item" [style.margin-left.rem]="1" *ngIf="category"
+      [class.category-selected]="category.id === categorySelected?.id">
+      <ion-col class="col-size-13 category-tree-icons">
+        <!-- Botones de la izquierda (íconos jerárquicos) -->
+        <div (click)="toggleNode($event,category, parentCategory);">
+          <ion-icon name="folder-outline" class="mr-1"></ion-icon>
+          <ion-icon [name]="isExpanded(category.id) ? 'chevron-down-outline' : 'chevron-forward-outline'"></ion-icon>
+        </div>
+      </ion-col>
+      <ion-col class="col-size-87 category-content" (click)="onCategoryClicked(category, parentCategory)">
+        <!-- Nombre de categoría y precio -->
+        <div class="product-content" *ngIf="category.offerCode">
+          <div class="ellipsis-txt">
+            {{ category.name }} <strong> - ({{ category.offerCode }}) </strong>
+          </div>
+        </div>
+        <div class="product-content" *ngIf="!category.offerCode">
+          <div class="ellipsis-txt margin-0">
+            {{ category.name }}
+          </div>
+        </div>
+        <div class="product-price">
+          {{ showCategoryPrice(category) }}
+        </div>
+      </ion-col>
+    </ion-item>
+  </ng-container>
+
+  <div class="sub-category-list" [style.margin-left.rem]="1"
+    *ngIf="category && ( isExpanded(category.id) || searchTerm.length > 0 )">
+
+    <!-- Subcategorías -->
+    <ng-container *ngFor="let sub of category.subcategories; trackBy: trackByCategoryId">
+      <ng-container
+        *ngTemplateOutlet="renderCategory; context: { parentCategory: category, category: sub, level: level + 1 }"></ng-container>
+    </ng-container>
+
+    <!-- Productos -->
+    <ng-container *ngFor="let product of category.products; let i = index; trackBy: trackByProductId">
+      <ng-container *ngIf=" ( searchTerm.length > 0 && (
+      (product?.name?.toLowerCase() ?? '').includes(searchTerm.toLowerCase()) ||
+      (product?.offerCode?.toLowerCase() ?? '').includes(searchTerm.toLowerCase()) ) ) ||
+      (searchTerm.length === 0 && isExpanded(category?.id))">
+
+        <div class="tree-product" (click)="onProductClicked(product, category)"
+          [class.product-selected]="product.id === productSelected?.id">
+          <ion-icon name="remove-outline"></ion-icon>
+          <ion-icon name="cube-outline"></ion-icon>
+          <div class="product-content">
+            <div class="ellipsis-txt">
+              {{ product.name }} <strong> - ({{ product.offerCode }}) </strong>
+            </div>
+          </div>
+
+          <div class="product-price">
+            {{ showProductPrice(category, product) }}
+          </div>
+        </div>
+
+      </ng-container>
+    </ng-container>
+
+    <!-- Servicios -->
+    <ng-container *ngFor="let service of category.services; let i = index; trackBy: trackByServicesId">
+      <ng-container
+        *ngIf="searchTerm.length === 0  || formatServiceName(service).toLowerCase().includes(searchTerm.toLowerCase()) || service.offerCode.toLowerCase().includes(searchTerm.toLowerCase())">
+        <div class="tree-product"
+          [class.margin-top-1]="i === 0 && category.subcategories?.length && category.products?.length"
+          (click)="onServiceClicked(service, category)" [class.product-selected]="service.id === serviceSelected?.id">
+
+          <ion-icon name="remove-outline"></ion-icon>
+          <ion-icon name="albums-outline"></ion-icon>
+          {{ formatServiceName(service) }} - ( {{ service.offerCode }}) - {{ showServicesPrice(category, service) }}
+        </div>
+      </ng-container>
+    </ng-container>
+
+  </div>
+</ng-template>

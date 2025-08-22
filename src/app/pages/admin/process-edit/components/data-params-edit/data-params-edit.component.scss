@@ -1,0 +1,135 @@
+.border-icon-primary {
+    cursor: pointer;
+    border-radius: 0.5rem;
+    border: 1px solid var(--ion-color-secondary);
+    padding: 0.3rem 0.2rem;
+    font-size: 0.7rem;
+    width: 3rem;
+    margin-left: 0.6rem;
+    height: 2rem;
+}
+
+.border-icon-primary.large {
+    height: 2.2rem;
+}
+
+.border-icon-primary.mini {
+    width: 2.3rem;
+    margin-left: -1rem;
+}
+
+.border-icon-primary.mini.paragraph {
+    width: 2.5rem;
+    margin-left: -0.3rem !important;
+}
+
+.border-icon-primary div {
+    color: var(--ion-color-secondary);
+}
+
+.border-icon-primary .line-medium {
+    border: 1px solid var(--ion-color-secondary);
+    margin-top: 0.4rem;
+    width: 1rem;
+    margin-left: 0.19rem;
+}
+
+.border-icon-primary .border-tittle {
+    background-color: red;
+}
+
+.data-form-param {
+    padding: 0.4rem 0.5rem;
+    border-radius: 1rem;
+    border: 1px solid;
+    cursor: pointer;
+    width: 17rem;
+    min-height: 3rem;
+    margin-left: 1rem;
+}
+
+.data-form-param-list {
+    padding: 0;
+    --background: transparent;
+    height: calc(50vh - .3rem);
+}
+
+.form-edit-container {
+    --background: transparent;
+    height: 75vh;
+    --overflow: hidden;
+}
+
+.data-form-param-show {
+    height: 1rem;
+    border: 7px solid red;
+    opacity: 0.2;
+    width: 17rem;
+    border-style: double;
+    border-radius: 2rem;
+}
+
+.data-form-param-content .required-leyend {
+    color: var(--ion-color-danger);
+    font-weight: bold;
+    display: inline-block;
+}
+
+.data-form-param-hidden {
+    height: 0.5rem;
+    border: none;
+    opacity: 0;
+}
+
+.data-form-param .border-icon-primary {
+    margin-left: -.3rem;
+}
+
+.legend .label {
+    position: absolute;
+    margin-top: -0.2rem;
+}
+
+.legend .form-params {
+    position: absolute;
+    font-size: 0.6rem;
+    margin-left: auto;
+    margin-top: 0.7rem;
+}
+ 
+.display-field {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.align-buttons ion-button {
+    width: 2.2rem;
+    min-height: 1rem;
+    padding: 0;
+    margin: 0;
+}
+
+.btn-form-param-up,
+.btn-form-param-down {
+    --border-radius: 50%;
+    --padding-start: 0;
+    --padding-end: 0;
+    --padding-top: 0;
+    --padding-bottom: 0;
+}
+
+.icon-garbage ion-icon {
+    font-size: 1.2rem;
+    cursor: pointer;
+    color: var(--ion-color-danger);
+}
+
+
+.templates-config-btn {
+    position: absolute;
+    right: 0;
+    margin-top: 1rem;
+}

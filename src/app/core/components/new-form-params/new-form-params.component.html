@@ -1,0 +1,37 @@
+<ng-container *ngIf="stepCss && stepCss.step">
+
+  <ion-text color="danger" *ngIf="stepCss.errorMessage">{{stepCss.errorMessage}}</ion-text>
+
+  <!-- Preview form-->
+  <ng-container *ngIf="stepCss.dataForm && stepCss.step.form">
+    <preview-data-params 
+    *ngIf="stepCss.step.form.dataParams" [isPreview]="false" [dataForm]="stepCss.dataForm"
+      (ngHasChanged)="onFormHasChanged($event,stepCss)" [dataParams]="stepCss.step.form.dataParams">
+    </preview-data-params>
+  </ng-container>
+
+  <div class="fab-container" *ngIf="!loading" >
+    <!-- FAB botón Atrás -->
+    <ion-fab vertical="bottom" horizontal="end" slot="fixed" [style.marginRight]="'28rem'">
+      <ion-fab-button size="small" (click)="closeModal()" color="medium">
+        <ion-icon name="chevron-back-circle-outline"></ion-icon>
+        <div> Cancelar </div>
+      </ion-fab-button>
+    </ion-fab>
+
+    <!-- FAB botón Siguiente / Enviar -->
+    <ion-fab vertical="bottom" horizontal="end" slot="fixed" [style.marginRight]="'18rem'"
+      *ngIf="stepCss.step.keyCode == 'notify' || stepCss.dataForm">
+      <ion-fab-button size="small" color="secondary" (click)="onSubmit(stepCss)"
+        [disabled]="stepCss.dataForm && !stepCss.dataForm.valid" [style.borderRadius]="">
+        <div> Siguiente </div>
+        <ion-icon [name]="stepCss.step.keyCode == 'notify' ? 
+              (stepCss.state === 'A' ? 'chevron-forward-circle-outline' : 'send-outline') : 
+              'chevron-forward-circle-outline'">
+        </ion-icon>
+      </ion-fab-button>
+    </ion-fab>
+  </div>
+
+
+</ng-container>

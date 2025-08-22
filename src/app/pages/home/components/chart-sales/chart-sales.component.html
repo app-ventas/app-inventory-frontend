@@ -1,0 +1,197 @@
+<ion-card *ngIf="reportParam; else skeletonTemplate" [ngClass]="{
+    'padding-left-4': !isSmallScreen,
+    'padding-right-4': !isSmallScreen,
+    'padding-0': isSmallScreen,
+    'margin-0': isSmallScreen
+  }">
+
+  <!--Principal Options  -->
+  <ion-button (click)="onShowMenuContext($event)" size="small" color="medium" fill="clean"
+    id="show-menu-context-{{reportParam.id}}" class="ellipsis-txt templates-config-btn">
+    <ion-icon name="settings-outline" slot="icon-only"></ion-icon>
+  </ion-button>
+
+  <!--Change ChartType  -->
+  <div class="chart-type-grid" [class.margin-left-1]="isSmallScreen" [style.top.rem]="isSmallScreen ? 7 : 6">
+    <ion-button id="chart-type-{{chartType.type}}-{{reportParam.id}}" class="chart-type-icon"
+      *ngFor="let chartType of chartTypes" (click)="selectChartType(chartType)" color="medium" size="small">
+      <ion-icon [name]="chartType.icon" slot="icon-only"></ion-icon>
+    </ion-button>
+  </div>
+
+
+  <ion-card-content>
+    <ion-row>
+      <ion-col (click)="editTemplateName()" id="edit-name-context-{{reportParam.id}}" [size]="isSmallScreen ? 12 : 3"
+        class="font-size-2 display-flex edit-name-container">
+        <div class="font-size-70 font-weight-bold" 
+        [style.max-height]=" !isSmallScreen ? '6rem' : '' "
+        [class.margin-left-2]="isSmallScreen">
+          {{ reportParam ? reportParam.title : '' }}
+        </div>
+      </ion-col>
+      <ion-col [size]="isSmallScreen ? 12 : 8" class="margin-left-3">
+        <!-- Botón de configuración de filtros-->
+        <ion-button id="filter-icon-button-{{reportParam.id}}" fill="clear" color="medium" class="filter-icon-button"
+          (click)="presenterConfigModal()">
+          <i class="fas fa-filter"></i>
+        </ion-button>
+        <div class="badge-grid">
+          <div class="badge-item" *ngIf="filterConfig.filterDate == 'today'"
+            [class.removed]="isRemovedMark('date', 'today')" (click)="onRemoveTemporary($event,'date','today')">
+            <div>
+              Hoy
+            </div>
+            <ion-button fill="clear" color="medium" size="small" (click)="onRemoveFilterDay($event,'today')">
+              <ion-icon slot="icon-only" name="close"></ion-icon>
+            </ion-button>
+          </div>
+          <div class="badge-item" *ngIf="filterConfig.filterDate == 'thisWeek'"
+            [class.removed]="isRemovedMark('date', 'thisWeek')" (click)="onRemoveTemporary($event,'date','thisWeek')">
+            <div>
+              Esta Semana
+            </div>
+            <ion-button fill="clear" color="medium" size="small" (click)="onRemoveFilterDay($event,'thisWeek')">
+              <ion-icon slot="icon-only" name="close"></ion-icon>
+            </ion-button>
+          </div>
+          <div class="badge-item" *ngIf="filterConfig.filterDate == 'thisMonth'"
+            [class.removed]="isRemovedMark('date', 'thisMonth')" (click)="onRemoveTemporary($event,'date','thisMonth')">
+            <div>
+              Este Mes
+            </div>
+            <ion-button fill="clear" color="medium" size="small" (click)="onRemoveFilterDay($event,'thisMonth')">
+              <ion-icon slot="icon-only" name="close"></ion-icon>
+            </ion-button>
+          </div>
+          <div class="badge-item" *ngIf="filterConfig.filterDate == 'custom' && filterConfig.startDate"
+            [class.removed]="isRemovedMark('date', 'startDate')" (click)="onRemoveTemporary($event,'date','startDate')">
+            <div>
+              <strong>Desde</strong>
+              {{ filterConfig.startDate | Fecha }}
+            </div>
+            <ion-button fill="clear" color="medium" size="small" (click)="onRemoveFilterDay($event,'startDate')">
+              <ion-icon slot="icon-only" name="close"></ion-icon>
+            </ion-button>
+          </div>
+          <div class="badge-item" *ngIf="filterConfig.filterDate == 'custom' && filterConfig.endDate"
+            [class.removed]="isRemovedMark('date', 'endDate')" (click)="onRemoveTemporary($event,'date','endDate')">
+            <div>
+              <strong>Hasta</strong>
+              {{ filterConfig.endDate | Fecha }}
+            </div>
+            <ion-button fill="clear" color="medium" size="small" (click)="onRemoveFilterDay($event,'endDate')">
+              <ion-icon slot="icon-only" name="close"></ion-icon>
+            </ion-button>
+          </div>
+          <div *ngIf="filterConfig.filterEmployee === 'me' && currentEmployee" class="badge-item"
+            [class.removed]="isRemovedMark('employee', 'me')" (click)="onRemoveTemporary($event,'employee','me')">
+            <div>
+              {{ currentEmployee.name }}
+            </div>
+            <ion-button fill="clear" color="medium" size="small"
+              (click)="onRemoveFilterEmployee({id: currentEmployee.id, name: currentEmployee.name})">
+              <ion-icon slot="icon-only" name="close"></ion-icon>
+            </ion-button>
+          </div>
+          <div *ngFor="let employee of filterConfig.employeesSelected" class="badge-item"
+            [class.removed]="isRemovedMark('employee', employee.id)"
+            (click)="onRemoveTemporary($event,'employee',employee.id)">
+            <div>
+              {{ employee.name }}
+            </div>
+            <ion-button fill="clear" color="medium" size="small" (click)="onRemoveFilterEmployee(employee)">
+              <ion-icon slot="icon-only" name="close"></ion-icon>
+            </ion-button>
+          </div>
+          <div *ngFor="let client of filterConfig.clientsSelected" class="badge-item">
+            <div>
+              {{ client.name }}
+            </div>
+            <ion-button fill="clear" color="medium" size="small" (click)="onRemoveFilterClient(client)">
+              <ion-icon slot="icon-only" name="close"></ion-icon>
+            </ion-button>
+          </div>
+          <div *ngFor="let location of filterConfig.locationsSelected" class="badge-item"
+            [class.removed]="isRemovedMark('location', location.id)"
+            (click)="onRemoveTemporary($event,'location',location.id)">
+            <div>
+              {{ location.name }}
+            </div>
+            <ion-button fill="clear" color="medium" size="small" (click)="onRemoveFilterLocation(location)">
+              <ion-icon slot="icon-only" name="close"></ion-icon>
+            </ion-button>
+          </div>
+          <div *ngFor="let paymentMethod of filterConfig.paymentMethodsSelected" class="badge-item"
+            [class.removed]="isRemovedMark('paymentMethod', paymentMethod.id)"
+            (click)="onRemoveTemporary($event,'paymentMethod',paymentMethod.id)">
+            <div>
+              {{ paymentMethod.name }}
+            </div>
+            <ion-button fill="clear" color="medium" size="small" (click)="onRemoveFilterPaymentMethod(paymentMethod)">
+              <ion-icon slot="icon-only" name="close"></ion-icon>
+            </ion-button>
+          </div>
+          <div *ngFor="let shift of filterConfig.shiftsSelected" class="badge-item"
+            [class.removed]="isRemovedMark('shift', shift.id)" (click)="onRemoveTemporary($event,'shift',shift.id)">
+            <div>
+              {{ shift.name }}
+            </div>
+            <ion-button fill="clear" color="medium" size="small" (click)="onRemoveFilterShift(shift)">
+              <ion-icon slot="icon-only" name="close"></ion-icon>
+            </ion-button>
+          </div>
+        </div>
+      </ion-col>
+    </ion-row>
+    <div class="col-size=100"
+     [class.margin-left--2]="!isSmallScreen && getFilterSize() > 4"
+     [class.margin-top-1]="isSmallScreen || ( !isSmallScreen && getFilterSize() <= 4 )"
+     >
+      <!--Group by -->
+      <div class="group-by-grid" [class.margin-left-3]="isSmallScreen" [class.margin-left-1]="!isSmallScreen">
+        <div>Agrupar por</div>
+        <select id="group-by-{{reportParam.id}}" [(ngModel)]="reportParam.groupBy" class="native-select"
+        (change)="changeGroupBy($event)">
+          <option value="employee">Empleado</option>
+          <option value="location">Local</option>
+          <option value="client">Cliente</option>
+          <option value="shift">Turno</option>
+          <option value="paymentMethod">Método de pago</option>
+        </select>
+      </div>
+      <canvas #salesCanvas class="margin-top-1"></canvas>
+    </div>
+    <div *ngIf="salesData.length === 0" class="no-data-message">
+      No hay datos de ventas para los filtros seleccionados.
+    </div>
+  </ion-card-content>
+</ion-card>
+
+<!-- Template para skeleton -->
+<ng-template #skeletonTemplate>
+  <ion-card [ngClass]="{
+      'padding-left-4': !isSmallScreen,
+      'padding-right-4': !isSmallScreen,
+      'padding-0': isSmallScreen,
+      'margin-0': isSmallScreen
+    }">
+
+    <ion-card-header>
+      <ion-row>
+        <ion-col [size]="isSmallScreen ? 12 : 3">
+          <ion-skeleton-text animated style="width: 70%; height: 24px;"></ion-skeleton-text>
+        </ion-col>
+        <ion-col [size]="isSmallScreen ? 12 : 8">
+          <ion-skeleton-text animated style="width: 40px; height: 24px; margin-right: 8px;"></ion-skeleton-text>
+          <ion-skeleton-text animated style="width: 60%; height: 20px;"></ion-skeleton-text>
+        </ion-col>
+      </ion-row>
+    </ion-card-header>
+
+    <ion-card-content>
+      <ion-skeleton-text animated style="width: 100%; height: 250px;"></ion-skeleton-text>
+    </ion-card-content>
+
+  </ion-card>
+</ng-template>

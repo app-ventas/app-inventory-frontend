@@ -1,0 +1,50 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Dashboard de Ventas</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <div class="ion-padding">
+    <ng-container *ngFor="let reportParam of reportParams">
+      <app-chart-sales 
+      #chartSales
+      id="menu-content-{{reportParam.id}}" (showMenuContext)="showMenuContext($event)"
+        (onEditTemplateName)="editTemplateName($event)" (onCloneReport)="cloneReport($event)"
+        [reportParam]="reportParam" [salesData]="salesData"></app-chart-sales>
+    </ng-container>
+  </div>
+
+  <ion-popover #menuPopover class="w-200" [dismissOnSelect]="true">
+    <ng-template>
+      <ion-list>        
+        <ion-item button (click)="saveReport(reportParamSelected, reportParamSelected.title)">
+          <ion-icon name="save-outline" slot="start"></ion-icon>
+          Guardar Reporte
+        </ion-item>
+        <ion-item button (click)="presenterConfigModal(reportParamSelected)">
+          <div class="icon-filter-div">
+            <i class="fas fa-filter"></i>
+          </div>
+          Editar Filtros
+        </ion-item>
+        <ion-item button (click)="editTemplateName(reportParamSelected)">
+          <ion-icon name="create-outline" slot="start"></ion-icon>
+          Editar Nombre
+        </ion-item>
+        <ion-item button (click)="presenterCloneTemplate(reportParamSelected)">
+          <ion-icon name="copy-outline" slot="start"></ion-icon>
+          Clonar Reporte
+        </ion-item>
+        <ion-item button (click)="presenterExportTemplate(reportParamSelected)">
+          <ion-icon name="send-outline" slot="start"></ion-icon>
+          Exportar Reporte
+        </ion-item>
+        <ion-item button (click)="presenterDeleteTemplate(reportParamSelected)" color="danger">
+          <ion-icon name="trash-outline" slot="start"></ion-icon>
+          Borrar Reporte
+        </ion-item>
+      </ion-list>
+    </ng-template>
+  </ion-popover>
+</ion-content>

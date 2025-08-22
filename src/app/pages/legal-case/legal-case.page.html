@@ -1,0 +1,338 @@
+<ion-content [fullscreen]="true">
+  <ion-header>
+    <ion-toolbar>
+      <ion-buttons slot="start">
+        <ion-back-button defaultHref="/legal-case-list" text=""></ion-back-button>
+      </ion-buttons>
+
+      <ion-title class="padding-left-2 ion-text-start">
+        <span (click)="goToLegalCaseList()" class="back-button-name">Expediente</span> /
+        <span [innerHTML]="getFormattedLegalCaseCode()"></span>
+        <ion-badge [ngClass]="{'ion-badge-process': true }">En ejecución</ion-badge>
+      </ion-title>
+
+      <ion-buttons slot="end">
+        <ion-button>
+          <ion-icon name="ellipsis-vertical-outline"></ion-icon>
+        </ion-button>
+      </ion-buttons>
+    </ion-toolbar>
+
+  </ion-header>
+
+  <form novalidate [formGroup]="legalCodeForm">
+
+    <!-- Entity Id format -->
+    <div class="border-input margin-top-2" [ngClass]="{ 'display-flex': isLandscape}">
+      <ion-label class="margin-top-1 margin-right-1"
+        [ngClass]="{'margin-left-2': isLandscape,'margin-left-1': !isLandscape}">
+        {{ configIdEntity.name }}
+      </ion-label>
+
+      <div [ngClass]="{ 'display-flex': isLandscape }">
+
+        <div class="legal-case-code margin-top-1 margin-right-1 margin-left-1" *ngIf="configIdEntity.prefix">
+          {{ configIdEntity.prefix }}
+        </div>
+
+        <ion-input [ngClass]="{ 'margin-top-1': !isLandscape, 'margin-left-1': !isLandscape }"
+          [label]="configIdEntity.labelEntity" [placeholder]="configIdEntity.legalCaseCode"
+          [type]="configIdEntity.legalCaseType || 'text'" formControlName="legalCaseCode"
+          class="legal-case-code col-size-95" readonly></ion-input>
+
+        <ion-input [ngClass]="{ 'margin-top-1': !isLandscape, 'margin-left-1': !isLandscape  }"
+          *ngIf="configIdEntity.posfit" [label]="configIdEntity.posfit" placeholder=""
+          [type]="configIdEntity.posfitType || 'text'" formControlName="legalCaseCodePosfit"
+          class="legal-case-code col-size-95" readonly></ion-input>
+
+      </div>
+    </div>
+
+    <!-- Tabs de acción -->
+    <ion-grid class="action-tabs display-flex margin-left-1 margin-top-2">
+      <ion-row>
+        <ion-col size="1" class="action-tab" [ngClass]="{'selected': tabSelected == 'info'}">
+          <ion-button fill="clear" color="medium" (click)="tabSelected = 'info'" size="small">
+            Info <ion-icon slot="end" name="information-circle-outline"></ion-icon>
+          </ion-button>
+        </ion-col>
+
+        <ion-col size="1" class="action-tab" [ngClass]="{'selected': tabSelected == 'acts'}">
+          <ion-badge class="legal-case-badge">{{ legalActs.length }}</ion-badge>
+          <ion-button fill="clear" color="medium" (click)="tabSelected = 'acts'" size="small">
+            Actos <ion-icon slot="end" name="trail-sign-outline"></ion-icon>
+          </ion-button>
+        </ion-col>
+
+        <ion-col size="1" class="action-tab" [ngClass]="{'selected': tabSelected == 'notes'}">
+          <ion-button fill="clear" color="medium" (click)="tabSelected = 'notes'" size="small">
+            Notas <ion-icon slot="end" name="document-text-outline"></ion-icon>
+          </ion-button>
+        </ion-col>
+
+        <ion-col size="1" class="action-tab" [ngClass]="{'selected': tabSelected == 'task'}">
+          <ion-badge class="legal-case-badge" color="danger" *ngIf="tasks.length > 0">
+            {{ tasks.length }}
+          </ion-badge>
+          <ion-button fill="clear" color="medium" (click)="tabSelected = 'task'" size="small">
+            Tareas <ion-icon slot="end" name="checkbox-outline"></ion-icon>
+          </ion-button>
+        </ion-col>
+
+        <ion-col size="1" class="action-tab" [ngClass]="{'selected': tabSelected == 'agenda'}">
+          <ion-button fill="clear" color="medium" (click)="tabSelected = 'agenda'" size="small">
+            Agenda <ion-icon slot="end" name="calendar-outline"></ion-icon>
+          </ion-button>
+        </ion-col>
+
+        <ion-col size="1" class="action-tab" [ngClass]="{'selected': tabSelected == 'bank'}"
+          [style.cursor]="'not-allowed'">
+          <ion-button [disabled]="true" fill="clear" color="medium" (click)="tabSelected = 'bank'" size="small">
+            Caja <ion-icon slot="end" name="receipt-outline"></ion-icon>
+          </ion-button>
+        </ion-col>
+
+        <ion-col size="1" class="action-tab" [ngClass]="{'selected': tabSelected == 'flow'}">
+          <ion-button fill="clear" color="medium" (click)="tabSelected = 'flow'" size="small">
+            Flujo <i slot="end" class="fa-solid fa-share-nodes margin-left-05"></i>
+          </ion-button>
+        </ion-col>
+
+        <ion-col size="1" class="action-tab1" *ngIf="tabSelected == 'flow'">
+          <ion-button size="small" color="success" class="play-button" fill="outline" (click)="onPlayBtn()">
+            <ion-icon slot="icon-only" name="play-outline"></ion-icon>
+          </ion-button>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+
+    <!-- Contenido pestaña Info -->
+    <ion-item lines="none" *ngIf="tabSelected == 'info'">
+      <ion-grid class="contend-tab-grid ion-padding">
+        <ion-row>
+          <ion-col [size]="isLandscape ? 6 : 12">
+            <ion-label position="stacked">Fecha de Inicio</ion-label>
+            <ion-input readonly type="text" formControlName="startDate" name="startDate" required></ion-input>
+          </ion-col>
+          <ion-col [size]="isLandscape ? 6 : 12">
+            <ion-label position="stacked">Proceso</ion-label>
+            <ion-input readonly type="text" formControlName="processName" name="processName" required></ion-input>
+          </ion-col>
+        </ion-row>
+
+        <ion-row>
+          <h5> Lista de Formularios</h5>
+        </ion-row>
+
+        <ion-row class="margin-top-1">
+          <!-- Lista de formularios -->
+          <ion-col [size]="isLandscape ? 5 : 12">
+            <ng-container *ngFor="let formCss of formCssList; let index = index">
+              <div *ngIf="formCss.step" [ngClass]="{
+                  'hovered-data-param-blue': formCssSelectedIndex == index,
+                  'hovered-data-param-green': formCssSelectedIndexOver == index
+                }" class="padding-left-1 scroll-menu-content cursor-pointer no-text-select"
+                (mouseover)="onSelectFormLoadedOver(index)" (mouseleave)="onSelectFormLoadedOver()"
+                (dblclick)="onEditClickForm(formCss.step)" (click)="onSelectFormLoaded(formCss, index)">
+                <div class="form-header">
+                  <ion-label class="col-size-80">
+                    {{ formCss.step.label && formCss.step.label.includes('Formulario') ? '' : 'Formulario: ' }}
+                    {{ formCss.step.label || '' }}
+                  </ion-label>
+                  <ion-button size="small" color="medium" fill="solid"
+                    class="margin-left-auto btn-edit-form col-size-10" (click)="onEditClickForm(formCss.step)">
+                    <ion-icon slot="icon-only" name="create-outline"></ion-icon>
+                  </ion-button>
+                </div>
+              </div>
+            </ng-container>
+          </ion-col>
+
+
+          <!-- Preview form-->
+          <ion-col [size]="isLandscape ? 7 : 12"
+            *ngIf="isLandscape && formCssSelected && formCssSelected.dataForm && formCssSelected.step && formCssSelected.step.form && formCssSelected.step.form.dataParams">
+            <preview-data-params [dataForm]="formCssSelected.dataForm" [isReadOnly]="true" [isPreview]="false"
+              (ngHasChanged)="onFormHasChanged($event,formCssSelected)"
+              (ngEditClick)="onEditClickForm(formCssSelected.step)" [dataParams]="formCssSelected.step.form.dataParams">
+            </preview-data-params>
+          </ion-col>
+        </ion-row>
+
+      </ion-grid>
+    </ion-item>
+
+    <ion-item class="" lines="none" *ngIf="tabSelected == 'acts'">
+      <ion-grid class="contend-tab-grid ion-padding">
+        <ion-row class="">
+          <ion-toolbar>
+            <ion-buttons slot="start">
+              <ion-button color="medium" fill="outline">
+                <ion-icon slot="icon-only" name="refresh-outline"></ion-icon>
+              </ion-button>
+              <ion-button color="medium" fill="outline">
+                <ion-icon slot="icon-only" name="add-outline"></ion-icon>
+              </ion-button>
+              <ion-button color="medium" fill="outline">
+                <ion-icon slot="icon-only" name="exit-outline"></ion-icon>
+              </ion-button>
+            </ion-buttons>
+
+            <ion-buttons slot="end">
+              <ion-button color="medium" fill="outline">
+                <ion-icon name="search-outline"></ion-icon>
+              </ion-button>
+            </ion-buttons>
+          </ion-toolbar>
+        </ion-row>
+        <div class="cd-container">
+          <div class="displaex">
+          </div>
+        </div>
+
+        <ion-row *ngFor="let legalAct of legalActs">
+          <ion-col class="col-size-5">
+            <ion-icon name="ellipse" class="margin-left-08" color="medium"></ion-icon>
+          </ion-col>
+          <ion-col class="col-size-95">
+            <div class="margin-left-1">
+              <ion-label *ngIf="legalAct.step && legalAct.step.keyCode == 'start'" class="display-flex">
+                {{ legalAct.name }}
+              </ion-label>
+
+              <ion-label *ngIf="legalAct.step && legalAct.step.keyCode == 'validity'" class="display-flex">
+                <div class="icon-legal-act">⚇</div> {{ legalAct.name }}
+              </ion-label>
+
+              <ion-label *ngIf="legalAct.step && legalAct.step.keyCode == 'form'" class="display-flex">
+                <div class="icon-legal-act">📄</div> {{ legalAct.name }}
+              </ion-label>
+
+              <ion-label *ngIf="legalAct.step && legalAct.step.keyCode == 'agend'" class="display-flex">
+                <div class="icon-legal-act">🗓️</div> {{ legalAct.name }}
+              </ion-label>
+
+              <ion-label *ngIf="legalAct.step && legalAct.step.keyCode == 'task'" class="display-flex">
+                <div class="icon-legal-act">📋</div> {{ legalAct.name }}
+              </ion-label>
+
+              <ion-label *ngIf="legalAct.step && legalAct.step.keyCode == 'notify'" class="display-flex">
+                <div class="icon-legal-act">📧</div> {{ legalAct.name }}
+              </ion-label>
+
+              <ion-label>{{ legalAct.startDate }}</ion-label>
+              <ion-label>{{ legalAct.comments }}</ion-label>
+            </div>
+          </ion-col>
+        </ion-row>
+      </ion-grid>
+    </ion-item>
+
+    <ion-item class="" lines="none" *ngIf="tabSelected == 'task'">
+      <ion-grid class="contend-tab-grid col-size-99 ion-padding">
+        <ion-row class="">
+          <ion-toolbar>
+            <ion-buttons slot="start">
+              <ion-button color="medium" fill="outline">
+                <ion-icon slot="icon-only" name="refresh-outline"></ion-icon>
+              </ion-button>
+              <ion-button color="medium" fill="outline">
+                <ion-icon slot="icon-only" name="add-outline"></ion-icon>
+              </ion-button>
+            </ion-buttons>
+            <h6 class="ion-text-center">Tareas Pendientes</h6>
+            <ion-buttons slot="end">
+              <ion-button color="medium" fill="outline">
+                <ion-icon name="search-outline"></ion-icon>
+              </ion-button>
+            </ion-buttons>
+          </ion-toolbar>
+        </ion-row>
+        <div class="cd-container">
+          <div class="displaex">
+          </div>
+        </div>
+
+        <ion-row *ngFor="let task of tasks">
+          <ion-col class="col-size-5">
+            <ion-icon name="ellipse" class="margin-left-08" color="medium"></ion-icon>
+          </ion-col>
+          <ion-col class="col-size-95">
+            <div class="margin-left-1">
+              <ion-label>{{ task.title }}</ion-label>
+              <ion-label>{{ task.startDate }}</ion-label>
+              <ion-label>{{ task.comments }}</ion-label>
+            </div>
+          </ion-col>
+        </ion-row>
+      </ion-grid>
+    </ion-item>
+
+    <ion-item class="" lines="none" *ngIf="tabSelected == 'agenda'">
+      <ion-grid class="contend-tab-grid col-size-99 ion-padding">
+        <ion-row class="">
+          <ion-toolbar>
+            <ion-buttons slot="start">
+              <ion-button color="medium" fill="outline">
+                <ion-icon slot="icon-only" name="refresh-outline"></ion-icon>
+              </ion-button>
+              <ion-button color="medium" fill="outline" (click)="onPresenterNewAgend()">
+                <ion-icon slot="icon-only" name="add-outline"></ion-icon>
+              </ion-button>
+            </ion-buttons>
+            <h6 class="ion-text-center">Agenda</h6>
+            <ion-buttons slot="end">
+              <ion-button color="medium" fill="outline">
+                <ion-icon name="search-outline"></ion-icon>
+              </ion-button>
+            </ion-buttons>
+          </ion-toolbar>
+        </ion-row>
+        <div class="cd-container">
+          <div class="displaex">
+          </div>
+        </div>
+
+        <ion-row *ngFor="let agenda of agendas">
+          <ion-col class="col-size-5">
+            <ion-icon name="ellipse" class="margin-left-08" color="medium"></ion-icon>
+          </ion-col>
+          <ion-col class="col-size-95">
+            <div class="margin-left-1">
+              <ion-label>{{ agenda.subject }}</ion-label>
+              <ion-label>{{ agenda.day }}</ion-label>
+              <ion-label>{{ agenda.time }}</ion-label>
+            </div>
+          </ion-col>
+        </ion-row>
+      </ion-grid>
+    </ion-item>
+
+    <ion-item class="" lines="none" *ngIf="tabSelected == 'notes'">
+      <ion-grid class="contend-tab-grid col-size-99 ion-padding">
+        <ion-row class="">
+          <h4>Notas</h4>
+          <ion-textarea aria-readonly="true" readonly placeholder="Comentarios" [autoGrow]="true" [disabled]="true"
+            formControlName="comments">
+          </ion-textarea>
+        </ion-row>
+      </ion-grid>
+    </ion-item>
+
+    <ion-item class="process-flow-content margin-top-2" lines="none" *ngIf="tabSelected == 'flow'">
+      <app-process-flow #processFlow [process]="process" [stepHistories]="stepHistories" [nextStepList]="nextStepList"
+        [ajustAnchor]="true" (ngSelectStep)="onSelectStep($event)"></app-process-flow>
+    </ion-item>
+
+  </form>
+
+  <!-- Modal embebido visualmente -->
+  <div *ngIf="newFormParamsOpen && formCssSelected" class="modal-overlay">
+    <div class="modal-content"
+      [style.width]="formCssSelected.step.form && formCssSelected.step.form.panelWidth ? formCssSelected.step.form.panelWidth + '%'  : '65%'">
+      <app-new-form-params #newFormParams [stepCss]="formCssSelected" [stepHistory]="stepHistorySelected"
+        (ngClose)="onCloseNewFormParam($event)"></app-new-form-params>
+    </div>
+  </div>
+
+</ion-content>

@@ -1,0 +1,56 @@
+ion-segment {
+  background: #E4E4E4;
+  border-radius: 0;
+}
+
+ion-segment-button {
+  --color-checked: #3F3F3F;
+  --background-checked: #F1F3F4;
+  --border-radius: 0;
+  --indicator-color: transparent;
+  transition: background-color 0.3s ease;
+  height: 100%;
+  margin-top: 0rem;
+}
+
+ion-segment-button.disabled {
+  pointer-events: none;
+  cursor: not-allowed;
+  opacity: 0.3;
+}
+
+ion-segment-button ion-icon {
+  font-size: 18px;
+  margin-top: 4px;
+}
+
+ion-segment-button.ios::part(indicator) {
+  background: transparent;
+}
+
+.check-value-legend {
+  border: 1px solid lightgray;
+  border-radius: 16px;
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+}
+
+.btn-close {
+  display: flex;
+  justify-content: flex-end;
+  padding: 8px;
+}
+
+.margin-ctrl ion-item {
+  --background: var(--background-color-light-gray);
+}
+
+.margin-ctrl * {
+  padding: 0;
+}
+
+.content-segment {
+  height: 80vh;
+  overflow-y: auto;
+  overflow-x: hidden;
+}

@@ -1,0 +1,56 @@
+<ion-header>
+  <ion-toolbar class="background-color-dark-blue">
+    <ion-title class="font-weight-500">
+      Método de Pago
+    </ion-title>
+    <ion-buttons slot="end">
+      <ion-button fill="clear" color="light" size="small" (click)="closeModal()" class="icon-close">
+        <ion-icon slot="icon-only" name="close"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+
+<ion-content class="ion-padding" [fullscreen]="true">
+  <p>Por favor confirma el monto para el método de pago: {{ paymentMethodLabel }}
+  </p>
+
+  <ion-item lines="none" [style.opacity]="checkedBox ? 1 : 0.5 ">
+    <ion-checkbox slot="start" [(ngModel)]="checkedBox" [style.opacity]="checkedBox2 || !checkedBox ? 0.5 : 1"
+      (ionChange)="onCheckboxChange()"></ion-checkbox>
+    <ion-label>Aplicar monto total {{ pendingAmount | COP }}</ion-label>
+  </ion-item>
+
+  <ion-item lines="none">
+    <ion-checkbox slot="start" [(ngModel)]="checkedBox2" (ionChange)="onCheckbox2Change()"></ion-checkbox>
+
+    <ion-input [readonly]="!checkedBox2" [style.opacity]="checkedBox || !checkedBox2 ? 0.5 : 1"
+      [(ngModel)]="currentAmountFormat" (ionInput)="onInputAmount($event)" placeholder="Ingresa el valor del pago"
+      label="Pago parcial" labelPlacement="start" fill="outline">
+    </ion-input>
+  </ion-item>
+
+  <ion-item lines="none">
+    <div>Saldo:</div>
+    <div>{{ (pendingAmount - (currentAmount || 0)) | COP }}</div>
+  </ion-item>
+ 
+</ion-content>
+
+
+<!-- Botones de accion -->
+<ion-footer class="ion-padding">
+  <ion-row class="ion-justify-content-end">
+    <ion-col size="6">
+      <ion-button color="medium" fill="outline" expand="block" (click)="closeModal()">
+        Cancelar
+      </ion-button>
+    </ion-col>
+    <ion-col size="6">
+      <ion-button color="secondary" expand="block" (click)="onConfirm()">
+        Aceptar
+      </ion-button>
+    </ion-col>
+  </ion-row>
+</ion-footer>

@@ -1,0 +1,21 @@
+.client-search-bar {
+    max-width: 1rem;
+}
+
+.legal-case-item {
+    padding: .5rem;
+    background-color: rgb(173, 216, 230, 0.8);
+    border: 1px solid lightgrey;
+    border-radius: 1rem;
+    margin-left: .5rem;
+    cursor: pointer;
+}
+
+.legal-case-item:hover {
+    background-color: rgb(173, 216, 230, 0.5) !important;
+}
+
+.legal-case-container {
+    width: 10rem;
+    overflow-x: auto;
+}

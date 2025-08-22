@@ -1,0 +1,135 @@
+<ion-content [fullscreen]="true">
+  <ion-header>
+    <ion-toolbar>
+      <ion-buttons slot="start">
+        <ion-back-button [defaultHref]="backUrl" text=""></ion-back-button>
+      </ion-buttons>
+
+      <ion-title class="padding-left-2 ion-text-start">
+        <span (click)="goToBackUrl()" class="back-button-name">
+          {{ backUrl == '/client-list' ? 'Lista de Clientes' : 'Lista de Expedientes'}} </span>
+      </ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+  <div class="padding-3" *ngIf="process && client">
+    <ion-card class="padding-2">
+      <ion-card-header>
+        <form [formGroup]="legalCodeForm" novalidate>
+          <div class="display-flex">
+            <div class="col-size-60">
+              <ion-card-subtitle>{{ client.name }}</ion-card-subtitle>
+              <ion-card-title>{{ process.name }}</ion-card-title>
+            </div>
+            <div class="col-size-40">
+              <div class="margin-bottom-04 font-size-1">Código expediente</div>
+              <div>
+                <input formControlName="legalCaseCode" name="legal-case-code" class="height-2 padding-left-1" />
+                <div [style.color]="'red'" *ngIf="!legalCodeForm.valid"> Codigo requerido </div>
+              </div>
+            </div>
+          </div>
+        </form>
+      </ion-card-header>
+
+      <ion-card-content>
+
+        <ng-container *ngFor="let pageStepCss of pageStepListCss">
+          <ng-container *ngIf="!pageLoading && pageStepCss.stepCss && pageStepCss.stepCss.step">
+
+            <!-- Preview form-->
+            <preview-data-params *ngIf="pageStepCss.stepCss.step.form && pageStepCss.stepCss.step.form.dataParams"
+              [isPreview]="false" [dataFormAux]="legalCodeForm" (ngHasChanged)="onFormHasChanged($event,pageStepCss)"
+              [dataParams]="pageStepCss.stepCss.step.form.dataParams">
+            </preview-data-params>
+
+          </ng-container>
+
+          <div class="margin-top-1">
+            <!--Pages Buttons-->
+            <ion-text color="danger"
+              *ngIf="clickForm && pageStepCss.stepCss.dataForm && !pageStepCss.stepCss.dataForm.valid">
+              Completa los datos del formulario
+            </ion-text>
+
+            <ion-text color="danger"
+              *ngIf="pageStepCss.stepCss.errorMessage">{{pageStepCss.stepCss.errorMessage}}</ion-text>
+
+            <ion-text *ngIf="!clickForm || ( pageStepCss.stepCss.dataForm && pageStepCss.stepCss.dataForm.valid)">
+              &nbsp;&nbsp;&nbsp;
+            </ion-text>
+
+            <!-- FAB botón Atrás -->
+            <ion-fab vertical="bottom" horizontal="end" slot="fixed" class="back-btn">
+              <ion-fab-button size="small" (click)="backStep(pageStepCss)" color="medium"
+                [disabled]="pageStepCss.position == 0">
+                <ion-icon name="chevron-back-circle-outline"></ion-icon>
+                <div> Atrás </div>
+              </ion-fab-button>
+            </ion-fab>
+
+            <!-- FAB botón Siguiente / Enviar -->
+            <ion-fab vertical="bottom" horizontal="end" slot="fixed"
+              *ngIf="pageStepCss.stepCss.dataForm && pageStepCss.stepCss.step">
+              <ion-fab-button size="small" color="secondary" (click)="onFormSubmit(pageStepCss)">
+                <div> {{ pageStepCss.stepCss.state === 'A' ? 'Siguiente' : 'Continuar'}}
+                </div>
+                <ion-icon [name]="pageStepCss.stepCss.step.keyCode == 'notify' ? 
+              (pageStepCss.stepCss.state === 'A' ? 'chevron-forward-circle-outline' : 'send-outline') : 
+              'chevron-forward-circle-outline'">
+                </ion-icon>
+              </ion-fab-button>
+            </ion-fab>
+          </div>
+
+        </ng-container>
+
+        <ng-container *ngIf="pageLoading">
+          <div>
+            <ion-text color="danger">
+              <ion-skeleton-text animated style="width: 80%; height: 1rem;"></ion-skeleton-text>
+            </ion-text>
+            <ion-text color="primary">
+              <ion-skeleton-text animated style="width: 60%; height: 1rem;"></ion-skeleton-text>
+            </ion-text>
+            <div>
+              <ion-item>
+                <ion-label>
+                  <ion-skeleton-text animated style="width: 100%; height: 2rem;"></ion-skeleton-text>
+                </ion-label>
+              </ion-item>
+              <ion-item>
+                <ion-label>
+                  <ion-skeleton-text animated style="width: 100%; height: 5rem;"></ion-skeleton-text>
+                </ion-label>
+              </ion-item>
+              <ion-item>
+                <ion-label>
+                  <ion-skeleton-text animated style="width: 100%; height: 2rem;"></ion-skeleton-text>
+                </ion-label>
+              </ion-item>
+            </div>
+            <!-- Skeleton para los botones -->
+            <ion-grid>
+              <ion-row>
+                <ion-col class="col-size-60">
+                </ion-col>
+                <ion-col class="col-size-20">
+                  <ion-button class="height-3" size="full" disabled>
+                    <ion-skeleton-text animated style="width: 100%; height: 30px;"></ion-skeleton-text>
+                  </ion-button>
+                </ion-col>
+                <ion-col class="col-size-20">
+                  <ion-button class="height-3" size="full" disabled>
+                    <ion-skeleton-text animated style="width: 100%; height: 30px;"></ion-skeleton-text>
+                  </ion-button>
+                </ion-col>
+              </ion-row>
+            </ion-grid>
+          </div>
+        </ng-container>
+
+      </ion-card-content>
+    </ion-card>
+  </div>
+</ion-content>

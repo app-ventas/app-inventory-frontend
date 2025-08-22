@@ -1,0 +1,59 @@
+ .category-field {
+    cursor: pointer;
+    height: 3rem;
+ }
+
+ .category-field:hover {
+    background-color: #f1f1f1;
+    --ion-color-base: #f1f1f1;
+ }
+
+ .tree-item {
+    display: flex;
+    align-items: center;
+    padding: 0;
+    font-size: 15px;
+    --background: transparent;
+    transition: background 0.3s ease;
+    border-radius: 6px;
+    min-width: 13rem;
+    margin-left: 1rem;
+    cursor: pointer;    
+    --padding-start: 0;
+    --inner-padding-end: 0.1rem;
+ }
+
+ .tree-item:hover {
+    background-color: #cfcfcf !important;
+ }
+
+ .category-selected {
+    --background: #cfcfcf !important;
+ }
+
+ .tree-item ion-icon {
+    margin-right: 8px;
+    font-size: 18px;
+    color: #4a4a4a;
+ }
+
+ .tree-item button {
+    margin-right: 4px;
+    --padding-start: 0;
+    --padding-end: 0;
+    --background: transparent;
+    --box-shadow: none;
+    --color: #4a4a4a;
+    --border-radius: 50%;
+    height: 30px;
+    width: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+ }
+
+ .sub-category-list {
+    position: relative;
+    margin-left: 1rem;
+    border-left: 1px dashed #ccc;
+ }

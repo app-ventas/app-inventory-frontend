@@ -1,0 +1,302 @@
+<ion-content class="form-edit-container">
+
+  <!--Load Templates files  -->
+  <ion-button id="popover-trigger" size="small" color="medium" class="templates-config-btn">
+    <ion-icon name="settings-outline"></ion-icon>
+  </ion-button>
+  <ion-popover trigger="popover-trigger" triggerAction="click" [dismissOnSelect]="true">
+    <ng-template>
+      <ion-list>
+        <ion-item button (click)="onLoadTemplateParam()">
+          <ion-icon name="folder-open-outline" slot="start"></ion-icon>
+          Cargar template
+        </ion-item>
+
+        <ion-item button (click)="onSaveTemplate()">
+          <ion-icon name="save-outline" slot="start"></ion-icon>
+          Guardar template
+        </ion-item>
+      </ion-list>
+    </ng-template>
+  </ion-popover>
+
+  <div class="display-flex margin-top-1">
+    <div class="border-icon-primary" [acDraggableFormParam]="{
+            formParam:{
+              keyCode:'title',
+              label:'Título', 
+              fontColor:'', 
+              fontSize:'25',
+              paddingTop: '1',
+              textAlign: 'ion-text-center'
+            }}">
+      <div class="font-size-06 ion-text-center">
+        Título
+      </div>
+    </div>
+    <div class="border-icon-primary" [acDraggableFormParam]="{
+        formParam:{
+          keyCode:'title', label:'Subtítulo', 
+          fontColor:'', 
+          fontSize:'14',
+          paddingTop: '0.5',
+          textAlign: 'ion-text-center'
+        }}">
+      <div class="font-size-06 ion-text-center">
+        Subtítulo
+      </div>
+    </div>
+    <div class="border-icon-primary" [acDraggableFormParam]="{
+            formParam:{
+              keyCode:'paragraph', 
+              value:'Párrafo',
+              label:'Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis',
+              labelColor:'primary',
+              fontColor:'', fontSize:'16',
+              paddingTop: '1',
+              textAlign: 'ion-text-center'
+            }}">
+      <div class="font-size-06 ion-text-center">
+        Párrafo
+      </div>
+    </div>
+    <div class="border-icon-primary" [acDraggableFormParam]="{
+           formParam:{
+            keyCode: 'line',
+            class:'',
+            width: '60%',
+            fontSize: '2',
+            borderColor: '#7574a4',
+            margin:'auto',
+            borderStyle: 'solid' }}">
+      <div>
+        <div class="line-medium"></div>
+      </div>
+    </div>
+    <div class="border-icon-primary" [acDraggableFormParam]="{
+            formParam:{
+             keyCode: 'imagen',
+             class:'',
+             label: '',
+             slotLabel:'start',
+             width: '',
+             margin:'auto' }}">
+      <div class="font-size-1 margin-left-03">
+        <i class="fa fa-image"></i>
+      </div>
+    </div>
+  </div>
+
+  <div class="display-flex margin-top-1">
+    <div class="border-icon-primary large" [acDraggableFormParam]="{ 
+        formParam:{
+            keyCode: 'input',
+            inputType: 'text',
+            label: 'Campo de texto',
+            class: '',
+            placeholder: 'Ingrese un valor',
+            value: '',
+            readonly: false,
+            disabled: false,
+            labelPlacement: 'stacked',
+            clearInput: 'true',
+            clearOnEdit: 'true',
+            fill: 'outline',
+            errorText: 'Campo inválido',
+            counter: true,
+            maxlength: 150,
+            color: 'primary' } }">
+      <div class="font-size-06 ion-text-center">
+        <div class="font-size-06">
+          <i class="fa fa-font"></i>
+        </div>
+        <div>Texto</div>
+      </div>
+    </div>
+
+    <div class="border-icon-primary large" [acDraggableFormParam]="{ 
+        formParam:{
+            keyCode: 'input',
+            inputType: 'number',
+            label: 'Campo Numérico',
+            class: '',
+            placeholder: '',
+            value: '',
+            readonly: false,
+            disabled: false,
+            labelPlacement: 'stacked',
+            clearInput: 'true',
+            clearOnEdit: 'true',
+            fill: 'outline',
+            errorText: 'Campo inválido',
+            counter: true,
+            maxlength: 150,
+            color: 'primary' } }">
+      <div class="font-size-06 ion-text-center">
+        <div class="font-size-06">
+          <i class="fa fa-hashtag"></i>
+        </div>
+        <div>Número</div>
+      </div>
+    </div>
+
+    <div class="border-icon-primary large" [acDraggableFormParam]="{ 
+        formParam:{
+            keyCode: 'input',
+            inputType: 'textarea',
+            label: 'Comentarios',
+            class: '',
+            placeholder: '',
+            value: '',
+            readonly: false,
+            disabled: false,
+            labelPlacement: 'stacked',
+            clearInput: 'true',
+            clearOnEdit: 'true',
+            fill: 'outline',
+            errorText: 'Campo inválido',
+            counter: true,
+            maxlength: 150,
+            color: 'primary' } }">
+      <div class="font-size-06 ion-text-center">
+        <div class="font-size-06">
+          <i class="fa fa-comment-alt"></i>
+        </div>
+        <div>Nota</div>
+      </div>
+
+    </div>
+    <div class="border-icon-primary large" [acDraggableFormParam]="{ 
+        formParam:{
+            keyCode: 'input',
+            inputType: 'date',
+            label: 'Campo de Fecha',
+            class: '',
+            value: '',
+            readonly: false,
+            disabled: false,
+            labelPlacement: 'stacked',
+            clearInput: 'true',
+            clearOnEdit: 'true',
+            fill: 'outline',
+            errorText: 'Campo inválido',
+            counter: true,
+            maxlength: 150,
+            color: 'primary' } }">
+      <div class="font-size-06 ion-text-center">
+        <div class="font-size-06">
+          <i class="fa fa-calendar"></i>
+        </div>
+        <div>Fecha</div>
+      </div>
+
+    </div>
+    <div class="border-icon-primary large" [acDraggableFormParam]="{ 
+        formParam:{
+            keyCode: 'input',
+            inputType: 'checkbox',
+            label: 'Aceptar términos',
+            checkbox: { 
+              layout: 'column',
+              multiple: true,
+              items:[ {label:'si',value:'si'}, {label:'no',value:'no'} ] 
+            },
+            placeholder: 'Ingrese un valor',
+            labelPlacement: 'stacked',
+            color: 'primary' } }">
+      <div class="font-size-06 ion-text-center">
+        <div class="font-size-06">
+          <i class="fa fa-check-square"></i>
+        </div>
+        <div>Check</div>
+      </div>
+    </div>
+  </div>
+
+  <h6 class="margin-top-08 font-size-08 margin-left-1 margin-bottom-1" [style.color]="'var(--ion-color-secondary)'">
+    <strong>Lista de Elementos</strong>
+  </h6>
+  <div *ngIf="dataParams" #scrollContainer class="data-form-param-list scroll-menu-content" acDroppable
+    (acDrop)="onAddStepOrDataParam($event)">
+
+    <div class="display-field" *ngFor="let dataForm of dataParams; let index = index;">
+      <div class="col-size-85 data-form-param-content" [acDraggableFormParam]="{formParamIndex:index}"
+        (mouseover)="onHoverElement(index)" (mouseleave)="onHoverElementLeave()" (click)="onClickElement(index)"
+        [ngClass]="{'required': dataForm.required }">
+        <div class="data-form-param display-flex" id="index-form-{{index}}" [ngClass]="{
+            'hovered-data-param-green': hoverFormParamIndex === index,
+            'hovered-data-param-blue': selectedDataParamIndex === index}">
+          <div class="col-size-80">
+            <div class="required-leyend" *ngIf="dataForm.required">*</div>
+            {{ dataForm.keyCode == 'imagen' ? 'Imagen': dataForm.keyCode == 'line' ? 'Espacio' :dataForm.label
+            }} &nbsp;
+          </div>
+          <div class="col-size-10">
+            <div class="border-icon-primary mini" *ngIf="dataForm.keyCode == 'title'">
+              <div class="font-size-06">
+                Título
+              </div>
+            </div>
+            <div class="border-icon-primary mini paragraph" *ngIf="dataForm.keyCode == 'paragraph'">
+              <div class="font-size-06">
+                Párrafo
+              </div>
+            </div>
+            <div class="border-icon-primary mini" *ngIf="dataForm.keyCode == 'line'">
+              <div class="line-medium"></div>
+            </div>
+            <div class="border-icon-primary mini" *ngIf="dataForm.keyCode == 'imagen'">
+              <div class="font-size-1 margin-left-03">
+                <i class="fa fa-image"></i>
+              </div>
+            </div>
+            <div class="border-icon-primary mini" *ngIf="dataForm.keyCode == 'input' && dataForm.inputType == 'text'">
+              <div class="">
+                <i class="fa fa-font"></i>
+              </div>
+            </div>
+            <div class="border-icon-primary mini" *ngIf="dataForm.keyCode == 'input' && dataForm.inputType == 'number'">
+              <div class="">
+                <i class="fa fa-hashtag"></i>
+              </div>
+            </div>
+            <div class="border-icon-primary mini" *ngIf="dataForm.keyCode == 'input' && dataForm.inputType == 'date'">
+              <div class="font-size-1 margin-left-03">
+                <i class="fa fa-calendar"></i>
+              </div>
+            </div>
+            <div class="border-icon-primary mini" *ngIf="dataForm.keyCode == 'input' && dataForm.inputType == 'checkbox'">
+              <div class="font-size-1 margin-left-03">
+                <i class="fa fa-check-square"></i>
+              </div>
+            </div>
+            <div class="border-icon-primary mini" *ngIf="dataForm.keyCode == 'input' && dataForm.inputType == 'textarea'">
+              <div class="font-size-1 margin-left-03">
+                <i class="fa fa-comment-alt"></i>
+              </div>
+            </div>
+          </div>
+          <div class="col-size-10 ion-text-end icon-garbage padding-top-03"
+            (click)="onDeleteDataParam(index, dataParams)">
+            <ion-icon name="trash-outline" slot="icon-only" color="danger"></ion-icon>
+          </div>
+        </div>
+      </div>
+
+      <!-- Botones subir / bajar -->
+      <div class="col-size-15 display: flex; align-buttons">
+        <ion-button [style.opacity]="index != 0 ? 1 : 0" [disabled]="index == 0" size="small" color="medium"
+          fill="clear" class="btn-form-param-up" (click)="dataFormOrder(dataParams, index, 'up')">
+          <ion-icon slot="icon-only" name="arrow-up-outline"></ion-icon>
+        </ion-button>
+
+        <ion-button [style.opacity]="index < dataParams.length - 1 ? 1 : 0" [disabled]="index == dataParams.length - 1"
+          size="small" color="medium" fill="clear" class="btn-form-param-down"
+          (click)="dataFormOrder(dataParams, index, 'down')">
+          <ion-icon slot="icon-only" name="arrow-down-outline"></ion-icon>
+        </ion-button>
+      </div>
+
+    </div>
+  </div>
+</ion-content>

@@ -1,0 +1,21 @@
+<ion-row>
+  <ion-col size="12">
+    <h6>Buscar cliente</h6>
+  </ion-col>
+  <ion-col [size]="isSmallScreen ? 12 : 6">
+    <ion-label position="stacked">Buscar por nombre</ion-label>
+    <ion-input [(ngModel)]="filterName" (ionBlur)="filterClient()" (ionInput)="setFilterClient('name')"
+      placeholder="Nombre del cliente">
+    </ion-input>
+    <ion-icon class="icon-seach-in-input" name="search-outline" aria-hidden="true"></ion-icon>
+  </ion-col>
+  <ion-col [size]="isSmallScreen ? 12 : 6">
+    <ion-label position="stacked">Buscar por celular o cédula</ion-label>
+    <ion-input [(ngModel)]="filterNumber" (ionInput)="setFilterClient('number')" (ionBlur)="filterClient()"
+      placeholder="Celular">
+    </ion-input>
+    <ion-icon class="icon-seach-in-input" name="search-outline" aria-hidden="true"></ion-icon>
+  </ion-col>
+</ion-row>
+
+</ion-grid>

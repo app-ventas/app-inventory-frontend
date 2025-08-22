@@ -1,0 +1,112 @@
+.string-format {
+    padding: 1rem;
+    margin-bottom: 1rem;
+    margin-top: 1rem;
+    border-radius: 10rem;
+}
+
+ion-button.button-module {
+    height: 3rem;
+    width: 100%;
+    --ripple-color: lightgray;
+}
+
+
+.button-module {
+    position: relative;
+
+    .button-text {
+        position: absolute;
+        top: 0;
+        left: 0;
+    }
+}
+
+.ripple-parent {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid lightgray;
+    cursor: pointer;
+}
+
+.rounded-rectangle {
+    width: 7rem;
+    height: 4rem;
+    border-radius: 8px;
+    padding: 0.5rem 0 0.5rem 0;
+    text-align: center;
+}
+
+.module-label {
+    margin: auto;
+    font-size: 0.9rem;
+    width: 100%;
+    height: 100%;
+    text-align: center;
+    vertical-align: revert-layer;
+    padding-top: 0rem;
+}
+
+.padding {
+    padding-left: 1rem;
+    padding-right: 1rem;
+}
+
+.selectedItem .border-icon-primary {
+
+    border-color: white;
+
+    div {
+        color: white;
+    }
+}
+
+.border-icon-primary {
+    border-radius: .5rem;
+    border: 1px solid var(--ion-color-secondary);
+    padding: .3rem 0.2rem;
+    font-size: .7rem;
+    width: 2rem;
+
+    div {
+        color: var(--ion-color-secondary);
+    }
+
+    .textarea-icon {
+        .line {
+            border: 1px solid var(--ion-color-secondary);
+            height: .1rem;
+            width: .95rem;
+            margin-bottom: .1rem;
+        }
+    }
+
+    .line-medium {
+        border: 1px solid var(--ion-color-secondary);
+        margin-top: .4rem;
+        width: 1rem;
+        margin-left: .19rem;
+    }
+
+    .border-tittle {
+        background-color: red;
+    }
+}
+
+.rounded-action {
+    width: 3rem;
+    height: 3rem;
+    border-radius: 8px;
+    padding: 0.1rem;
+}
+
+.action-label {
+    margin-left: auto;
+    position: absolute;
+    top: 0rem;
+    font-size: .8rem;
+}
+
+.error-empty {
+    border: 1px solid red;
+}

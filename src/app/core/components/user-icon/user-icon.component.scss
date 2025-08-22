@@ -1,0 +1,17 @@
+.avatar-color {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%; /* redondo como avatar */
+  margin: auto;
+  
+  .initials {
+      font-weight: bold;
+      text-transform: uppercase;
+      line-height: 1; /* evitar que suba o baje verticalmente */
+    }
+}
+    
+.user-avatar {
+    margin: auto;
+}

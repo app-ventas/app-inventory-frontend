@@ -1,0 +1,106 @@
+.badge-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    gap: 10px;
+    align-items: center;
+}
+
+.badge-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #f4f4f4;
+    border-radius: 12px;
+    padding: .3rem .5rem;
+    font-size: 80%;
+    text-align: center;
+    cursor: pointer;
+
+    div {
+        width: 100%;
+    }
+}
+
+.badge-item.removed::before {
+    content: "";
+    width: 5.3rem;
+    height: 0rem;
+    border-bottom: 1px solid var(--ion-color-medium);
+    position: absolute;
+    border-style: groove;
+}
+
+.badge-item:hover {
+    background: #e0e0e0;
+}
+
+.badge-item ion-badge {
+    flex-grow: 1;
+    text-align: center;
+}
+
+.filter-icon-button {
+    position: absolute;
+    top: -1rem;
+    left: -4rem;
+    font-size: 1.5rem;
+}
+
+.templates-config-btn {
+    height: 3rem;
+    position: absolute;
+    font-size: 1.3rem;
+    margin-top: 1rem;
+    z-index: 10;
+    left: 0.6rem;
+}
+
+.chart-type-grid {
+    width: 1rem;
+    position: absolute;
+    margin-left: -3rem;
+}
+
+.chart-type-icon {
+    --ion-color-base: #e0e0e0 !important;
+    --ion-color-contrast: black !important;
+}
+
+.group-by-grid {
+    position: relative;
+}
+
+ion-fab {
+    margin-top: var(--ion-safe-area-top, 0);
+}
+
+.fab-chart-type {
+    margin-left: var(--ion-safe-area-left, 0);
+    margin-left: 10rem;
+}
+
+.edit-name-container {
+    cursor: pointer;
+
+    .edit-name-btn {
+        background: #e0e0e0;
+        background-color: #e0e0e0;
+        display: none;
+        position: absolute;
+    }
+}
+
+.edit-name-container:hover {
+    background-color: #f4f4f4;
+    border-radius: 1rem;
+
+    .edit-name-btn {
+        display: block;
+    }
+}
+
+canvas {
+  display: block;
+  width: 100% !important;
+  height: auto !important;
+}

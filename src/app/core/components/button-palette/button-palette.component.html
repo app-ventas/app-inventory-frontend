@@ -1,0 +1,25 @@
+<div class="carousel-container">
+  <button class="nav-btn" (click)="prevSlide()">‹</button>
+
+  <div class="carousel">
+    <div
+      class="color-box"
+      *ngFor="let color of visibleColors"
+      [style.backgroundColor]="color.background"
+      [style.color]="color.colorContrast"
+      [style.border]="'1px solid ' + color.borderColor"
+      [class.selected]="selectedColor === color"
+      (click)="selectColor(color)"
+    ><span [style.color]="color.colorContrast">A</span></div>
+  </div>
+
+  <button class="nav-btn" (click)="nextSlide()">›</button>
+</div>
+
+<div class="dots">
+  <span
+    *ngFor="let page of pages; let idx = index"
+    [class.active]="idx === currentPage"
+    class="dot"
+  ></span>
+</div>

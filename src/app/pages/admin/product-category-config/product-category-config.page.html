@@ -1,0 +1,220 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>Configuración de Catálogo</ion-title>
+
+    <ion-buttons slot="end">
+      <ion-button id="new-category-button" fill="clear" (click)="onNewCategory()">
+        <ion-icon slot="start" name="folder-open-outline"></ion-icon>
+        Nueva Categoría
+      </ion-button>
+
+      <ion-button id="new-product-button" fill="solid" (click)="onNewProduct()">
+        <ion-icon slot="start" name="add-circle-outline"></ion-icon>
+        Nuevo Producto
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding" #scrollContainer>
+  <ion-grid>
+    <ion-row>
+      <ion-col [size]="isLandscape ? 6 : 12">
+        <h6>Lista de productos y categorías de ventas</h6>
+        <app-category-tree [categories]="categories" (onSelectCategory)="onSelectCategory($event)"
+          (onSelectProduct)="onSelectProduct($event)" (onSelectService)="onSelectService($event)"
+          [productSelected]="productSelected" [serviceSelected]="serviceSelected" [categorySelected]="categorySelected"
+          [searchTerm]="searchTerm">
+        </app-category-tree>
+      </ion-col>
+      <ion-col [size]="isLandscape ? 6 : 12">
+        <ng-container *ngIf="categorySelected">
+          <h6>Detalles de la Categoría</h6>
+
+          <ion-card class="product-card">
+            <ion-card-header>
+              <div class="card-header-row">
+                <ion-card-title class="ion-text-capitalize">
+                  {{ categorySelected.name }}
+                </ion-card-title>
+                <ion-button id="edit-category-button" fill="clear" (click)="onEditCategory(categorySelected)">
+                  <ion-icon name="create-outline" slot="icon-only"></ion-icon>
+                </ion-button>
+              </div>
+            </ion-card-header>
+
+            <ion-card-content>
+              <ion-text color="medium">
+                <p><strong>Descripción:</strong> {{ categorySelected.description || 'Sin descripción' }}</p>
+                <p><strong>Código:</strong> {{ categorySelected.offerCode || 'N/A' }}</p>
+              </ion-text>
+
+              <!-- Lista de productos -->
+              <ion-item class="ion-margin-top">
+                <ion-label><strong>Lista de Productos</strong></ion-label>
+                <ion-button id="add-product-category-button" fill="clear"
+                  (click)="onAddProductOnCategory(categorySelected)">
+                  <ion-icon slot="icon-only" name="add-circle-outline"></ion-icon>
+                </ion-button>
+                <ion-button fill="clear" slot="end" (click)="expandedProduct = !expandedProduct">
+                  <ion-icon [name]="expandedProduct ? 'chevron-up-outline' : 'chevron-down-outline'"
+                    slot="icon-only"></ion-icon>
+                </ion-button>
+              </ion-item>
+
+              <ion-list lines="none" *ngIf="expandedProduct">
+                <ion-item *ngFor="let product of categorySelected.products">
+                  <ion-label class="ion-text-wrap">
+                    <strong>{{ product.name }}</strong>
+                  </ion-label>
+                  <ion-label slot="end" color="success">
+                    {{ productPrice(categorySelected, product) }}
+                  </ion-label>
+
+                  <ion-button id="edit-product-button-2" size="small" color="secondary" fill="outline" slot="end"
+                    (click)="onEditProduct(product, getProductPrice(categorySelected,product))">
+                    <ion-icon name="create-outline" slot="icon-only"></ion-icon>
+                  </ion-button>
+
+                  <ion-button fill="outline" size="small" color="danger" slot="end"
+                    (click)="presenterDeleteProductInCategory(categorySelected, product)">
+                    <ion-icon name="trash-outline" slot="icon-only"></ion-icon>
+                  </ion-button>
+
+                </ion-item>
+              </ion-list>
+              <ion-text color="medium" *ngIf="expandedProduct && !categorySelected.products?.length">
+                <p class="ion-padding-start">Esta categoría no tiene productos o servicios.</p>
+              </ion-text>
+
+              <!-- Lista de subcategorías -->
+              <ion-item class="ion-margin-top">
+                <ion-label><strong>Lista de Subcategorías</strong></ion-label>
+                <ion-button id="add-subcategory-button" fill="clear"
+                  (click)="onAddCategoryOnCategory(categorySelected)">
+                  <ion-icon slot="icon-only" name="add-circle-outline"></ion-icon>
+                </ion-button>
+                <ion-button fill="clear" slot="end" (click)="expandedCategory = !expandedCategory">
+                  <ion-icon [name]="expandedCategory ? 'chevron-up-outline' : 'chevron-down-outline'"
+                    slot="icon-only"></ion-icon>
+                </ion-button>
+              </ion-item>
+
+              <ion-list lines="none" *ngIf="expandedCategory && categorySelected.subcategories?.length">
+                <ion-item *ngFor="let sub of categorySelected.subcategories">
+                  <ion-icon name="folder-outline" class="ion-margin-end" color="primary"></ion-icon>
+                  <ion-label>{{ sub.name }}</ion-label>
+                </ion-item>
+              </ion-list>
+
+              <ion-text color="medium" *ngIf="expandedCategory && !categorySelected.subcategories?.length">
+                <p class="ion-padding-start">Esta categoría no tiene subcategorías.</p>
+              </ion-text>
+            </ion-card-content>
+          </ion-card>
+        </ng-container>
+        <ng-container *ngIf="productSelected">
+          <h6>Detalles del Producto</h6>
+
+          <ion-card *ngIf="productSelected" class="product-card">
+            <ion-card-header>
+              <div class="card-header-row">
+                <ion-card-title class="ion-text-capitalize">
+                  {{ productSelected.name }}
+                </ion-card-title>
+                <ion-button id="edit-product-button-3" fill="clear" (click)="onEditProduct(productSelected, undefined)">
+                  <ion-icon name="create-outline" slot="icon-only"></ion-icon>
+                </ion-button>
+              </div>
+
+            </ion-card-header>
+
+            <ion-card-content>
+              <ion-text color="medium">
+                <p><strong>Descripción:</strong> {{ productSelected.description || 'Sin descripción' }}</p>
+                <p><strong>Código:</strong> {{ productSelected.offerCode || 'N/A' }}</p>
+              </ion-text>
+
+              <ion-item class="ion-margin-top">
+                <ion-label><strong>Lista de Categorías</strong></ion-label>
+                <ion-button id="add-category-product-button" fill="clear"
+                  (click)="onAddCategoryOnProduct(productSelected)">
+                  <ion-icon slot="icon-only" name="add-circle-outline"></ion-icon>
+                </ion-button>
+              </ion-item>
+
+              <ion-list lines="none">
+                <ion-item *ngFor="let priceCategory of productSelected.priceCategories">
+                  <ion-label class="ion-text-wrap">
+                    <strong>{{ priceCategory.category?.name }}</strong>
+                  </ion-label>
+                  <ion-label slot="end" color="success">
+                    {{ priceCategory.unitPrice | COP }}
+                  </ion-label>
+
+                  <ion-button id="edit-product-button" size="small" color="secondary" fill="outline" slot="end"
+                    (click)="onEditProduct(productSelected, priceCategory)">
+                    <ion-icon name="create-outline" slot="icon-only"></ion-icon>
+                  </ion-button>
+
+                  <ion-button id="remove-product-button" fill="outline" size="small" color="danger" slot="end"
+                    *ngIf="priceCategory.category"
+                    (click)="presenterDeleteProductInCategory(priceCategory.category, productSelected)">
+                    <ion-icon name="trash-outline" slot="icon-only"></ion-icon>
+                  </ion-button>
+
+                </ion-item>
+              </ion-list>
+            </ion-card-content>
+          </ion-card>
+        </ng-container>
+        <ng-container *ngIf="serviceSelected">
+          <h6>Detalles del Servicio</h6>
+
+          <ion-card *ngIf="serviceSelected" class="product-card">
+            <ion-card-header>
+              <div class="card-header-row">
+                <ion-card-title class="ion-text-capitalize">
+                  {{ serviceSelected.name }}
+                </ion-card-title>
+                <ion-button id="edit-service-button" fill="clear" (click)="onEditService(serviceSelected)">
+                  <ion-icon name="create-outline" slot="icon-only"></ion-icon>
+                </ion-button>
+              </div>
+            </ion-card-header>
+
+            <ion-card-content>
+              <ion-text color="medium">
+                <p><strong>Descripción:</strong> {{ serviceSelected.comments || 'Sin descripción' }}</p>
+                <p><strong>Código:</strong> {{ serviceSelected.offerCode || 'N/A' }}</p>
+              </ion-text>
+
+              <ion-item class="ion-margin-top">
+                <ion-label><strong>Lista de Categorías</strong></ion-label>
+              </ion-item>
+
+              <ion-list lines="none">
+                <ion-item *ngIf="serviceSelected.servicesPriceCategory">
+                  <ion-label class="ion-text-wrap">
+                    <strong>{{ serviceSelected.servicesPriceCategory.category?.name }}</strong>
+                  </ion-label>
+                  <ion-label slot="end" color="success">
+                    {{ serviceSelected.servicesPriceCategory.unitPrice | COP }}
+                  </ion-label>
+
+                  <ion-button id="remove-service-button" fill="outline" size="small" color="danger" slot="end"
+                    *ngIf="serviceSelected && serviceSelected.servicesPriceCategory && serviceSelected.servicesPriceCategory.category"
+                    (click)="presenterDeleteServiceInCategory(serviceSelected.servicesPriceCategory.category, serviceSelected)">
+                    <ion-icon name="trash-outline" slot="icon-only"></ion-icon>
+                  </ion-button>
+
+                </ion-item>
+              </ion-list>
+            </ion-card-content>
+          </ion-card>
+        </ng-container>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+
+</ion-content>

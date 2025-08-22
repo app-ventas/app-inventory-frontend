@@ -1,0 +1,134 @@
+.scroll-top {
+  overflow-x: auto;
+  overflow-y: hidden;
+  height: 16px;
+  /* altura mínima para la barra */
+}
+
+.scroll-inner {
+  height: 1px;
+}
+
+.scroll-bottom {
+  overflow: auto;
+}
+
+.icon-sort {
+  position: absolute;
+  right: .5rem;
+}
+
+.table-container {
+  width: 100%;
+  overflow-x: auto; // permite scroll horizontal
+}
+
+.table-header,
+.table-row {
+  display: flex;
+
+  .table-col {
+    display: flex;
+    padding: 1rem;
+  }
+}
+
+.table-col-grid {
+  display: flex;
+  width: 100% !important;
+  min-width: 23rem;
+  justify-content: left !important;
+  padding: 1rem;
+  max-width: 27rem;
+}
+
+.table-header {
+  color: white;
+  font-weight: bold;
+  z-index: 10;
+}
+
+.table-header .table-col {
+  cursor: pointer;
+  text-align: center;
+  border-right: 1px solid var(--ion-color-secondary-shade);
+}
+
+.table-header .table-col:hover {
+  background-color: #015896e8 !important;
+}
+
+.table-row-grid,
+.table-row .table-col {
+  border-bottom: .16rem solid #e8e7ec;
+}
+
+.head-label ion-icon {
+  position: absolute;
+  right: 5px;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.table-col {
+  position: relative;
+  cursor: pointer;
+  justify-content: center;
+  text-align: center;
+}
+
+.table-col::after {
+  content: "";
+  background-color: transparent;
+  transition: opacity 0.3s;
+  pointer-events: none;
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 0 0.4rem 0.5rem 0.4rem;
+  border-color: transparent transparent #ffffff transparent;
+  transform: rotate(0deg);
+  opacity: 0;
+  margin-left: 0.7rem;
+}
+
+/* Mostrar la flecha si tiene clase 'sorted-asc' */
+.table-col.sorted-asc::after {
+  content: "";
+  opacity: 1;
+}
+
+/* Flecha hacia abajo si tiene clase 'sorted-desc' */
+.table-col.sorted-desc::after {
+  content: "";
+  transform: rotate(180deg);
+  opacity: 1;
+}
+
+select,
+input {
+  height: 3rem;
+}
+
+.card-grid {
+  width: 100%;
+  max-width: 30rem;
+  margin-left: 0;
+  margin-right: 0;
+}
+
+.col-head-grid {
+  margin-right: 1rem;
+  width: 40%;
+  max-width: 23rem;
+}
+
+.col-field-grid  {
+    width: 60%;
+}
+
+.col-field  {
+    width: 100%;
+    min-width: 100%;
+}

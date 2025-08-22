@@ -1,0 +1,69 @@
+.user-name {
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.custom-ion-label-stacked {
+  font-size: 0.8rem;
+  --inner-padding-bottom: 1rem;
+  --inner-padding-top: 1rem;
+}
+
+.action-tab {
+  background-color: white;
+  border-top-right-radius: 1rem;
+  padding-top: 0;
+  height: 2rem;
+  min-width: 10rem;
+  border: 1px solid lightgray;
+
+  ion-button {
+    color: var(--ion-color-medium);
+  }
+}
+
+.action-tab:hover {
+  background-color: rgba(211, 211, 211, 0.5);
+
+  ion-button {
+    color: var(--ion-color-medium);
+  }
+}
+
+.action-tab.selected {
+  background-color: lightgray;
+
+  ion-button {
+    color: var(--ion-color-medium) !important;
+  }
+}
+
+.action-tab.selected:hover {
+  ion-button {
+    --ion-color-base: #0c0c0c !important;
+  }
+}
+
+.button-submit {
+  --border-color: white;
+  --border-width: 1px !important;
+  --border-style: solid;
+  --border-radius: 10px;
+}
+
+.range-slider {
+  width: 16rem;
+  padding: 0;
+  margin-left: 2rem;
+}
+
+.input-descount-percent {
+  width: 12rem;
+}
+
+.tab-container {
+  border-bottom: 1px solid lightgray;
+  border-left: 1px solid lightgray;
+  border-right: 1px solid lightgray;
+  padding: 1rem;
+}

@@ -1,0 +1,286 @@
+<div class="sidebar-edit-panel-header padding-1">
+  <div>
+    <h5 class="padding-0 margin-0">
+      Propiedades de {{ step.labelKey ? step.labelKey : '' }}
+    </h5>
+  </div>
+  <ion-button size="small" color="danger" (click)="onCloseStepPanel()" class="margin-top-0">
+    <ion-icon name="close"></ion-icon>
+  </ion-button>
+</div>
+
+<div class="sidebar-edit-panel-content" *ngIf="step">
+
+  <ion-button fill="clear" color="danger" (click)="onPresentDeleteStep()" class="btn-delete-step"
+    *ngIf="step.keyCode !== 'start'">
+    <ion-icon slot="icon-only" name="trash-outline" color="danger"></ion-icon>
+  </ion-button>
+
+  <!-- Form Edit-->
+  <ng-container *ngIf="step?.form?.dataParams">
+    <div class="display-flex padding-left-07">
+      Nombre: <input type="text" class="step-label-name" [(ngModel)]="step.label" />
+    </div>
+  </ng-container>
+
+  <!-- step validity-->
+  <div *ngIf="step && step.keyCode === 'validity' && step.validity" class="padding-left-07 padding-right-07">
+    <div class="display-flex padding-left-07">
+      Nombre: <input type="text" class="step-label-name" [(ngModel)]="step.label" />
+    </div>
+    <div class="display-flex margin-top-1">
+      <div class="margin-top-04 margin-right-1"> Posición etiqueta:
+      </div>
+      <ion-button size="small" fill="outline" color="secondary" (mousedown)="startMovingLabelPosition('left', step)"
+        (mouseup)="stopMovingLabelPosition(step)" (mouseleave)="stopMovingLabelPosition(step)">
+        <ion-icon slot="icon-only" name="arrow-back-outline"></ion-icon></ion-button>
+      <ion-button size="small" fill="outline" color="secondary" (mousedown)="startMovingLabelPosition('right', step)"
+        (mouseup)="stopMovingLabelPosition(step)" (mouseleave)="stopMovingLabelPosition(step)">
+        <ion-icon slot="icon-only" name="arrow-forward-outline"></ion-icon></ion-button>
+      <ion-button size="small" fill="outline" color="secondary" (mousedown)="startMovingLabelPosition('up', step)"
+        (mouseup)="stopMovingLabelPosition(step)" (mouseleave)="stopMovingLabelPosition(step)">
+        <ion-icon slot="icon-only" name="arrow-up-outline"></ion-icon></ion-button>
+      <ion-button size="small" fill="outline" color="secondary" (mousedown)="startMovingLabelPosition('down', step)"
+        (mouseup)="stopMovingLabelPosition(step)" (mouseleave)="stopMovingLabelPosition(step)">
+        <ion-icon slot="icon-only" name="arrow-down-outline"></ion-icon></ion-button>
+    </div>
+
+    <div class="display-flex margin-top-1">
+      <div class="margin-top-04 margin-right-1">Ancho etiqueta:
+      </div>
+      <ion-button size="small" fill="outline" color="secondary" (mousedown)="startMovingLabelWidth('left', step)"
+        (mouseup)="stopMovingLabelWidth(step)" (mouseleave)="stopMovingLabelWidth(step)">
+        <ion-icon slot="icon-only" name="arrow-back-outline"></ion-icon>
+      </ion-button>
+      <ion-button size="small" fill="outline" color="secondary" (mousedown)="startMovingLabelWidth('right', step)"
+        (mouseup)="stopMovingLabelWidth(step)" (mouseleave)="stopMovingLabelWidth(step)">
+        <ion-icon slot="icon-only" name="arrow-forward-outline"></ion-icon>
+      </ion-button>
+    </div>
+
+    <h6>
+      Tipo de Ejecución
+    </h6>
+
+    <ion-select class="validity-condition-btn border padding-left-07" interface="popover"
+      [(ngModel)]="step.validity.typeSelected">
+      <ion-select-option value="manual" aria-checked="true">Manual</ion-select-option>
+      <ion-select-option value="auto">Automática</ion-select-option>
+    </ion-select>
+
+    <div class="margin-bottom-2">
+
+    </div>
+
+    <app-validity-format [validity]="step.validity" [process]="process" *ngIf="step.validity.typeSelected == 'auto'"
+      class="margin-top-1">
+    </app-validity-format>
+
+    <!-- Tabs para Comentarios -->
+    <ion-segment [(ngModel)]="activeValidityTab" class="margin-top-1">
+      <ion-segment-button value="yes">
+        <ion-label>Sí</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="no">
+        <ion-label>No</ion-label>
+      </ion-segment-button>
+    </ion-segment>
+
+    <div class="tab-content">
+      <ng-container *ngIf="activeValidityTab === 'yes' && step">
+        <div class="border-lightgray ion-padding">
+
+          <ion-input type="text" label="Etiqueta Sí:" class="margin-top-1"
+            [(ngModel)]="step.validity.labelYes"></ion-input>
+
+          <div class="display-flex margin-top-1">
+            <div class="margin-top-04 margin-right-1">Posición etiqueta:
+            </div>
+            <ion-button size="small" fill="outline" color="secondary"
+              (mousedown)="startMovingValidityPartPosition('left', 'yes', step)"
+              (mouseup)="stopMovingValidityPartPosition(step,'yes')"
+              (mouseleave)="stopMovingValidityPartPosition(step,'yes')">
+              <ion-icon slot="icon-only" name="arrow-back-outline"></ion-icon></ion-button>
+            <ion-button size="small" fill="outline" color="secondary"
+              (mousedown)="startMovingValidityPartPosition('right', 'yes', step)"
+              (mouseup)="stopMovingValidityPartPosition(step,'yes')"
+              (mouseleave)="stopMovingValidityPartPosition(step,'yes')">
+              <ion-icon slot="icon-only" name="arrow-forward-outline"></ion-icon></ion-button>
+            <ion-button size="small" fill="outline" color="secondary"
+              (mousedown)="startMovingValidityPartPosition('up', 'yes', step)"
+              (mouseup)="stopMovingValidityPartPosition(step,'yes')"
+              (mouseleave)="stopMovingValidityPartPosition(step,'yes')">
+              <ion-icon slot="icon-only" name="arrow-up-outline"></ion-icon></ion-button>
+            <ion-button size="small" fill="outline" color="secondary"
+              (mousedown)="startMovingValidityPartPosition('down','yes', step)"
+              (mouseup)="stopMovingValidityPartPosition(step,'yes')"
+              (mouseleave)="stopMovingValidityPartPosition(step,'yes')">
+              <ion-icon slot="icon-only" name="arrow-down-outline"></ion-icon></ion-button>
+          </div>
+
+          <div class="display-flex margin-top-1">
+            <div class="margin-top-04 margin-right-1">Ancho etiqueta:
+            </div>
+            <ion-button size="small" fill="outline" color="secondary"
+              (mousedown)="startMovingValidityPartWidth('left','yes', step)"
+              (mouseup)="stopMovingValidityPartWidth(step, 'yes')"
+              (mouseleave)="stopMovingValidityPartWidth(step,'yes')">
+              <ion-icon slot="icon-only" name="arrow-back-outline"></ion-icon>
+            </ion-button>
+            <ion-button size="small" fill="outline" color="secondary"
+              (mousedown)="startMovingValidityPartWidth('right', 'yes', step)"
+              (mouseup)="stopMovingValidityPartWidth(step,'yes')"
+              (mouseleave)="stopMovingValidityPartWidth(step,'yes')">
+              <ion-icon slot="icon-only" name="arrow-forward-outline"></ion-icon>
+            </ion-button>
+          </div>
+        </div>
+
+      </ng-container>
+
+      <ng-container *ngIf="activeValidityTab === 'no' && step">
+        <div class="border-lightgray ion-padding">
+
+          <ion-input type="text" label="Etiqueta No:" class="margin-top-1"
+            [(ngModel)]="step.validity.labelNo"></ion-input>
+
+          <div class="display-flex margin-top-1">
+            <div class="margin-top-04 margin-right-1">Posición etiqueta:
+            </div>
+            <ion-button size="small" fill="outline" color="secondary"
+              (mousedown)="startMovingValidityPartPosition('left', 'no', step)"
+              (mouseup)="stopMovingValidityPartPosition(step,'no')"
+              (mouseleave)="stopMovingValidityPartPosition(step,'no')">
+              <ion-icon slot="icon-only" name="arrow-back-outline"></ion-icon></ion-button>
+            <ion-button size="small" fill="outline" color="secondary"
+              (mousedown)="startMovingValidityPartPosition('right', 'no', step)"
+              (mouseup)="stopMovingValidityPartPosition(step,'no')"
+              (mouseleave)="stopMovingValidityPartPosition(step,'no')">
+              <ion-icon slot="icon-only" name="arrow-forward-outline"></ion-icon></ion-button>
+            <ion-button size="small" fill="outline" color="secondary"
+              (mousedown)="startMovingValidityPartPosition('up', 'no', step)"
+              (mouseup)="stopMovingValidityPartPosition(step,'no')"
+              (mouseleave)="stopMovingValidityPartPosition(step,'no')">
+              <ion-icon slot="icon-only" name="arrow-up-outline"></ion-icon></ion-button>
+            <ion-button size="small" fill="outline" color="secondary"
+              (mousedown)="startMovingValidityPartPosition('down','no', step)"
+              (mouseup)="stopMovingValidityPartPosition(step,'no')"
+              (mouseleave)="stopMovingValidityPartPosition(step,'no')">
+              <ion-icon slot="icon-only" name="arrow-down-outline"></ion-icon></ion-button>
+          </div>
+
+
+          <div class="display-flex margin-top-1">
+            <div class="margin-top-04 margin-right-1">Ancho etiqueta:
+            </div>
+
+            <ion-button size="small" fill="outline" color="secondary"
+              (mousedown)="startMovingValidityPartWidth('left','no', step)"
+              (mouseup)="stopMovingValidityPartWidth(step, 'no')" (mouseleave)="stopMovingValidityPartWidth(step,'no')">
+              <ion-icon slot="icon-only" name="arrow-back-outline"></ion-icon>
+            </ion-button>
+            <ion-button size="small" fill="outline" color="secondary"
+              (mousedown)="startMovingValidityPartWidth('right', 'no', step)"
+              (mouseup)="stopMovingValidityPartWidth(step,'no')" (mouseleave)="stopMovingValidityPartWidth(step,'no')">
+              <ion-icon slot="icon-only" name="arrow-forward-outline"></ion-icon>
+            </ion-button>
+          </div>
+        </div>
+      </ng-container>
+    </div>
+
+  </div>
+
+  <!-- step notify-->
+  <ng-container *ngIf="step && step.keyCode == 'notify' && step.notify">
+    <div class="display-flex padding-left-07">
+      Asunto: <input type="text" class="step-label-name" [(ngModel)]="step.label" />
+    </div>
+    <div class="display-flex padding-left-07 margin-top-1">
+      CC:
+      <input-cc [roleListFilter]="roleList" [roleListSelected]="notifyListCCSelected" id="id2" [cc]="step.notify.cc"
+        (ngUpdateAgendaCC)="onUpdateAgendaCC($event)"></input-cc>
+    </div>
+  </ng-container>
+
+  <!-- DataParam Edit Form -->
+  <data-params-edit #dataParamFormEdit
+  [typeFile]="'form'"
+  *ngIf="step && step.form && step.form.dataParams"
+  [dataParams]="step.form.dataParams"
+  (ngDeleteDataParam)="onDeleteDataParam($event)"
+  (ngAddStepOrFormParam)="onAddStepOrDataParam($event)" 
+  (ngDataParamClick)="onDataParamClick($event)"
+  (ngDataParamHover)="onDataParamHover($event)"
+  (ngLoadTemplateParam)="onLoadTemplateParam($event)">
+</data-params-edit>
+
+  <!-- DataParam Edit Notify -->
+  <data-params-edit #dataParamNotifyEdit
+  [typeFile]="'notify'"
+  *ngIf="step && step.notify && step.notify.dataParams"
+  [dataParams]="step.notify.dataParams"
+  (ngDeleteDataParam)="onDeleteDataParam($event)"
+  (ngAddStepOrFormParam)="onAddStepOrDataParam($event)" 
+  (ngDataParamClick)="onDataParamClick($event)"
+  (ngDataParamHover)="onDataParamHover($event)"
+  (ngLoadTemplateParam)="onLoadTemplateParam($event)">
+  </data-params-edit>
+
+  <!-- Step agenda -->
+  <ng-container *ngIf="step?.keyCode === 'agenda' && step.agenda">
+    <div class="display-flex padding-left-07">
+      Asunto: <input type="text" class="step-label-name" [(ngModel)]="step.label" />
+    </div>
+    <div class="display-flex padding-left-07 margin-top-1">
+      CC:
+      <input-cc [roleListFilter]="roleList" [roleListSelected]="agendaListCCSelected" id="id1" [cc]="step.agenda.cc"
+        (ngUpdateAgendaCC)="onUpdateAgendaCC($event)"></input-cc>
+    </div>
+    <div class="display-flex padding-left-07 margin-top-1 align-center">
+      <label for="agendaSchedule" class="margin-right-1">Programación</label>
+      <select [(ngModel)]="step.agenda.scheduledOffset" id="agendaSchedule">
+        <option value="0">Instantáneo</option>
+        <option value="1">1 día después</option>
+        <option value="2">2 días después</option>
+        <option value="3">3 días después</option>
+        <option value="5">5 días después</option>
+        <option value="7">7 días después</option>
+        <option value="10">10 días después</option>
+      </select>
+    </div>
+    <div class="display-flex padding-left-07 margin-top-1 align-center">
+      <!-- Duración -->
+      <label for="agendaDuration" class="margin-right-1">Duración</label>
+      <select id="agendaDuration" [(ngModel)]="step.agenda.durationUnit" class="col-size-40">
+        <option value="15">15 Minutos</option>
+        <option value="20">20 Minutos</option>
+        <option value="30">30 Minutos</option>
+        <option value="45">45 Minutos</option>
+        <option value="60" checked>1 Hora</option>
+        <option value="75">1 Hora 15 minutos</option>
+        <option value="95">1 Hora 35 minutos</option>
+        <option value="120">2 Horas</option>
+        <option value="180">3 Horas</option>
+      </select>
+    </div>
+    <div class="display-flex padding-left-07 margin-top-1 align-center">
+      <!-- Recordatorio -->
+      <label for="agendaReminder" class="margin-right-1">Recordatorio</label>
+      <select id="agendaReminder" [(ngModel)]="step.agenda.reminderDefault" class="col-size-40">
+        <option *ngFor="let option of allReminderOptions" [value]="option.value">
+          {{ option.label }}
+        </option>
+      </select>
+    </div>
+
+    <div class="margin-top-1">
+      <ion-label class="margin-left-07">Mensaje</ion-label>
+      <ion-item class="notify-message">
+        <ion-textarea [(ngModel)]="step.agenda.message" placeholder="Ingresa el mensaje a enviar" maxlength="1900"
+          counter="true" labelPlacement="stacked" class="notify-message-textarea"></ion-textarea>
+      </ion-item>
+    </div>
+  </ng-container>
+
+</div>

@@ -1,0 +1,155 @@
+<div class="backdrop" (dblclick)="onEditClick()" *ngIf="isReadOnly">
+</div>
+<form [formGroup]="dataForm">
+  <ng-container *ngIf="!loaded && dataForm">
+    <div class="preview-panel" [ngClass]="{ 'recorte-length': isReadOnly}">
+
+      <ng-container *ngFor="let dataFormParam of dataParams; let index = index;">
+
+        <div id="index-{{index}}" class="{{dataFormParam.class}} {{ dataFormParam.textAlign }}"
+          (click)="onDataParamClick(index)" (keydown)="onKeyDownHandler($event)"
+          [style.backgroundColor]="dataFormParam.bgColor" [ngClass]="{ 
+            'cursor-pointer':isPreview}" [style.paddingTop]="dataFormParam.paddingTop + 'rem'"
+          [style.paddingBottom]="dataFormParam.paddingBottom + 'rem'"
+          [style.paddingLeft]="dataFormParam.paddingLeft + 'rem'"
+          [style.paddingRight]="dataFormParam.paddingRight + 'rem'" [style.marginTop]="dataFormParam.marginTop + 'rem'"
+          [style.marginBottom]="dataFormParam.marginBottom + 'rem'"
+          [style.marginLeft]="dataFormParam.marginLeft + 'rem'" [style.marginRight]="dataFormParam.marginRight + 'rem'"
+          [style.opacity]="dataFormParam.opacity ? (100-dataFormParam.opacity)/100 : 1" [style.borderStyle]="dataFormParam.borderStyle"
+          [style.borderWidth]="dataFormParam.borderWidth ? ( dataFormParam.borderWidth / 16 ) + 'rem' : ''"
+          [style.borderColor]="dataFormParam.borderColor">
+
+          <ng-container *ngIf="dataFormParam.keyCode === 'input'">
+
+            <ion-item [ngStyle]="{'--background':dataFormParam.bgColor}"
+              *ngIf="dataFormParam.inputType === 'text' ||  dataFormParam.inputType === 'number' ||  dataFormParam.inputType === 'date'"
+              lines="none" [ngClass]="{'hovered': hoverFormParamIndex ==  index, 'hoveredHover': hoverFormParamIndex }">
+
+              <ion-input *ngIf="!isPreview && dataFormParam.valueName" [formControlName]="dataFormParam.valueName"
+                label="{{ dataFormParam.label }}" class="{{ dataFormParam.class }} {{ dataFormParam.textAlign }}"
+                placeholder="{{ dataFormParam.placeholder }}"
+                [ngClass]="{'floating':  dataFormParam.labelPlacement == 'floating' }" value="{{ dataFormParam.value }}"
+                [ngStyle]="{'--background': dataFormParam.bgColor}" [readonly]="dataFormParam.readonly"
+                [disabled]="dataFormParam.disabled" type="{{ dataFormParam.inputType }}"
+                labelPlacement="{{ dataFormParam.labelPlacement }}" [clearInput]="dataFormParam.clearInput"
+                [clearOnEdit]="dataFormParam.clearOnEdit" fill="{{ dataFormParam.fill }}"
+                errorText="{{ dataFormParam.errorText }}" [counter]="dataFormParam.counter"
+                maxlength="{{ dataFormParam.maxlength }}" [style.color]="dataFormParam.fontColor"
+                (ionChange)="onInputChange($event)">
+              </ion-input>
+
+              <ion-input *ngIf="isPreview" label="{{ dataFormParam.label }}"
+                class="{{ dataFormParam.class }} {{ dataFormParam.textAlign }}"
+                [ngStyle]="{'--background': dataFormParam.bgColor,'cursor-pointer':isPreview}"
+                [ngClass]="{'floating':  dataFormParam.labelPlacement == 'floating' }"
+                placeholder="{{ dataFormParam.placeholder }}" value="{{ dataFormParam.value }}" [readonly]="true"
+                [disabled]="dataFormParam.disabled" type="{{ dataFormParam.inputType }}"
+                labelPlacement="{{ dataFormParam.labelPlacement }}" [clearInput]="dataFormParam.clearInput"
+                [clearOnEdit]="dataFormParam.clearOnEdit" fill="{{ dataFormParam.fill }}"
+                errorText="{{ dataFormParam.errorText }}" [counter]="dataFormParam.counter"
+                maxlength="{{ dataFormParam.maxlength }}" [style.color]="dataFormParam.fontColor"
+                (ionChange)="onInputChange($event)">
+              </ion-input>
+
+            </ion-item>
+
+            <ion-item *ngIf="dataFormParam.inputType === 'textarea'" lines="none"
+              [ngStyle]="{'--background': dataFormParam.bgColor}"
+              [ngClass]="{'hovered': hoverFormParamIndex ===  index, 'hoveredHover': hoverFormParamIndex }">
+
+              <ion-textarea
+                *ngIf="!isPreview && dataFormParam.valueName && dataForm.get(dataFormParam.valueName) && dataFormParam.textarea"
+                [ngStyle]="{'--background': dataFormParam.bgColor}" [label]="dataFormParam.label"
+                [maxlength]="dataFormParam.maxlength || 4" [labelPlacement]="dataFormParam.labelPlacement"
+                [class]="dataFormParam.class" [rows]="dataFormParam.textarea.rows"
+                [autoGrow]="dataFormParam.textarea.autoGrow" [spellcheck]="dataFormParam.textarea.spellcheck"
+                [wrap]="dataFormParam.textarea.wrap" [shape]="dataFormParam.textarea.shape"
+                [placeholder]="dataFormParam.placeholder" [required]="dataFormParam.required || false"
+                [readonly]="dataFormParam.readonly" [disabled]="dataFormParam.disabled"
+                [clearOnEdit]="dataFormParam.clearOnEdit" [errorText]="dataFormParam.errorText"
+                [counter]="dataFormParam.counter" [formControlName]="dataFormParam.valueName"
+                [style.color]="dataFormParam.fontColor" (ionChange)="onInputChange($event)"></ion-textarea>
+
+              <ion-textarea *ngIf="isPreview" [label]="dataFormParam.label" [maxlength]="dataFormParam.maxlength || 4"
+                [ngStyle]="{'--background': dataFormParam.bgColor, 'pointer-textarea':isPreview}"
+                [labelPlacement]="dataFormParam.labelPlacement" [class]="dataFormParam.class"
+                [placeholder]="dataFormParam.placeholder" [required]="dataFormParam.required || false" [readonly]="true"
+                [disabled]="dataFormParam.disabled" [clearOnEdit]="dataFormParam.clearOnEdit"
+                [errorText]="dataFormParam.errorText" [counter]="dataFormParam.counter"
+                [style.color]="dataFormParam.fontColor">
+              </ion-textarea>
+
+            </ion-item>
+
+            <div *ngIf="dataFormParam.inputType === 'checkbox' && dataFormParam.valueName && dataFormParam.checkbox"
+              [ngClass]="{'hovered': hoverFormParamIndex ==  index, 'hoveredHover': hoverFormParamIndex }">
+              <app-checkbox-field [dataFormParam]="dataFormParam" [checkbox]="dataFormParam.checkbox"
+                (selectionChange)="onInputChange($event)">
+              </app-checkbox-field>
+            </div>
+
+          </ng-container>
+
+          <ion-label *ngIf="dataFormParam.keyCode == 'title' || dataFormParam.keyCode == 'paragraph'"
+            class="{{ dataFormParam.class }} {{ dataFormParam.textAlign }}" position="floating"
+            [style.color]="dataFormParam.fontColor" [style.height]="dataFormParam.height"
+            [style.fontSize]="( ( dataFormParam.fontSize || 16 ) / 16 ) + 'rem' ">
+            {{ dataFormParam.label }}
+          </ion-label>
+
+          <div *ngIf="dataFormParam.keyCode == 'line'" class="{{ dataFormParam.class}} {{ dataFormParam.textAlign }}"
+            [style.borderStyle]="dataFormParam.borderStyle"
+            [style.borderWidth]="dataFormParam.borderWidth ? ( dataFormParam.borderWidth / 16 ) + 'rem' : ''"
+            [style.borderColor]="dataFormParam.borderColor" [style.margin]="dataFormParam.margin">
+          </div>
+
+          <ion-thumbnail *ngIf="dataFormParam.keyCode == 'imagen' && dataFormParam.label.length == 0"
+            class="{{ dataFormParam.textAlign }}">
+            <img alt=" Silhouette of mountains" src="https://ionicframework.com/docs/img/demos/thumbnail.svg" />
+          </ion-thumbnail>
+
+          <ion-item *ngIf="dataFormParam.keyCode == 'imagen' && dataFormParam.label.length > 0">
+            <ion-thumbnail [slot]="dataFormParam.slotLabel"
+              class="{{ dataFormParam.class }} {{ dataFormParam.textAlign }}">
+              <img src="https://ionicframework.com/docs/img/demos/thumbnail.svg" />
+            </ion-thumbnail>
+            <ion-label>{{ dataFormParam.label }}</ion-label>
+          </ion-item>
+
+        </div>
+
+        <div class="hovered-data-param-blue" *ngIf="selectedDataParamIndex === index"
+          [style.height]="adjustSizeSelected" [style.marginTop]=" '-' + adjustSizeSelected"></div>
+
+        <div class="hovered-data-param-green" *ngIf="selectedDataParamIndexHover === index"
+          [style.height]="adjustSizeSelectedHover" [style.marginTop]=" '-' + adjustSizeSelectedHover"></div>
+
+      </ng-container>
+
+    </div>
+  </ng-container>
+
+  <!-- Skeleton -->
+  <div class="preview-panel padding-03 scroll-menu-content" *ngIf="loaded">
+    <div class="skeleton-item" *ngFor="let _ of [1,2,3,4,5]">
+      <ion-item lines="none">
+        <ion-label>
+          <ion-skeleton-text animated style="width: 60%"></ion-skeleton-text>
+        </ion-label>
+        <ion-input disabled>
+          <ion-skeleton-text animated style="width: 100%"></ion-skeleton-text>
+        </ion-input>
+      </ion-item>
+    </div>
+
+    <div class="card-buttons">
+      <ion-button fill="outline" disabled>
+        <ion-skeleton-text animated style="width: 80px"></ion-skeleton-text>
+      </ion-button>
+      <ion-button color="primary" disabled>
+        <ion-skeleton-text animated style="width: 100px"></ion-skeleton-text>
+      </ion-button>
+    </div>
+  </div>
+
+</form>

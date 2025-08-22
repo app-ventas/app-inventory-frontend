@@ -1,0 +1,409 @@
+<ion-header>
+  <ion-toolbar class="background-color-dark-blue">
+    <ion-title class="font-weight-500">
+      Configuración de Filtros
+    </ion-title>
+    <ion-buttons slot="end">
+      <ion-button fill="clear" color="light" size="small" (click)="closeModal()" class="icon-close">
+        <ion-icon slot="icon-only" name="close"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+
+  <ion-grid class="padding-1" 
+  [ngClass]="{
+    'padding-left-2': !isSmallScreen,
+    'padding-right-2': !isSmallScreen
+  }"
+  [class.show-backdrop]="showFilterDate"
+    [@animImageSlider]="counterTab" (click)="clearFilters()">
+
+    <ng-container *ngIf="counterTab === 1">
+
+      <!-- Filtros de Fecha -->
+      <ion-row class="margin-top-05">
+        <ion-col size="4" class="padding-top-1">
+          <ion-label class="margin-left-1 font-weight-bold">Fecha</ion-label>
+        </ion-col>
+        <ion-col size="8">
+          <ion-select [(ngModel)]="filterConfig.filterDate" placeholder="Selecciona una opción" interface="popover"
+            (ionChange)="onFilterDateChange($event)" class="input-select">
+            <ion-select-option value="today">{{ padRightTo30('Hoy') }} </ion-select-option>
+            <ion-select-option value="thisWeek">{{ padRightTo30('Esta semana') }} </ion-select-option>
+            <ion-select-option value="thisMonth">{{ padRightTo30('Este Mes') }} </ion-select-option>
+            <ion-select-option value="custom">{{ padRightTo30('Rango') }} </ion-select-option>
+          </ion-select>
+        </ion-col>
+        <ion-col size="12" class="display-flex margin-05">
+          <div class="display-flex">
+            <label for="ngStartDate" class="margin-left-1 margin-right-1 padding-top-05">Desde</label>
+            <input id="ngStartDate" class="form-control" placeholder="yyyy-mm-dd" name="ngStartDate"
+              [(ngModel)]="filterConfig.ngStartDate" ngbDatepicker #dpStart="ngbDatepicker"
+              (change)="filterConfig.filterDate = 'custom'" (click)="onDatepickerChange($event,dpStart, 'start')" />
+          </div>
+          <div class="display-flex">
+            <label for="ngEndDate" class="margin-left-1 margin-right-1 padding-top-05">Hasta</label>
+            <input id="ngEndDate" class="form-control" placeholder="yyyy-mm-dd" name="ngEndDate"
+              [(ngModel)]="filterConfig.ngEndDate" ngbDatepicker #dpEnd="ngbDatepicker"
+              (change)="filterConfig.filterDate = 'custom'" (click)="onDatepickerChange($event,dpEnd,'end')" />
+          </div>
+        </ion-col>
+      </ion-row>
+
+      <!-- Filtros de Empleado -->
+      <ion-row class="margin-top-05">
+        <ion-col size="4" class="padding-top-1">
+          <ion-label class="margin-left-1 font-weight-bold">Empleado</ion-label>
+        </ion-col>
+        <ion-col size="8">
+          <ion-select [(ngModel)]="filterConfig.filterEmployee" label-placement="floating" class="input-select"
+            (ionChange)="onFilterEmployeeChange($event)" interface="popover">
+            <ion-select-option value="me">Yo</ion-select-option>
+            <ion-select-option value="all">Todos</ion-select-option>
+            <ion-select-option value="custom">Personalizado</ion-select-option>
+          </ion-select>
+        </ion-col>
+        <ion-col size="12" *ngIf="filterConfig.filterEmployee === 'custom'">
+          <div class="display-flex margin-bottom-05">
+            <div class="font-size-08 margin-right-1 margin-left-1" [style.opacity]="0.8">
+              {{ filterConfig.employeesSelected.length === 0 ? 'Selecciona el empleado a incluir' : 'Empleados
+              seleccionados:' }}
+            </div>
+          </div>
+          <div class="badge-grid">
+            <div *ngFor="let employee of filterConfig.employeesSelected" class="badge-item">
+              <div>
+                {{ employee.name }}
+              </div>
+              <ion-button fill="clear" color="medium" size="small" (click)="onRemoveFilterEmployee(employee)">
+                <ion-icon slot="icon-only" name="close"></ion-icon>
+              </ion-button>
+            </div>
+            <!-- Botón para agregar más -->
+            <ion-button class="width-3" fill="solid" color="secondary" size="small" (click)="counterTab = 2">
+              <ion-icon name="add"></ion-icon>
+            </ion-button>
+          </div>
+        </ion-col>
+
+      </ion-row>
+
+      <!-- Filtros de Clientes -->
+      <ion-row class="margin-top-05">
+        <ion-col size="4" class="padding-top-1">
+          <ion-label class="margin-left-1 font-weight-bold">Cliente</ion-label>
+        </ion-col>
+        <ion-col size="8">
+          <ion-select [(ngModel)]="filterConfig.filterClient" label-placement="floating" class="input-select"
+            (ionChange)="onFilterClientChange($event)" interface="popover">
+            <ion-select-option value="all">Todos</ion-select-option>
+            <ion-select-option value="custom">Personalizado</ion-select-option>
+          </ion-select>
+        </ion-col>
+        <ion-col size="12" *ngIf="filterConfig.filterClient === 'custom'">
+          <div class="display-flex margin-bottom-05">
+            <div class="font-size-08 margin-right-1 margin-left-1" [style.opacity]="0.8">
+              {{ filterConfig.clientsSelected.length === 0 ? 'Selecciona el cliente a incluir' : 'Clientes
+              seleccionados:' }}
+            </div>
+          </div>
+          <div class="badge-grid">
+            <div *ngFor="let client of filterConfig.clientsSelected" class="badge-item">
+              <div>
+                {{ client.name }}
+              </div>
+              <ion-button fill="clear" color="medium" size="small" (click)="onRemoveFilterClient(client)">
+                <ion-icon slot="icon-only" name="close"></ion-icon>
+              </ion-button>
+            </div>
+            <!-- Botón para agregar más -->
+            <ion-button class="width-3" fill="solid" color="secondary" size="small" (click)="counterTab = 3">
+              <ion-icon name="add"></ion-icon>
+            </ion-button>
+          </div>
+        </ion-col>
+
+      </ion-row>
+
+      <!-- Filtros de Locales -->
+      <ion-row class="margin-top-05">
+        <ion-col size="4" class="padding-top-1">
+          <ion-label class="margin-left-1 font-weight-bold">Ubicación</ion-label>
+        </ion-col>
+        <ion-col size="8">
+          <ion-select [(ngModel)]="filterConfig.filterLocation" label-placement="floating" class="input-select"
+            (ionChange)="onFilterLocationChange($event)" interface="popover">
+            <ion-select-option value="all">Todos</ion-select-option>
+            <ion-select-option value="custom">Personalizado</ion-select-option>
+          </ion-select>
+        </ion-col>
+        <ion-col size="12" *ngIf="filterConfig.filterLocation === 'custom'">
+          <div class="display-flex margin-bottom-05">
+            <div class="font-size-08 margin-right-1 margin-left-1" [style.opacity]="0.8">
+              {{ filterConfig.locationsSelected.length === 0 ? 'Selecciona la ubicación a incluir' : 'Ubicaciones
+              seleccionadas:' }}
+            </div>
+          </div>
+          <div class="badge-grid">
+            <div *ngFor="let location of filterConfig.locationsSelected" class="badge-item">
+              <div>
+                {{ location.name }}
+              </div>
+              <ion-button fill="clear" color="medium" size="small" (click)="onRemoveFilterLocation(location)">
+                <ion-icon slot="icon-only" name="close"></ion-icon>
+              </ion-button>
+            </div>
+            <!-- Botón para agregar más -->
+            <ion-button class="width-3" fill="solid" color="secondary" size="small" (click)="counterTab = 4">
+              <ion-icon name="add"></ion-icon>
+            </ion-button>
+          </div>
+        </ion-col>
+      </ion-row>
+
+      <!-- Filtros de Métodos de pago -->
+      <ion-row class="margin-top-05">
+        <ion-col size="4" class="padding-top-1">
+          <ion-label class="margin-left-1 font-weight-bold">Método de Pago</ion-label>
+        </ion-col>
+        <ion-col size="8">
+          <ion-select [(ngModel)]="filterConfig.filterPaymentMethod" label-placement="floating" class="input-select"
+            (ionChange)="onChangeFilterPaymentMethod($event)" interface="popover">
+            <ion-select-option value="all">Todos</ion-select-option>
+            <ion-select-option value="custom">Personalizado</ion-select-option>
+          </ion-select>
+        </ion-col>
+        <ion-col size="12" *ngIf="filterConfig.filterPaymentMethod === 'custom'">
+          <div class="display-flex margin-bottom-05">
+            <div class="font-size-08 margin-right-1 margin-left-1" [style.opacity]="0.8">
+              {{ filterConfig.paymentMethodsSelected.length === 0 ? 'Selecciona el método de pago a incluir' : 'Métodos
+              de pago
+              seleccionados:' }}
+            </div>
+          </div>
+          <div class="badge-grid">
+            <div *ngFor="let paymentMethod of filterConfig.paymentMethodsSelected" class="badge-item">
+              <div>
+                {{ paymentMethod.name }}
+              </div>
+              <ion-button fill="clear" color="medium" size="small" (click)="onRemoveFilterPaymentMethod(paymentMethod)">
+                <ion-icon slot="icon-only" name="close"></ion-icon>
+              </ion-button>
+            </div>
+            <!-- Botón para agregar más -->
+            <ion-button class="width-3" fill="solid" color="secondary" size="small" (click)="counterTab = 5">
+              <ion-icon name="add"></ion-icon>
+            </ion-button>
+          </div>
+        </ion-col>
+      </ion-row>
+
+      <!-- Filtros de Turno -->
+      <ion-row class="margin-top-05">
+        <ion-col size="4" class="padding-top-1">
+          <ion-label class="margin-left-1 font-weight-bold">Turno</ion-label>
+        </ion-col>
+        <ion-col size="8">
+          <ion-select [(ngModel)]="filterConfig.filterShift" label-placement="floating" class="input-select"
+            (ionChange)="onChangeFilterShift($event)" interface="popover">
+            <ion-select-option value="all">Todos</ion-select-option>
+            <ion-select-option value="custom">Personalizado</ion-select-option>
+          </ion-select>
+        </ion-col>
+        <ion-col size="12" *ngIf="filterConfig.filterShift === 'custom'">
+          <div class="display-flex margin-bottom-05">
+            <div class="font-size-08 margin-right-1 margin-left-1" [style.opacity]="0.8">
+              {{ filterConfig.shiftsSelected.length === 0 ? 'Selecciona el turno a incluir' : 'Turnos seleccionados:' }}
+            </div>
+          </div>
+          <div class="badge-grid">
+            <div *ngFor="let shift of filterConfig.shiftsSelected" class="badge-item">
+              <div>
+                {{ shift.name }}
+              </div>
+              <ion-button fill="clear" color="medium" size="small" (click)="onRemoveFilterShift(shift)">
+                <ion-icon slot="icon-only" name="close"></ion-icon>
+              </ion-button>
+            </div>
+            <!-- Botón para agregar más -->
+            <ion-button class="width-3" fill="solid" color="secondary" size="small" (click)="counterTab = 6">
+              <ion-icon name="add"></ion-icon>
+            </ion-button>
+          </div>
+        </ion-col>
+      </ion-row>
+
+    </ng-container>
+
+    <!-- TAB 2: search employee name-->
+    <ng-container *ngIf="counterTab === 2">
+      <ion-row class="filter-employee-row">
+        <ion-button fill="clear" color="secondary" size="small" (click)="counterTab = 1" class="back-button">
+          <ion-icon slot="icon-only" name="arrow-back-outline"></ion-icon>
+        </ion-button>
+        <ion-col size="12">
+          <ion-card class="filter-employee-card">
+            <ion-card-header>
+              <ion-searchbar placeholder="Ingresa el nombre del empleado" label="Nombre del Empleado"
+                label-placement="stacked" class="font-size-1" [(ngModel)]="filterEmployeeName"
+                (ionInput)="onChangeFilterEmployeeName($event)">
+              </ion-searchbar>
+            </ion-card-header>
+
+            <ion-card-content>
+              <h6 class="ion-margin-start">Selecciona el empleado a incluir</h6>
+
+              <ion-list *ngIf="employeeFilter.length > 0">
+                <ion-item button="true" *ngFor="let employee of employeeFilter">
+                  <ion-label>{{ employee.name }}</ion-label>
+                  <ion-checkbox slot="start" (ionChange)="onSelectFilterEmployee($event.detail.checked, employee)"
+                    [checked]="isEmployeeSelected(employee)">
+                  </ion-checkbox>
+                </ion-item>
+              </ion-list>
+
+
+              <ion-item lines="none" *ngIf="employeeFilter.length === 0">
+                <ion-label class="ion-text-center">No hay empleados que coincidan</ion-label>
+              </ion-item>
+            </ion-card-content>
+          </ion-card>
+        </ion-col>
+      </ion-row>
+    </ng-container>
+
+    <!-- TAB 3: search client name-->
+    <ng-container *ngIf="counterTab === 3">
+      <ion-row class="filter-client-row">
+        <ion-button fill="clear" color="secondary" size="small" (click)="counterTab = 1" class="back-button">
+          <ion-icon slot="icon-only" name="arrow-back-outline"></ion-icon>
+        </ion-button>
+        <ion-col size="12">
+          <ion-card class="filter-card">
+            <ion-card-header>
+              <ion-searchbar placeholder="Ingresa el nombre del cliente" label="Nombre del Cliente"
+                label-placement="stacked" class="font-size-1" [(ngModel)]="filterClientName"
+                (ionInput)="onChangeFilterClientName($event)">
+              </ion-searchbar>
+            </ion-card-header>
+
+            <ion-card-content>
+              <h6 class="ion-margin-start">Selecciona el cliente a incluir</h6>
+
+              <ion-list *ngIf="clientFilter.length > 0">
+                <ion-item button="true" *ngFor="let client of clientFilter">
+                  <ion-label>{{ client.name }}</ion-label>
+                  <ion-checkbox slot="start" (ionChange)="onSelectFilterClient($event.detail.checked, client)"
+                    [checked]="isClientSelected(client)">
+                  </ion-checkbox>
+                </ion-item>
+              </ion-list>
+
+              <ion-item lines="none" *ngIf="clientFilter.length === 0">
+                <ion-label class="ion-text-center">No hay clientes que coincidan</ion-label>
+              </ion-item>
+            </ion-card-content>
+          </ion-card>
+        </ion-col>
+      </ion-row>
+    </ng-container>
+
+    <!-- TAB 4: search location name-->
+    <ng-container *ngIf="counterTab === 4">
+      <ion-row class="filter-location-row">
+        <ion-button fill="clear" color="secondary" size="small" (click)="counterTab = 1" class="back-button">
+          <ion-icon slot="icon-only" name="arrow-back-outline"></ion-icon>
+        </ion-button>
+        <ion-col size="12">
+          <ion-card class="filter-card">
+            <ion-card-header>
+              <ion-searchbar placeholder="Ingresa el nombre de la ubicación" label="Nombre de la Ubicación"
+                label-placement="stacked" class="font-size-1" [(ngModel)]="filterLocationName"
+                (ionInput)="onChangeFilterLocationName($event)">
+              </ion-searchbar>
+            </ion-card-header>
+
+            <ion-card-content>
+              <h6 class="ion-margin-start">Selecciona la ubicación a incluir</h6>
+
+              <ion-list *ngIf="locationFilter.length > 0">
+                <ion-item button="true" *ngFor="let location of locationFilter">
+                  <ion-label>{{ location.name }}</ion-label>
+                  <ion-checkbox slot="start" (ionChange)="onSelectFilterLocation($event.detail.checked, location)"
+                    [checked]="isLocationSelected(location)">
+                  </ion-checkbox>
+                </ion-item>
+              </ion-list>
+
+              <ion-item lines="none" *ngIf="locationFilter.length === 0">
+                <ion-label class="ion-text-center">No hay ubicaciones que coincidan</ion-label>
+              </ion-item>
+            </ion-card-content>
+          </ion-card>
+        </ion-col>
+      </ion-row>
+    </ng-container>
+
+    <!-- TAB 5: search payment method name-->
+    <ng-container *ngIf="counterTab === 5">
+      <ion-row class="filter-payment-method-row">
+        <ion-button fill="clear" color="secondary" size="small" (click)="counterTab = 1" class="back-button">
+          <ion-icon slot="icon-only" name="arrow-back-outline"></ion-icon>
+        </ion-button>
+        <ion-col size="12">
+          <ion-card class="filter-card">
+            <ion-card-content>
+              <h6 class="ion-margin-start">Selecciona el método de pago a incluir</h6>
+              <ion-list *ngIf="paymentMethodFilter.length > 0">
+                <ion-item button="true" *ngFor="let paymentMethod of paymentMethodFilter">
+                  <ion-label>{{ paymentMethod.name }}</ion-label>
+                  <ion-checkbox slot="start"
+                    (ionChange)="onSelectFilterPaymentMethod($event.detail.checked, paymentMethod)"
+                    [checked]="isPaymentMethodSelected(paymentMethod)">
+                  </ion-checkbox>
+                </ion-item>
+              </ion-list>
+
+              <ion-item lines="none" *ngIf="paymentMethodFilter.length === 0">
+                <ion-label class="ion-text-center">No hay métodos de pago que coincidan</ion-label>
+              </ion-item>
+            </ion-card-content>
+          </ion-card>
+        </ion-col>
+      </ion-row>
+    </ng-container>
+
+    <!-- TAB 6: search shift name-->
+    <ng-container *ngIf="counterTab === 6">
+      <ion-row class="filter-shift-row">
+        <ion-button fill="clear" color="secondary" size="small" (click)="counterTab = 1" class="back-button">
+          <ion-icon slot="icon-only" name="arrow-back-outline"></ion-icon>
+        </ion-button>
+        <ion-col size="12">
+          <ion-card class="filter-card">
+            <ion-card-content>
+              <h6 class="ion-margin-start">Selecciona el turno a incluir</h6>
+              <ion-list *ngIf="shiftsFilter.length > 0">
+                <ion-item button="true" *ngFor="let shift of shiftsFilter">
+                  <ion-label>{{ shift.name }}</ion-label>
+                  <ion-checkbox slot="start" (ionChange)="onSelectFilterShift($event.detail.checked, shift)"
+                    [checked]="isShiftSelected(shift)">
+                  </ion-checkbox>
+                </ion-item>
+              </ion-list>
+
+              <ion-item lines="none" *ngIf="shiftsFilter.length === 0">
+                <ion-label class="ion-text-center">No hay turnos que coincidan</ion-label>
+              </ion-item>
+            </ion-card-content>
+          </ion-card>
+        </ion-col>
+      </ion-row>
+    </ng-container>
+
+  </ion-grid>
+
+</ion-content>

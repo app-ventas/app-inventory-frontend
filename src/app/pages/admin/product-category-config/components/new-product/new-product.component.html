@@ -1,0 +1,115 @@
+<ion-header>
+  <ion-toolbar class="background-color-dark-blue">
+    <ion-button *ngIf="counter == 2" size="small" slot="start" fill="outline" (click)="goToTab(1)">
+      <ion-icon slot="icon-only" name="arrow-back-outline" color="secondary"></ion-icon>
+    </ion-button>
+    <ion-title class="font-weight-500">
+      <ion-title>{{ counter == 1 ? title : 'Seleccionar categoría' }}</ion-title>
+    </ion-title>
+    <ion-buttons slot="end">
+      <ion-button fill="clear" color="light" size="small" (click)="closeModal()" class="icon-close">
+        <ion-icon slot="icon-only" name="close"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <div [@animImageSlider]="counter">
+    <!-- TAB 1: formulario de producto -->
+    <div *ngIf="counter === 1">
+
+      <form [formGroup]="productForm" (ngSubmit)="onSubmit()">
+        <ion-list>
+
+          <!-- Nombre -->
+          <ion-item lines="none" class="margin-top-05">
+            <ion-input label="Nombre de producto" labelPlacement="stacked" formControlName="name" class="field-required"
+              placeholder="Ingresa el nombre">
+            </ion-input>
+          </ion-item>
+          <ion-text color="danger" class="margin-left-2"
+            *ngIf="productForm.get('name')?.invalid && (productForm.get('name')?.dirty || productForm.get('name')?.touched)">
+            <small> Nombre del producto es requerido. </small>
+          </ion-text>
+
+          <!-- Descripción -->
+          <ion-item lines="none" class="margin-top-05">
+            <ion-textarea label="Descripción" labelPlacement="stacked" formControlName="description"
+              placeholder="Ingresa la descripción" rows="3">
+            </ion-textarea>
+          </ion-item>
+
+          <!-- Código de oferta -->
+          <ion-item lines="none" class="margin-top-05">
+            <ion-input label="Código de oferta" labelPlacement="stacked" formControlName="offerCode"
+              placeholder="Ej: 100010" [ngClass]="{ 'input-font-size-07': productForm.get('offerCode')?.value === '' }">
+            </ion-input>
+          </ion-item>
+
+          <!-- Categoría -->
+          <ng-container *ngIf="modifyCategory">
+
+            <ion-item lines="none" (click)="goToTab(2)" class="margin-top-05">
+              <ion-input label="Categoría y Subcategoría" formControlName="categoryName" labelPlacement="stacked"
+                (keydown)="onKeydownCategory($event)" class="cursor-pointer" placeholder="Selecciona la categoría">
+              </ion-input>
+            </ion-item>
+            <ion-text color="danger" class="margin-left-2"
+              *ngIf="productForm.get('categoryName')?.invalid && (productForm.get('categoryName')?.dirty || productForm.get('categoryName')?.touched)">
+              <small> La categoría del producto es requerida. </small>
+            </ion-text>
+            <ion-text color="secondary" class="margin-left-2" *ngIf="showWarning['category']">
+              <small>{{ showWarning['category'] }}</small>
+            </ion-text>
+
+            <!-- Precio -->
+            <ion-item lines="none" class="margin-top-05 padding-left-2 padding-right-1"
+              [ngClass]="{ 'active-background': salePriceForProduct }">
+
+              <div [class.display-flex]="!isSmallScreen" class="padding-05">
+                <ion-checkbox labelPlacement="end" color="medium" [checked]="salePriceForProduct"
+                  formControlName="isFree" (ionChange)="toggleSalePriceForProduct()">
+                  {{ salePriceForProduct ? 'Precio Unitario de Venta' : 'Sin Precio' }}
+                </ion-checkbox>
+
+                <ion-input type="number" formControlName="unitPrice"
+                  [placeholder]="salePriceForProduct ? 'Ej: 12000' : '$ 0'" [readonly]="!salePriceForProduct"
+                  [style.opacity]="salePriceForProduct ? 1 : 0.5"
+                  [ngClass]="{ 'input-font-size-07': productForm.get('unitPrice')?.value === '' }">
+                </ion-input>
+              </div>
+            </ion-item>
+
+            <ion-text color="danger" class="margin-left-2"
+              *ngIf="productForm.get('unitPrice')?.hasError('required') && (productForm.get('unitPrice')?.dirty || productForm.get('unitPrice')?.touched)">
+              <small>Este valor es requerido.</small>
+            </ion-text>
+
+
+          </ng-container>
+
+        </ion-list>
+
+        <div class="ion-justify-content-between margin-top-1 display-flex">
+          <ion-button expand="block" class="col-size-40 margin-left-auto" color="medium" (click)="closeModal()"
+            fill="outline">
+            Cancelar
+          </ion-button>
+          <ion-button expand="block" class="col-size-40 margin-right-auto" type="submit" color="secondary"
+            [disabled]="productForm.invalid">
+            Guardar
+          </ion-button>
+        </div>
+      </form>
+
+    </div>
+
+    <!-- TAB 2: Seleccion de categoria -->
+    <div *ngIf="counter === 2">
+      <app-subcategory-select [categories]="allCategories" (ngCancel)="counter = 1"
+        (ngSubcategorySelected)="onSubcategorySelected($event)">
+      </app-subcategory-select>
+    </div>
+  </div>
+</ion-content>

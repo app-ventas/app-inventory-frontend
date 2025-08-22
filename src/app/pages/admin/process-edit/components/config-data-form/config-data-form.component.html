@@ -1,0 +1,209 @@
+<ion-content *ngIf="dataFormParam" class="background-transparent">
+
+  <!-- Contenedor para alinear el botón a la derecha -->
+  <ion-item class="background-transparent">
+    <ion-button size="small" slot="end" color="danger" (click)="onClose()">
+      <ion-icon name="close"></ion-icon>
+    </ion-button>
+  </ion-item>
+
+  <!--menu-->
+  <ion-segment [value]="selectedSegment" (ionChange)="onSegmentChange($event)">
+    <ion-segment-button value="Atributos" [disabled]="isDisabled" [ngClass]="{'disabled':isDisabled}">
+      <ion-icon name="aperture-outline"></ion-icon>
+      <ion-label>Atributos</ion-label>
+    </ion-segment-button>
+    <ion-segment-button value="Estilos">
+      <ion-icon name="color-palette-outline"></ion-icon>
+      <ion-label>Estilos</ion-label>
+    </ion-segment-button>
+    <ion-segment-button value="Márgenes">
+      <ion-icon name="resize-outline"></ion-icon>
+      <ion-label>Márgenes</ion-label>
+    </ion-segment-button>
+  </ion-segment>
+
+  <!-- characteristics by segment  -->
+  <div class="ion-padding background-color-light-gray content-segment">
+    <!-- Inputs -->
+    <ng-container *ngIf="selectedSegment == 'Atributos' && dataFormParam.keyCode === 'input' ">
+      <param-field label="Tipo de dato" type="select" [dataSelect]="[
+          { label: 'Texto', value: 'text' },
+          { label: 'Número', value: 'number' },
+          { label: 'Email', value: 'email' },
+          { label: 'Fecha', value: 'date' },
+          { label: 'Nota', value: 'textarea' },
+          { label: 'Check', value: 'checkbox' }
+        ]" [(ngModel)]="dataFormParam.inputType">
+      </param-field>
+      <param-field label="Nombre clave" class="field-required:" type="text" [(ngModel)]="dataFormParam.valueName">
+      </param-field>
+      <param-field label="Lista de valores" type="none"
+        [show]="dataFormParam.keyCode === 'input' && dataFormParam.inputType === 'checkbox' ">
+        <div class="check-value-legend ellipsis-txt" (click)="openCheckEditor()">
+          {{ printCheckValue(dataFormParam) }}
+        </div>
+      </param-field>
+      <param-field label="Requerido" type="toggle" [(ngModel)]="dataFormParam.required" class="toggle-small">
+      </param-field>
+      <param-field label="Texto de ayuda" type="text" [(ngModel)]="dataFormParam.placeholder"
+        [show]="dataFormParam.inputType === 'text' || dataFormParam.inputType === 'textarea'  || dataFormParam.inputType === 'number'  ">
+      </param-field>
+      <param-field label="Valor por defecto" type="text" [(ngModel)]="dataFormParam.value"
+        [show]="dataFormParam.inputType === 'text' || dataFormParam.inputType === 'textarea'  || dataFormParam.inputType === 'number'  ">
+      </param-field>
+      <param-field label="Deshabilitado" type="toggle" [(ngModel)]="dataFormParam.disabled" class="toggle-small">
+      </param-field>
+      <param-field label="Contador de Caracteres" type="toggle" class="toggle-small"
+        [show]="dataFormParam.inputType === 'textarea' || dataFormParam.inputType === 'text'" [(ngModel)]="dataFormParam.counter">
+      </param-field>
+      <ng-container *ngIf="dataFormParam.inputType == 'textarea' && dataFormParam.textarea">
+        <param-field label="Número de Filas" class="width-5" type="number" [min]="1" [max]="20"
+          [(ngModel)]="dataFormParam.textarea.rows">
+        </param-field>
+        <param-field label="Revisión Ortográfica" type="toggle" [(ngModel)]="dataFormParam.textarea.spellcheck"
+          class="toggle-small">
+        </param-field>
+      </ng-container>
+      <param-field label="Borrar al Editar" type="toggle"
+        [show]="dataFormParam.inputType === 'textarea' || dataFormParam.inputType === 'text'" class="toggle-small"
+        [(ngModel)]="dataFormParam.clearOnEdit">
+      </param-field>
+      <param-field label="Botón Limpiar" type="toggle"
+        [show]="dataFormParam.inputType === 'textarea' || dataFormParam.inputType === 'text'" class="toggle-small"
+        [(ngModel)]="dataFormParam.clearInput">
+      </param-field>
+      <param-field label="Tamaño Máximo" type="number" class="width-5"
+        [show]="dataFormParam.inputType === 'text' || dataFormParam.inputType === 'textarea'  || dataFormParam.inputType === 'number'  "
+        [(ngModel)]="dataFormParam.maxlength" [min]="1" [max]="999">
+      </param-field>
+    </ng-container>
+
+    <!-- Estilos -->
+    <ng-container *ngIf="selectedSegment == 'Estilos'">
+      <param-field label="Etiqueta" [show]="dataFormParam.keyCode !== 'line'" type="text"
+        [(ngModel)]="dataFormParam.label">
+      </param-field>
+      <param-field label="Alineación" [show]="dataFormParam.keyCode !== 'line'"
+        [(ngModel)]="dataFormParam.labelPlacement" [dataSelect]="[
+          { label: 'Centrado', value: 'center' },
+          { label: 'Izquierda', value: 'end' },
+          { label: 'Derecha', value: 'start' },
+          { label: 'Ajustado', value: 'fixed' },
+          { label: 'Fijo', value: 'stacked' },
+          { label: 'Flotante', value: 'floating' }
+        ]" type="select">
+      </param-field>
+      <param-field label="Tamaño de letra" type="range" [(ngModel)]="dataFormParam.fontSize"
+        pinFormatter="pinFormatterNumber" class="padding-0" [min]="0" [max]="100" [step]="1" [pin]="true">
+      </param-field>
+
+      <param-field type="color" [(ngModel)]="dataFormParam.fontColor"
+        [label]=" dataFormParam.keyCode == 'line' ? 'Color de Línea':'Color de Letra'">
+      </param-field>
+
+      <param-field label="Color de Fondo" type="color" [(ngModel)]="dataFormParam.bgColor">
+      </param-field>
+
+      <param-field label="Estilo del Borde" type="select" [dataSelect]="[
+          { label: 'Ninguno', value: 'none' },
+          { label: 'Sólido', value: 'solid' },
+          { label: 'Discontinuo', value: 'dashed' },
+          { label: 'Punteado', value: 'dotted' },
+          { label: 'Doble', value: 'double' },
+          { label: 'Surco', value: 'groove' },
+          { label: 'Cresta', value: 'ridge' },
+          { label: 'Insertado', value: 'inset' },
+          { label: 'Saliente', value: 'outset' }
+        ]" [(ngModel)]="dataFormParam.borderStyle">
+      </param-field>
+
+      <param-field label="Grosor del Borde" type="range" [(ngModel)]="dataFormParam.borderWidth" [min]="0" [max]="100"
+        [step]="1" [pin]="true" pinFormatter="pinFormatterPercent" class="padding-0">
+      </param-field>
+
+      <param-field label="Color del Borde" class="width-2" type="color" [(ngModel)]="dataFormParam.borderColor">
+      </param-field>
+
+      <div class="margin-top-2">
+        <button-palette (colorSelected)="onColorSelected($event)"></button-palette>
+      </div>
+
+    </ng-container>
+
+    <!-- Márgenes -->
+    <ng-container *ngIf="selectedSegment == 'Márgenes'">
+      <param-field label="Transparente" type="range" [(ngModel)]="dataFormParam.opacity" [min]="0" [max]="100"
+        [step]="1" [pin]="true" pinFormatter="pinFormatterPercent" class="padding-0">
+      </param-field>
+      <param-field label="Márgen Externa" [labelCol]="30" [valueCol]="70" type="none">
+        <ion-grid class="margin-ctrl margin-top--1">
+          <ion-row>
+            <ion-col class="col-size-50">
+              <ion-item lines="none">
+                <ion-label position="stacked">Izquierda</ion-label>
+                <ion-input [(ngModel)]="dataFormParam.marginLeft" type="number" [min]="0"></ion-input>
+              </ion-item>
+            </ion-col>
+            <ion-col class="col-size-50">
+              <ion-item lines="none">
+                <ion-label position="stacked">Derecha</ion-label>
+                <ion-input [(ngModel)]="dataFormParam.marginRight" type="number" [min]="0"></ion-input>
+              </ion-item>
+            </ion-col>
+          </ion-row>
+
+          <ion-row>
+            <ion-col>
+              <ion-item lines="none">
+                <ion-label position="stacked">Arriba</ion-label>
+                <ion-input [(ngModel)]="dataFormParam.marginTop" type="number" min="0"></ion-input>
+              </ion-item>
+            </ion-col>
+            <ion-col>
+              <ion-item lines="none">
+                <ion-label position="stacked">Abajo</ion-label>
+                <ion-input [(ngModel)]="dataFormParam.marginBottom" type="number" min="0"></ion-input>
+              </ion-item>
+            </ion-col>
+          </ion-row>
+        </ion-grid>
+      </param-field>
+      <param-field label="Márgen Interna" [labelCol]="30" [valueCol]="70" type="none">
+        <ion-grid class="margin-ctrl margin-top--1">
+          <ion-row>
+            <ion-col class="col-size-50">
+              <ion-item lines="none">
+                <ion-label position="stacked">Izquierda</ion-label>
+                <ion-input [(ngModel)]="dataFormParam.paddingLeft" type="number" min="0"></ion-input>
+              </ion-item>
+            </ion-col>
+            <ion-col class="col-size-50">
+              <ion-item lines="none">
+                <ion-label position="stacked">Derecha</ion-label>
+                <ion-input [(ngModel)]="dataFormParam.paddingRight" type="number" min="0"></ion-input>
+              </ion-item>
+            </ion-col>
+          </ion-row>
+
+          <ion-row>
+            <ion-col>
+              <ion-item lines="none">
+                <ion-label position="stacked">Arriba</ion-label>
+                <ion-input [(ngModel)]="dataFormParam.paddingTop" type="number" min="0"></ion-input>
+              </ion-item>
+            </ion-col>
+            <ion-col>
+              <ion-item lines="none">
+                <ion-label position="stacked">Abajo</ion-label>
+                <ion-input [(ngModel)]="dataFormParam.paddingBottom" type="number" min="0"></ion-input>
+              </ion-item>
+            </ion-col>
+          </ion-row>
+        </ion-grid>
+      </param-field>
+
+    </ng-container>
+
+  </div>
+</ion-content>

@@ -1,0 +1,87 @@
+<ion-header>
+  <ion-toolbar class="background-color-dark-blue">
+    <ion-title class="font-weight-500">
+      Descuento
+    </ion-title>
+    <ion-buttons slot="end">
+      <ion-button fill="clear" color="light" size="small" (click)="closeModal()" class="icon-close">
+        <ion-icon slot="icon-only" name="close"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding" [fullscreen]="true">
+  <div class="padding-left-3 padding-right-3 padding-bottom-3 padding-top-2">
+    <p>Seleccione el tipo de descuento e ingrese el valor</p>
+
+    <!-- Tabs -->
+    <ion-segment [(ngModel)]="discountType" color="primary">
+      <ion-segment-button value="percent">
+        <ion-label>% Porcentaje</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="amount">
+        <ion-label>Monto fijo</ion-label>
+      </ion-segment-button>
+    </ion-segment>
+
+    <!-- Porcentaje -->
+    <div *ngIf="discountType === 'percent'" class="tab-container">
+      <ion-item lines="none">
+        <ion-input class="input-descount-percent label-small" (ionInput)="onInputDiscountPercentage()"
+          [(ngModel)]="discountPercentage" type="number" label="% de descuento" placeholder="Ingresa el valor" min="0"
+          max="100" step="1" fill="outline" labelPlacement="end">
+        </ion-input>
+        <div class="font-size2 margin-left-2">
+          {{ discountAmountFormat }}
+        </div>
+      </ion-item>
+
+      <ion-range (ionInput)="onInputDiscountPercentage()" class="range-slider" min="0" max="100" step="1" snaps="true"
+        ticks="false" [(ngModel)]="discountPercentage" color="primary" pin="false">
+      </ion-range>
+
+      <!-- Comentario -->
+      <ion-item lines="none" class="margin-top-1">
+        <ion-textarea [(ngModel)]="discountComment" placeholder="Comentario (opcional)" label="Comentario"
+          labelPlacement="stacked" fill="outline">
+        </ion-textarea>
+      </ion-item>
+    </div>
+
+    <!-- Monto fijo -->
+    <div *ngIf="discountType === 'amount'" class="tab-container">
+      <ion-item lines="none">
+        <ion-input [(ngModel)]="discountAmountFormat" (ionInput)="onInputDiscountAmount()" type="text"
+          placeholder="Ingresa el valor del descuento" label="Valor del Descuento" labelPlacement="stacked"
+          fill="outline">
+        </ion-input>
+      </ion-item>
+
+
+      <!-- Comentario -->
+      <ion-item lines="none" class="margin-top-1">
+        <ion-textarea [(ngModel)]="discountComment" placeholder="Comentario (opcional)" label="Comentario"
+          labelPlacement="stacked" fill="outline">
+        </ion-textarea>
+      </ion-item>
+    </div>
+
+  </div>
+</ion-content>
+
+<!-- Botones de acción -->
+<ion-footer class="ion-padding">
+  <ion-row class="ion-justify-content-end">
+    <ion-col size="6">
+      <ion-button color="medium" fill="outline" expand="block" (click)="closeModal()">
+        Cancelar
+      </ion-button>
+    </ion-col>
+    <ion-col size="6">
+      <ion-button color="secondary" expand="block" (click)="onConfirm()">
+        Aceptar
+      </ion-button>
+    </ion-col>
+  </ion-row>
+</ion-footer>

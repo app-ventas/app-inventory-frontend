@@ -1,0 +1,91 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar color="light">
+    <ion-title>Panel de Inventario</ion-title>
+    <ion-buttons slot="end">
+      <ion-button>
+        <ion-icon slot="icon-only" name="notifications-outline"></ion-icon>
+        <ion-badge color="danger" class="notification-badge">3</ion-badge>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content color="light" class="ion-padding">
+  <ion-grid>
+    <ion-row class="ion-padding-horizontal">
+      <ion-col class="card-container" *ngFor="let action of quickActions">
+        
+        <ion-card button="true" class="dashboard-card" (click)="goToPage(action.path)">
+          <ion-icon [name]="action.icon" color="medium" class="icon-card"></ion-icon>
+          <ion-card-header>
+            <ion-card-title>{{ action.title }}</ion-card-title>
+            <ion-card-subtitle>{{ action.subtitle  }}</ion-card-subtitle>
+          </ion-card-header>
+        </ion-card>
+
+      </ion-col>
+    </ion-row>
+
+    <ion-row>
+      <ion-col size="12">
+        <h2 class="ion-padding-start">Vista General</h2>
+      </ion-col>
+    </ion-row>
+
+    <ion-row class="ion-padding-horizontal">
+      <ion-col size="12" size-lg="8">
+        <ion-card class="chart-card">
+          <ion-card-header>
+            <ion-card-title>Niveles de Stock por Producto</ion-card-title>
+            <ion-card-subtitle>Estado actual del inventario</ion-card-subtitle>
+          </ion-card-header>
+          <ion-card-content class="ion-text-center ion-padding-vertical">
+            <ion-icon name="bar-chart-outline" class="placeholder-icon"></ion-icon>
+            <p class="ion-margin-top">Gráfico en desarrollo. Se requiere una librería como Chart.js o ngx-charts.</p>
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+      <ion-col size="12" size-lg="4">
+        <ion-card class="activity-card">
+          <ion-card-header>
+            <ion-card-title>Actividad Reciente</ion-card-title>
+          </ion-card-header>
+          <ion-card-content>
+            <ion-list lines="none">
+              <ion-item *ngFor="let item of activityData">
+                <ion-icon [name]="item.type === 'entrada' ? 'arrow-up-circle' : 'arrow-down-circle'"
+                  [color]="item.type === 'entrada' ? 'success' : 'danger'" slot="start"></ion-icon>
+                <ion-label>
+                  <h2>{{ item.product }} ({{ item.quantity }})</h2>
+                  <p>{{ item.reason }} - <small>{{ item.timestamp }}</small></p>
+                </ion-label>
+              </ion-item>
+            </ion-list>
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+    </ion-row>
+
+    <ion-row>
+      <ion-col size="12">
+        <h2 class="ion-padding-start">Sugerencias de Mejora</h2>
+      </ion-col>
+    </ion-row>
+
+    <ion-row class="ion-padding-horizontal">
+      <ion-col size="12" size-md="6" size-lg="4" *ngFor="let feature of suggestedFeatures">
+        <ion-card class="dashboard-card suggestion-card">
+          <ion-chip slot="end" color="secondary">PRÓXIMAMENTE</ion-chip>
+          <ion-card-header>
+            <ion-icon [name]="feature.icon" color="primary"></ion-icon>
+            <ion-card-title>{{ feature.title }}</ion-card-title>
+          </ion-card-header>
+          <ion-card-content>
+            {{ feature.description }}
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+    </ion-row>
+
+  </ion-grid>
+</ion-content>

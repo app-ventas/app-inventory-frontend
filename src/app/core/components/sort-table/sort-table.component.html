@@ -1,0 +1,146 @@
+<ion-card class="background-color-light" [class.card-grid]="viewerSelector === 'grid'">
+
+  <ng-content select=".header"></ng-content>
+
+  <ion-card-content [class.padding-top-0]="skipPaddingTop">
+
+    <div class="table-container">
+      <ion-item-divider color="light" *ngIf="title.length > 0 || fieldSelector"
+        [class]="viewerSelector === 'line' ? getTotalColSize() : ''">
+        <ion-buttons slot="start">
+          <ng-content select=".button-header"></ng-content> 
+        </ion-buttons>
+
+        <ion-button class="font-size-1_5" *ngIf="fieldSelector" fill="clear" size="small" 
+          (click)="changeViewerSelector()">
+          <ion-icon name="grid-outline" slot="icon-only"></ion-icon>
+        </ion-button>
+        <ion-button class="font-size-1_5" *ngIf="fieldSelector" fill="clear" size="small"
+          (click)="presentFieldSelector()">
+          <ion-icon name="options-outline" slot="icon-only"></ion-icon>
+        </ion-button>
+        <ion-label>
+          {{ title }}
+        </ion-label>
+      </ion-item-divider>
+
+      <div class="table-header" *ngIf="viewerSelector=='line'">
+        <ng-container *ngFor="let col of sortHeaders">
+          <div class="table-col background-color-dark-blue" *ngIf="col.show" (click)="col.key && changeSort(col.key)"
+            [class]="getColSize(col)"
+            [class.sorted-asc]="sortState && col.key && sortState.field === col.key && sortState.direction === 'asc'"
+            [class.sorted-desc]="sortState && col.key && sortState.field === col.key && sortState.direction === 'desc'">
+            <div [class.border-bottom]="sortState && sortState.field == col.key" [class]="getColSizeIcon(col)">
+              {{ col.label }}
+            </div>
+          </div>
+        </ng-container>
+      </div>
+
+      <div class="table-body">
+        <div *ngFor="let row of dataList; let indexRow = index;" [class.table-row]="viewerSelector == 'line'"
+          [class.table-row-grid]="viewerSelector == 'grid'"
+          [id]="id ? id + '-table-row-' + indexRow : 'table-row-' + indexRow">
+          <ng-container *ngFor="let col of sortHeaders">
+            <div *ngIf="col.show" [class.justify-content-left]="col.align=='left'"
+              [class.justify-content-right]="col.align=='right'" [class.background-color-white]="indexRow % 2 === 0"
+              [class]="getColSize(col)" [class.unlink]="indexRow % 2 !== 0" [class.table-col]="viewerSelector == 'line'"
+              [class.table-col-grid]="viewerSelector == 'grid'">
+
+              <div *ngIf="viewerSelector == 'grid'" class="col-head-grid">
+                <strong>
+                  {{ col.label }} :
+                </strong>
+              </div>
+              <!-- Contenido según tipo -->
+              <div [ngSwitch]="col.type" [class.col-field]="viewerSelector == 'line'"
+                [class.col-field-grid]="viewerSelector == 'grid'">
+
+                <!-- Campos editables -->
+                <ng-container *ngSwitchCase="'input'">
+                  <ng-container [ngSwitch]="col.input" *ngIf="col.key">
+
+                    <!-- number -->
+                    <input *ngSwitchCase="'number'" type="number" class="padding-left-1" autocomplete="off"
+                      autocorrect="off" autocapitalize="off" [(ngModel)]="row[col.key]"
+                      [class.col-size-100]="viewerSelector === 'line'"
+                      (ngModelChange)="sanitizeNumber($event, row, col.key, col.onChangeFn)" />
+
+                    <!-- text -->
+                    <input *ngSwitchCase="'text'" type="text" class="padding-left-1" autocomplete="off"
+                      autocorrect="off" autocapitalize="off" [(ngModel)]="row[col.key]"
+                      [class.col-size-100]="viewerSelector === 'line'"
+                      (ionInput)="col.onChangeFn ? col.onChangeFn (row) : null" />
+
+                    <!-- price -->
+                    <input *ngSwitchCase="'price'" type="text" class="padding-left-1" autocomplete="off"
+                      autocorrect="off" autocapitalize="off" [(ngModel)]="row[col.key + 'AmountFormat']"
+                      [class.col-size-100]="viewerSelector === 'line'"
+                      (input)="onInputAmount($event, row, col.key, col.onChangeFn)" />
+
+                    <!-- select -->
+                    <select *ngSwitchCase="'select'" class="native-select" [(ngModel)]="row[col.key]"
+                      [class.col-size-100]="viewerSelector === 'line'"
+                      (ngModelChange)="updateSelectFormat(row, col, $event, col.onChangeFn)">
+                      <option value="" disabled selected>Selecciona uno </option>
+                      <option *ngFor="let option of col.select" [value]="option.key">
+                        {{ option.value }}
+                      </option>
+                    </select>
+
+                    <!-- date -->
+                    <input *ngSwitchCase="'date'" [(ngModel)]="row[col.key]" ngbDatepicker #dpStart="ngbDatepicker"
+                      type="text" container="body" class="padding-left-1" autocomplete="off" autocorrect="off"
+                      autocapitalize="off" [class.col-size-100]="viewerSelector === 'line'"
+                      (ionChange)="updateDateFormat(row, col, $event, col.onChangeFn)" (click)="dpStart.toggle()" />
+
+                    <!-- check -->
+                    <ion-checkbox *ngSwitchCase="'check'" class="justify-items-center" [(ngModel)]="row[col.key]"
+                      [class.col-size-100]="viewerSelector === 'line'"
+                      (ionChange)="col.onChangeFn ? col.onChangeFn (row) : null">
+                    </ion-checkbox>
+
+                  </ng-container>
+                </ng-container>
+
+                <!-- Etiquetas -->
+                <ion-label *ngSwitchCase="'label'">
+                  <h2 *ngIf="col.formatFn">{{ col.formatFn(row) }}</h2>
+                  <h2 *ngIf="!col.formatFn && col.key">{{ row | getByPath: col.key }}</h2>
+                  <p *ngIf="col.descriptionFn">{{ col.descriptionFn(row) }}</p>
+                  <small *ngIf="col.commentFn">{{ col.commentFn(row) }}</small>
+                  <small *ngIf="col.commentHtmlFn" [innerHTML]="col.commentHtmlFn(row)"></small>
+                </ion-label>
+
+                <!-- Botón -->
+                <ng-container *ngSwitchCase="'button'">
+                  <ion-button size="small" color="secondary" (click)="col.clickFn && col.clickFn(row,indexRow)">
+                    <ng-container *ngIf="col.textButton">
+                      {{ col.textButton }}
+                    </ng-container>
+                    <ion-icon
+                      [slot]="col.textButton && col.textButton.length > 0 ? (col.iconSlot || 'end') : 'icon-only'"
+                      [name]="col.icon">
+                    </ion-icon>
+                  </ion-button>
+                </ng-container>
+
+                <!-- Valor simple -->
+                <ng-container *ngSwitchDefault>
+                  {{ col.formatFn ? col.formatFn(row) : (col.key ? (row | getByPath: col.key) : '') }}
+                </ng-container>
+
+              </div>
+
+            </div>
+          </ng-container>
+        </div>
+
+        <div *ngIf="dataList.length === 0" class="padding-1 ion-text-center margin-auto">
+          {{ noDataText }}
+        </div>
+      </div>
+    </div>
+
+  </ion-card-content>
+</ion-card>

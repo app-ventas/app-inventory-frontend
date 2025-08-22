@@ -1,0 +1,68 @@
+<ion-app>
+  <ion-split-pane contentId="main-content">
+    <ion-menu *ngIf="currentPage != 'login' && orgAuth && userAuth" contentId="main-content" class="menu-main-content"
+      type="overlay" [class.compact]="isMenuCompact">
+      <ion-content>
+
+        <!-- Button to change compact mode -->
+        <ion-button fill="outline" (click)="toggleMenuCompact()" class="toggle-compact-btn"
+          [class.compact]="isMenuCompact">
+          <ion-icon [name]=" isMenuCompact ? 'arrow-forward-outline':'arrow-back-outline'" slot="start"></ion-icon>
+        </ion-button>
+
+        <ion-list id="inbox-list" class="background-transparent ion-text-center">
+          <ion-avatar slot="start" *ngIf="orgAuth.image" [class.mini-image]="isMenuCompact" class="margin-auto">
+            <img [src]="orgAuth.image" alt="Logo {{ orgAuth.name }}">
+          </ion-avatar>
+          <ion-note *ngIf="!isMenuCompact" class="ion-text-center">
+            <strong>{{ orgAuth.name }} </strong>
+          </ion-note>
+          <br>
+          <ion-note *ngIf="!isMenuCompact" class="ion-text-center">
+            Hola, {{ userAuth.name }}
+          </ion-note>
+
+          @for (p of appPages; track p) {
+          <ion-menu-toggle auto-hide="false">
+            <ion-item id="button-menu-{{ p.id }}" class="item-menu-hover" routerDirection="root" [routerLink]="[p.url]"
+              lines="none" detail="false" routerLinkActive="selected">
+              <ion-icon aria-hidden="true" slot="start" [ios]="p.icon + '-outline'" [md]="p.icon + '-sharp'"></ion-icon>
+              <ion-label *ngIf="!isMenuCompact">{{ p.title }}</ion-label>
+            </ion-item>
+          </ion-menu-toggle>
+          }
+
+          <ion-menu-toggle auto-hide="false" detail="false">
+            <ion-item id="button-menu-close-session" (click)="presentAlerLogout()" button>
+              <ion-icon name="log-out" slot="start"></ion-icon>
+              <ion-label *ngIf="!isMenuCompact">Cerrar sesión</ion-label>
+            </ion-item>
+          </ion-menu-toggle>
+
+        </ion-list>
+
+        <ion-list id="inbox-list" class="background-transparent">
+          <ion-list-header *ngIf="!isMenuCompact" class="margin-bottom-1">Administrador</ion-list-header>
+
+          <ion-menu-toggle auto-hide="false" *ngFor="let adminPage of adminPages">
+            <ion-item id="button-menu-{{ adminPage.id }}" class="item-menu-hover" routerDirection="root"
+              (click)="goToRouterLink(adminPage.url)" lines="none" detail="false" routerLinkActive="selected">
+              <ion-icon aria-hidden="true" slot="start" [ios]="adminPage.icon + '-outline'"
+                [md]="adminPage.icon + '-sharp'"></ion-icon>
+              <ion-label *ngIf="!isMenuCompact">{{ adminPage.title }}</ion-label>
+            </ion-item>
+          </ion-menu-toggle>
+        </ion-list>
+
+        <!-- Button to change compact mode -->
+        <ion-button fill="outline" (click)="toggleMenuCompact()" class="toggle-compact-btn">
+          <ion-icon [name]=" isMenuCompact ? 'arrow-forward-outline':'arrow-back-outline'" slot="start"></ion-icon>
+        </ion-button>
+
+      </ion-content>
+    </ion-menu>
+
+    <ion-router-outlet id="main-content"></ion-router-outlet>
+
+  </ion-split-pane>
+</ion-app>

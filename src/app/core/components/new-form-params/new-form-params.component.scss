@@ -1,0 +1,35 @@
+.content {
+    padding: 1rem;
+    width: 100%;
+    margin: auto;
+}
+
+ion-fab-button {
+    --border-radius: 0;
+    width: 9rem;
+
+    div {
+        position: relative;
+    }
+}
+
+.close {
+    cursor: pointer;
+    position: absolute;
+    top: 1.2rem;
+    right: 16rem;
+    height: 1.8rem;
+    font-size: 1.8rem !important;
+    background-color: rgba(197, 0, 16, 0.39);
+    color: white !important;
+    border-radius: 2rem;
+}
+
+.close:hover {
+    background-color: rgba(197, 0, 16, 0.6392156863);
+    opacity: 1;
+}
+
+.fab-container {
+    margin: 0;
+}

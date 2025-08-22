@@ -1,0 +1,142 @@
+<ion-header>
+  <ion-toolbar class="background-transparent border-none">
+    <ion-title>{{ header }}</ion-title>
+    <ion-button slot="end" size="small" (click)="presentPopoverTemplates($event)">
+      <ion-icon slot="icon-only" name="settings-outline"></ion-icon>
+    </ion-button>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <form [formGroup]="agendaForm" (ngSubmit)="submitAgenda()">
+    <!-- Título -->
+    <ion-item lines="none">
+      <ion-input label="Título" formControlName="subject"></ion-input>
+    </ion-item>
+
+    <!-- Fecha y hora -->
+    <ion-item lines="none" class="background-transparent ion-margin-top">
+      <div class="col-size-50 padding-left-1">
+        <!-- Inicio -->
+        <div>
+          <label for="start-date">Fecha y Hora de inicio</label>
+          <div class="datetime-inputs">
+
+            <ion-datetime-button datetime="dateStartControl"></ion-datetime-button>
+
+            <!-- Modal con el ion-datetime asociado -->
+            <ion-modal [keepContentsMounted]="true">
+              <ng-template>
+                <ion-datetime id="dateStartControl" formControlName="startDate" presentation="date" locale="es-ES"
+                  prefer-wheel="false" show-default-buttons="true" size="cover">
+                </ion-datetime>
+              </ng-template>
+            </ion-modal>
+
+            <ion-datetime-button datetime="dateStartTimeControl"></ion-datetime-button>
+
+            <!-- Modal con el ion-datetime asociado -->
+            <ion-modal [keepContentsMounted]="true">
+              <ng-template>
+                <ion-datetime id="dateStartTimeControl" formControlName="startTime" presentation="time" locale="es-ES"
+                  prefer-wheel="false" show-default-buttons="true" size="cover">
+                </ion-datetime>
+              </ng-template>
+            </ion-modal>
+
+          </div>
+        </div>
+
+        <!-- Fin -->
+        <div class="margin-top-1 ion-margin-top">
+          <label for="end-date">Fecha y Hora de finalización</label>
+          <div class="datetime-inputs">
+
+            <ion-datetime-button datetime="dateEndControl"></ion-datetime-button>
+
+            <!-- Modal con el ion-datetime asociado -->
+            <ion-modal [keepContentsMounted]="true">
+              <ng-template>
+                <ion-datetime id="dateEndControl" formControlName="endDate" presentation="date" locale="es-ES"
+                  prefer-wheel="false" show-default-buttons="true" size="cover">
+                </ion-datetime>
+              </ng-template>
+            </ion-modal>
+
+            <ion-datetime-button datetime="dateEndTimeControl"></ion-datetime-button>
+
+            <!-- Modal con el ion-datetime asociado -->
+            <ion-modal [keepContentsMounted]="true">
+              <ng-template>
+                <ion-datetime id="dateEndTimeControl" formControlName="endTime" presentation="time" locale="es-ES"
+                  prefer-wheel="false" show-default-buttons="true" size="cover">
+                </ion-datetime>
+              </ng-template>
+            </ion-modal>
+            
+          </div>
+        </div>
+      </div>
+
+      <!-- Duración -->
+      <ion-select class="col-size-50" interface="popover" label="Duración:" formControlName="durationUnit" >
+        <ion-select-option *ngFor="let opt of durationOptions" [value]="opt.value">
+          {{ opt.label }}
+        </ion-select-option>
+      </ion-select>
+
+    </ion-item>
+
+    <!-- Comentarios -->
+    <ion-item lines="none" class="ion-margin-top">
+      <ion-textarea label="Comentarios" labelPlacement="stacked" formControlName="comments"></ion-textarea>
+    </ion-item>
+
+    <!-- Recordatorios múltiples -->
+    <ion-item lines="none" class="background-transparent">
+
+      <ion-label position="stacked">Recordatorios</ion-label>
+
+      <div class="reminder-container">
+
+        <!-- Chips de recordatorios -->
+        <ion-chip *ngFor="let reminder of reminderList; let i = index" color="primary">
+          {{ reminder.label }}
+          <ion-icon name="close-circle" (click)="removeReminder(i)" class="chip-close"></ion-icon>
+        </ion-chip>
+
+        <select (change)="onReminderChange($event)"
+          *ngIf="getFilteredReminderOptions().length > 0">
+          <option value="0" disabled selected>Selecciona un recordatorio</option>
+          <option *ngFor="let option of getFilteredReminderOptions()" [value]="option.value">
+            {{ option.label }}
+          </option>
+        </select>
+      </div>
+    </ion-item>
+
+  </form>
+
+  
+  <ion-popover #popoverTemplates [isOpen]="isTemplatesOpen" (didDismiss)="isTemplatesOpen = false">
+    <ng-template>
+      <ion-content class="ion-padding">
+        <ion-list>
+          <ion-item [button]="true" [detail]="true">
+            <ion-label>Activar Proveedor</ion-label>
+            <ion-icon slot="end" name="sync-outline"></ion-icon>
+          </ion-item>
+        </ion-list>
+      </ion-content>
+    </ng-template>
+  </ion-popover>
+
+</ion-content>
+
+<ion-footer>
+  <div class="display-flex">
+    <ion-button (click)="cancel()" color="medium" expand="full" class="alert-button-cancel">Cancelar</ion-button>
+    <ion-button expand="full" color="success" class="alert-success-confirm" [disabled]="agendaForm.invalid"
+      (click)="submitAgenda()">Confirmar</ion-button>
+  </div>
+</ion-footer>

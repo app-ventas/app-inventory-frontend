@@ -1,0 +1,53 @@
+.agend-cc-list {
+    position: absolute;
+    background-color: white;
+    border: 1px solid lightgray;
+    margin-top: 2rem;
+    height: 10rem;
+    overflow: auto;
+    width: 7.5rem;
+    z-index: 2;
+    
+    div {
+        padding: .5rem;
+        cursor: pointer;
+    }
+
+    div:hover {
+        background-color: lightblue;
+    }
+}
+
+.cc-container {
+    border: 1px solid lightgray;
+    min-height: 2rem;
+    display: flex;
+    background-color: white;
+    margin-left: 1rem;
+    margin-right: .3rem;
+    min-width: 17.8rem;
+
+    input {
+        width: 8rem;
+        height: 2rem;
+    }
+}
+
+.select-button{
+    border-radius: 1rem;
+    border: 1px solid lightgray;
+    width: 3rem;
+    font-size: 2rem;
+}
+
+ion-select::part(icon) {
+  width: 0;
+  height: 0;
+  display: none;
+}
+
+ion-select::part(container) {
+    width: 3rem;
+    margin: auto;
+    text-align: center;
+}

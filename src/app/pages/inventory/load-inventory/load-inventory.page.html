@@ -1,0 +1,175 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar color="light">
+    <ion-buttons slot="start">
+      <ion-back-button *ngIf="counter === 1" defaultHref="/inventario" text="Atrás"></ion-back-button>
+      <ion-back-button *ngIf="counter === 2" defaultHref="" text="Atrás" (click)="counter = 1"></ion-back-button>
+      <ion-back-button *ngIf="counter === 3" defaultHref="" text="Atrás" (click)="counter = 1"></ion-back-button>
+    </ion-buttons>
+    <ion-title *ngIf="counter === 1">Entradas de Inventario</ion-title>
+    <ion-title *ngIf="counter === 2">Nueva entrada de Inventario</ion-title>
+    <ion-title *ngIf="counter === 3">Movimiento de Inventario</ion-title>
+    <ion-button *ngIf="counter === 1 && kardexMovements.length > 0" [class.margin-right-4]="!isSmallScreen" slot="end"
+      color="secondary" fill="solid" size="small" (click)="goToNewMovement()">
+      Nueva Entrada
+      <ion-icon slot="end" name="add-circle-outline"></ion-icon>
+    </ion-button>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" color="light" class="ion-padding">
+  <ion-grid [@animImageSlider]="counter">
+    <ion-row *ngIf="counter === 1">
+      <!--Table Sort Header-->
+      <app-sort-table #kardexMovementTable title="Lista de movimientos de entrada" [dataList]="kardexMovements"
+        noDataText=" No hay registros de entradas de inventario" [sortHeaders]="sortKardexMovementHeaders"
+        [sortState]="sortKardexMovementState" id="table-kardex-movements">
+
+
+        <div *ngIf="kardexMovements.length === 0" class="ion-text-center no-data header">
+          <h6>No hay registros de entradas de inventario, has click aquí para crear uno nuevo.</h6>
+          <ion-button color="secondary" fill="solid" size="small" (click)="goToNewMovement()">
+            Nueva Entrada
+            <ion-icon slot="end" name="add-circle-outline"></ion-icon>
+          </ion-button>
+        </div>
+
+
+      </app-sort-table>
+    </ion-row>
+
+    <ion-row *ngIf="counter === 2 && kardexMovementSelected">
+      <ion-col [size]="isSmallScreen ? 12 : 6">
+        <div class="display-flex">
+          <label for="movementType" class="margin-left-1 margin-right-1 padding-top-05">Tipo de Entrada</label>
+          <ion-select id="movementType" class="input-select width-13 background-color-white"
+            [(ngModel)]="kardexMovementSelected.movementType" interface="popover">
+            <ion-select-option value="ENTRADA">Carga de inventario</ion-select-option>
+            <ion-select-option value="SALDO">Saldo inicial</ion-select-option>
+            <ion-select-option value="AJUSTE">Ajuste</ion-select-option>
+            <ion-select-option value="OTHER">Otro</ion-select-option>
+          </ion-select>
+        </div>
+      </ion-col>
+      <ion-col [size]="isSmallScreen ? 12 : 6">
+        <div class="display-flex">
+          <label for="movementDate" class="margin-left-1 margin-right-1 padding-top-05">Fecha de Movimiento</label>
+          <input id="movementDate" class="form-control width-13" placeholder="yyyy-mm-dd" name="movementDate"
+            [(ngModel)]="movementDate" ngbDatepicker #dpStart="ngbDatepicker" (click)="dpStart.toggle()" />
+        </div>
+      </ion-col>
+      <ion-col [size]="isSmallScreen ? 12 : 6">
+          <label for="provider" class="margin-left-1 margin-right-1 padding-top-05">Proveedor</label>
+          <ion-input id="provider" appAutocomplete [suggestions]="providerSuggestions" class="height-2"
+            (suggestionChange)="onProviderSuggestionChange($event)" (onHideSuggestions)="onHideSuggestions()"
+            [(ngModel)]="providerNameSelected" [clearInput]="true">
+          </ion-input>
+      </ion-col>
+      <ion-col [size]="isSmallScreen ? 12 : 6">
+          <label for="comment" class="margin-left-1 margin-right-1 padding-top-05">Descripción</label>
+          <input id="comment" class="form-control height-3" placeholder="Comentarios ( opcional )" name="comment" [(ngModel)]="kardexMovementSelected.comment">
+      </ion-col>
+      <ion-col size="12">
+        <!--Table Sort Header-->
+        <app-sort-table #productSlotTable id="productSlotTable"
+          [title]="searchProductSlotQuery ? 'Resultados de Búsqueda' : 'Lista de productos'"
+          [dataList]="filteredProductSlotCss" [sortHeaders]="sortProductSlotHeaders" [sortState]="sortProductSlotState"
+          [secondSortState]="secondSortProductSlotState"
+          [noDataText]="'No hay registros de productos ' + ( filteredProductSlotCss.length > 0 ? 'para esta búsqueda' : '' ) "
+          [skipPaddingTop]="true">
+
+          <div class="margin-top-1 header">
+            <ion-searchbar placeholder="Buscar por código o nombre" [value]="searchProductSlotQuery"
+              (ionInput)="onSearchProductSlotChange($event)"></ion-searchbar>
+          </div>
+
+          <div class="button-header">
+            <ion-button color="secondary" fill="solid" size="small" slot="start" (click)="presenterProductDialog()">
+              Producto
+              <ion-icon slot="end" name="add-circle-outline"></ion-icon>
+            </ion-button>
+          </div>
+        </app-sort-table>
+      </ion-col>
+    </ion-row>
+
+    <ion-row *ngIf="counter === 3 && kardexMovementSelected">
+      <ion-col [size]="isSmallScreen ? 12 : 6">
+        <div class="display-flex">
+          <label for="movementType" class="margin-left-1 margin-right-1 padding-top-05">Tipo de Entrada</label>
+          <ion-select id="movementType" class="input-select width-13 background-color-white"
+            [(ngModel)]="kardexMovementSelected.movementType" interface="popover">
+            <ion-select-option value="ENTRADA">Carga de inventario</ion-select-option>
+            <ion-select-option value="SALDO">Saldo inicial</ion-select-option>
+            <ion-select-option value="AJUSTE">Ajuste</ion-select-option>
+            <ion-select-option value="OTHER">Otro</ion-select-option>
+          </ion-select>
+        </div>
+      </ion-col>
+      <ion-col [size]="isSmallScreen ? 12 : 6">
+        <div class="display-flex">
+          <label for="movementDate" class="margin-left-1 margin-right-1 padding-top-05">Fecha de Movimiento</label>
+          <input id="movementDate" class="form-control width-13" placeholder="yyyy-mm-dd" name="movementDate"
+            [(ngModel)]="movementDate" ngbDatepicker #dpStart="ngbDatepicker" (click)="dpStart.toggle()" />
+        </div>
+      </ion-col>
+      <ion-col [size]="isSmallScreen ? 12 : 6">
+        <div class="display-flex">
+          <label for="comment" class="margin-left-1 margin-right-1 padding-top-05">Descripción</label>
+          <input id="comment" class="form-control" placeholder="Comentarios ( opcional )" name="comment"
+            [(ngModel)]="kardexMovementSelected.comment">
+        </div>
+      </ion-col>
+      <ion-col size="12">
+        <!--Table Kardex Entries-->
+        <app-sort-table id="kardexEntryTable" [dataList]="kardexMovementSelected.kardexEntries"
+          [sortHeaders]="sortKardexEntriesHeaders" [sortState]="sortKardexEntriesState">
+        </app-sort-table>
+      </ion-col>
+    </ion-row>
+
+  </ion-grid>
+
+
+</ion-content>
+
+<ion-footer class="ion-no-border" *ngIf="counter === 2 && kardexMovementSelected">
+  <ion-toolbar class="summary-toolbar">
+    <div class="summary-container">
+      <div>
+        <ion-label>Items Totales:</ion-label>
+        <span>{{ totalItems }}</span>
+      </div>
+      <div class="total-value" *ngIf="showTotalPrice">
+        <ion-label>Valor Total:</ion-label>
+        <span>{{ totalPrice | COP }}</span>
+      </div>
+    </div>
+    <ion-buttons slot="end">
+      <ion-button class="save-button" size="large" (click)="submitInventory(kardexMovementSelected)">
+        Registrar Movimiento
+        <ion-icon slot="end" name="checkmark-done-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-footer>
+
+<ion-footer class="ion-no-border" *ngIf="counter === 3 && kardexMovementSelected">
+  <ion-toolbar class="summary-toolbar">
+    <div class="summary-container">
+      <div>
+        <ion-label>Items Totales:</ion-label>
+        <span>{{ kardexMovementSelected.totalQuantity }}</span>
+      </div>
+      <div class="total-value" *ngIf="showTotalPrice">
+        <ion-label>Valor Total:</ion-label>
+        <span>{{ kardexMovementSelected.totalPrice | COP }}</span>
+      </div>
+    </div>
+    <ion-buttons slot="end">
+      <ion-button class="save-button" size="large" (click)="modifyInventory(kardexMovementSelected)">
+        Modificar Movimiento
+        <ion-icon slot="end" name="checkmark-done-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-footer>

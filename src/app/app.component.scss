@@ -1,0 +1,113 @@
+ion-menu ion-content {
+  --background: var(--ion-item-background, var(--ion-background-color, #fff));
+  /*--background: linear-gradient(to bottom, #a4c0f5, #e6effd); /* Degradado de azul */
+}
+
+
+ion-menu.ios ion-content {
+  --padding-bottom: 20px;
+}
+
+ion-menu.ios ion-list {
+  padding: 20px 0 0 0;
+}
+
+ion-menu.ios ion-note {
+  line-height: 24px;
+  margin-bottom: 20px;
+  margin-bottom: 8px;
+}
+
+ion-menu.ios ion-item {
+  --padding-start: 16px;
+  --padding-end: 16px;
+  --min-height: 50px;
+}
+
+ion-menu.compact.ios ion-item {
+  --padding-start: 1rem !important;
+  --padding-end: 0 !important;
+  --min-height: 3rem !important;
+}
+
+ion-menu.ios ion-item.selected ion-icon {
+  color: var(--ion-color-primary);
+}
+
+ion-menu.ios ion-item ion-icon {
+  font-size: 24px;
+  color: #73849a;
+}
+
+ion-menu.ios ion-list#labels-list ion-list-header {
+  margin-bottom: 8px;
+}
+
+ion-menu.ios ion-list-header,
+ion-menu.ios ion-note {
+  padding-left: 16px;
+  padding-right: 16px;
+}
+
+ion-note {
+  display: inline-block;
+  font-size: 16px;
+
+  color: var(--ion-color-medium-shade);
+}
+
+ion-item.selected {
+  --color: var(--ion-color-primary);
+}
+
+.item-menu-hover {
+  cursor: pointer;
+  --inner-padding-end: 0;
+}
+
+.item-menu-hover:hover {
+  --background: rgb(0, 0, 0, .1);
+}
+
+.toggle-compact-btn {
+  margin: 1rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: absolute;
+  margin-top: 0rem;
+  right: -1rem;
+  font-size: 0.8rem;
+  z-index: 1;
+
+  --padding-end: .3rem;
+  --padding-start: 1rem;
+  --padding-bottom: 0;
+  --padding-top: 0;
+  --ripple-color: rgb(167, 164, 164);
+  --border-color: gray;
+  --border-style: solid;
+  --border-width: 0.2rem;
+
+  --background: lightgray;
+  --background-hover: #bebebe;
+  --background-activated: #a9a9a9;
+  --background-focused: #a9a9a9;
+  --color: gray !important;
+}
+
+.toggle-compact-btn:active {
+  --color: gray !important;
+}
+
+.toggle-compact-btn::part(native) {
+  border-top-right-radius: 0rem;
+  border-bottom-right-radius: 0rem;
+  --color: gray !important;
+}
+
+.mini-image {
+  margin-top: 2rem !important;
+  width: 60%;
+  height: auto;
+}

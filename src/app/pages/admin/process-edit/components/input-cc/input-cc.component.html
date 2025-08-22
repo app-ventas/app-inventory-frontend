@@ -1,0 +1,27 @@
+<div class="cc-container">
+  <ion-grid class="margin-0">
+    <ion-row class="margin-0">
+      <ion-col *ngFor="let rol of roleListSelected; let i = index" class="margin-0">
+        <!-- List of roles -->
+        <ion-chip color="primary">
+          {{ rol.name }}
+          <ion-icon name="close-circle" (click)="onRemoveRoleInAgend(i)" class="chip-close"></ion-icon>
+        </ion-chip>
+      </ion-col>
+      <ion-col class="margin-0">
+        <ion-select [formControl]="roleControl" class="select-button" interface="popover" placeholder="+"
+          (ionChange)="onSelectRole($event)">
+          <ion-select-option *ngFor="let rol of roleListFilter" [value]="rol">
+            {{ rol.name }}
+          </ion-select-option>
+        </ion-select>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+  <div class="agend-cc-list" id="agend-cc-list-{{id}}" [style.opacity]="showCCRoleList ? 1 : 0"
+    [style.width]="showCCRoleList ? '7.5rem' : '0'">
+    <ng-container *ngIf="showCCRoleList">
+      <div *ngFor="let rol of roleListFilter" (click)="onAddRolToAgend(rol)">{{ rol.name }}</div>
+    </ng-container>
+  </div>
+</div>

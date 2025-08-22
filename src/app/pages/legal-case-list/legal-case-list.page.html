@@ -1,0 +1,101 @@
+<ion-content color="light" [fullscreen]="true" id="content" #content (ionScroll)="onScroll($event)"
+  [scrollEvents]="true">
+
+  <ion-header>
+    <ion-toolbar>
+      <ion-buttons slot="start">
+        <ion-menu-button></ion-menu-button>
+      </ion-buttons>
+      <ion-title class="ion-text-start padding-left-1" [ngClass]="{'padding-left-3' : !isLandscape}">
+        <span class="back-button-name">Expedientes</span> / Listado
+      </ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+  <!-- Botón flotante (FAB) -->
+  <ion-fab vertical="bottom" horizontal="center" slot="fixed" *ngIf="showButton">
+    <ion-fab-button (click)="scrollToTop()" class="up-botton">
+      <ion-icon name="arrow-up-outline"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+
+  <ion-item>
+    <ion-searchbar class="ion-text-start" show-clear-button="always" placeholder="Buscar Expediente/Cliente/Materia"
+      (ionInput)="findClient($event)" [(ngModel)]="queryFilter"></ion-searchbar>
+  </ion-item>
+
+  <div class="ion-padding">
+    
+    <!--Tble Sort Header-->
+    <app-sort-table id="legaCaseListTable" [sortHeaders]="sortHeaders" [sortState]="sortState"></app-sort-table>
+
+    <!--Table Sort Content-->
+    <ng-container *ngIf="!loading && _legalCasesFilter && _legalCasesFilter.length > 0">
+      <ng-container *ngFor="let legalCase of _legalCasesFilter; let indexLegalCase = index">
+        <ion-row [@filterAnimation]="legalsCaseTotal" class="border-bottom margin-0 padding-1"
+          [ngClass]="{'new': newLegalCaseId == legalCase.id, 'unlink': indexLegalCase  % 2 !== 0 }">
+          <ion-col class="col-size-{{sortHeaders[0].size}}">
+            {{legalCase.legalCaseCode}}
+          </ion-col>
+          <ion-col class="col-size-{{sortHeaders[1].size}}">
+            {{ legalCase.client?.name }}
+          </ion-col>
+          <ion-col class="col-size-{{sortHeaders[2].size}}">
+            {{legalCase.startDate}}
+          </ion-col>
+          <ion-col class="col-size-{{sortHeaders[3].size}}">
+            {{legalCase.lastComment}}
+          </ion-col>
+          <ion-col class="col-size-{{sortHeaders[4].size}} ion-text-center">
+            {{legalCase.daysLate}}
+          </ion-col>
+          <ion-col class="col-size-{{sortHeaders[5].size}} ion-text-center">
+            {{ legalCase.state == 'A' ? 'Activo' : legalCase.state }}
+          </ion-col>
+          <ion-col class="col-size-{{sortHeaders[6].size}} ion-text-end">
+            <span (click)="presentPopoverLegalCaseAction($event,indexLegalCase,legalCase)" class="padding-1">
+              <ion-icon slot="icon-only" name="ellipsis-vertical-outline"></ion-icon>
+            </span>
+          </ion-col>
+        </ion-row>
+      </ng-container>
+    </ng-container>
+  </div>
+
+  <!--Action Buttons-->
+  <ion-popover #popoverLegalCase [isOpen]="isOpenPopoverSelected" (didDismiss)="isOpenPopoverSelected = false">
+    <ng-template>
+      <ion-content class="ion-padding">
+        <ion-list>
+          <ion-item [button]="true" [detail]="false" (click)="goToLegalCaseDetail(legalCaseSelected)">
+            <ion-label>Ver Expediente</ion-label>
+            <ion-icon name="receipt-outline" slot="start"></ion-icon>
+          </ion-item>
+          <ion-item [button]="true" [detail]="false" (click)="goToClientDetail(legalCaseSelected.clientId)">
+            <ion-icon name="people-outline" slot="start"></ion-icon>
+            <ion-label>Ver Cliente</ion-label>
+          </ion-item>
+        </ion-list>
+      </ion-content>
+    </ng-template>
+  </ion-popover>
+
+  <ion-list *ngIf="loading">
+    <ion-item>
+      <ion-label>
+        <ion-skeleton-text [animated]="true" style="height: 6rem;"></ion-skeleton-text>
+      </ion-label>
+    </ion-item>
+    <ion-item>
+      <ion-label>
+        <ion-skeleton-text [animated]="true" style="height: 3rem;"></ion-skeleton-text>
+      </ion-label>
+    </ion-item>
+    <ion-item *ngFor="let i of [].constructor(10); let index = index">
+      <ion-label>
+        <ion-skeleton-text [animated]="true" style="height: 3rem;"></ion-skeleton-text>
+      </ion-label>
+    </ion-item>
+  </ion-list>
+
+</ion-content>

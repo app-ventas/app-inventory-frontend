@@ -1,0 +1,33 @@
+<div class="display-flex margin-top-1" *ngIf="show">
+  <!-- Etiqueta -->
+  <div class="col-size-{{labelCol}}">{{ label }}</div>
+
+  <!-- Valor -->
+  <div class="col-size-{{valueCol}}">
+
+    <!-- SELECT HTML NATIVO -->
+    <select *ngIf="type === 'select'" [ngModel]="value" (ngModelChange)="setValue($event)" [class]="class">
+      <option *ngFor="let option of dataSelect" [value]="option.value">
+        {{ option.label }}
+      </option>
+    </select>
+
+    <!-- INPUT NORMAL -->
+    <input *ngIf="isInputTypeValid()" [type]="type" [ngModel]="value" (ngModelChange)="setValue($event)" [min]="min"
+      [max]="max" [class]="class" />
+
+    <!-- ION TOGGLE -->
+    <ion-toggle *ngIf="type === 'toggle'" [class]="class" [(ngModel)]="value"
+      (ionChange)="setValue($event.detail.checked)">
+    </ion-toggle>
+ 
+    <ng-container *ngIf="type === 'range'">
+      <input type="range" [ngModel]="value" (ngModelChange)="setValue($event)" [min]="min" [max]="max"
+        [class]="class" />
+      <ion-label slot="end">{{value}}</ion-label>
+    </ng-container>
+
+    <ng-content></ng-content>
+
+  </div>
+</div>

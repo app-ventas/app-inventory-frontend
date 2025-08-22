@@ -1,0 +1,194 @@
+.draggable-item {
+    padding: .8rem;
+    background: lightblue;
+    margin: 0 0;
+    text-align: center;
+    max-width: 12rem;
+}
+
+.act-container {
+    background: lightseagreen;
+    margin: 0;
+    text-align: center;
+    max-width: 15rem;
+    color: white;
+
+    ion-grid,
+    ion-row,
+    ion-col {
+        margin: 0;
+        padding: 0;
+    }
+}
+
+.act-container .label {
+    padding: .6rem;
+    border-bottom: 1px solid lightgrey;
+    font-size: 80%;
+}
+
+.act-container .panel-task {
+    padding: .6rem;
+    border-left: 1px solid lightgrey;
+    border-bottom: 1px solid lightgrey;
+
+    .icon {
+        width: 2rem;
+        margin-top: .3rem;
+    }
+
+    .title {
+        font-size: 80%;
+        margin: 0;
+    }
+
+}
+
+.act-container .panel-agenda {
+    padding: .2rem;
+
+    h6 {
+        margin: 0;
+        padding: 0;
+        font-size: 80%;
+    }
+
+    div {
+        text-align: left;
+        font-size: 80%;
+        margin-left: .3rem;
+    }
+}
+
+.act-container ion-button {
+    font-size: 1rem;
+    height: 3rem;
+    width: 2.7rem;
+}
+
+.act-container ion-button:hover {
+    font-size: 1.2rem;
+}
+
+.validity .rotate {
+    border: 0.5rem solid lightblue;
+    transform: rotate(-45deg);
+    width: 3rem;
+    height: 3rem;
+}
+
+.validity .label-top {
+    position: absolute;
+    top: -3rem;
+    left: -5rem;
+    width: 18rem;
+    max-width: 15rem;
+    text-align: center;
+}
+
+.validity .label-top-left {
+    position: absolute;
+    top: -3rem;
+    left: -5rem;
+    max-width: 15rem;
+}
+
+.validity .label-top-right {
+    position: absolute;
+    top: -3rem;
+    right: -5rem;
+    max-width: 15rem;
+}
+
+.validity .label-bottom {
+    position: absolute;
+    top: 3rem;
+    left: -5rem;
+    width: 18rem;
+    border: 1px solid red;
+    max-width: 15rem;
+}
+
+.validity .label-bottom-left {
+    position: absolute;
+    top: 3rem;
+    left: -5rem;
+    max-width: 15rem;
+}
+
+.validity .label-bottom-right {
+    position: absolute;
+    top: 3rem;
+    right: -10rem;
+    max-width: 15rem;
+}
+
+.validity-label {
+    position: absolute;
+}
+
+.validity-yes,
+.validity-no {
+    position: absolute;
+}
+
+.validity-yes.Right,
+.validity-no.Right,
+.validity-yes {
+    top: 1.5rem !important;
+    right: -1.6rem !important;
+}
+
+.validity-yes.Bottom,
+.validity-no.Bottom,
+.validity-no {
+    top: 3.2rem !important;
+    left: 2rem !important;
+}
+
+.validity-yes.Top,
+.validity-no.Top {
+    top: -1.5rem !important;
+    left: 2rem !important;
+}
+
+.validity-yes.Left,
+.validity-no.Left {
+    top: 1.5rem !important;
+    left: -2rem !important;
+}
+
+.item-end {
+    background: lightgray;
+    border-radius: 5rem;
+}
+
+.button-edit-name {
+    position: absolute;
+    top: 0.2rem;
+    margin-left: .4rem;
+}
+
+.border-success {
+    border: .45rem solid var(--ion-color-success) !important;
+}
+
+.background-color-success {
+    background-color: var(--success-background);
+}
+
+.border-success::after {
+    content: "✅";
+    position: absolute;
+    top: 0.2rem;
+    left: 0.4rem;
+    color: var(--ion-color-success); 
+    font-size: 1.2rem; 
+}
+
+.border-success.rotate::after {
+    font-size: 1.2rem; 
+    transform: rotate(45deg);
+    top: 3.2rem;
+    left: 0.8rem;
+}

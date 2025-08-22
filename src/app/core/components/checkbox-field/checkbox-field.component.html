@@ -1,0 +1,15 @@
+<div *ngIf="checkbox && dataFormParam">
+  <div>{{ dataFormParam.label }}</div>
+  <div class="ion-padding checkbox-group" [ngClass]="checkbox.layout || 'column'">
+    <ion-checkbox
+      *ngFor="let item of checkbox.items; let i = index"
+      [formControl]="getFormControl(i)"
+      [disabled]="dataFormParam.disabled"
+      class="{{ dataFormParam.class }} {{ dataFormParam.textAlign }} check-value"
+      [ngStyle]="{'--background': dataFormParam.bgColor, 'color': dataFormParam.fontColor}"
+      [labelPlacement]="dataFormParam.labelPlacement"
+      (ionChange)="onCheckboxChange(i)">
+      {{ item.label }}
+    </ion-checkbox>
+  </div>
+</div>

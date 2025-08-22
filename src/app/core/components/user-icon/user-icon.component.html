@@ -1,0 +1,35 @@
+<div *ngIf="userAuth">
+
+  <!-- Imagen -->
+  <ion-avatar class="user-avatar" 
+              [style.width.rem]="size || 2" 
+              [style.height.rem]="size || 2"
+              *ngIf="userAuth.profileImage; else noImage">
+    <img [src]="userAuth.profileImage" alt="Perfil" />
+  </ion-avatar>
+
+  <!-- Color con inicial -->
+  <ng-template #noImage>
+    <div class="avatar-color" 
+         *ngIf="userAuth.profileColor; else defaultAvatar"
+         [style.width.rem]="size || 2"
+         [style.height.rem]="size || 2"
+         [style.background-color]="userAuth.profileColor.background"
+         [style.color]="userAuth.profileColor.color"
+         [style.font-size.rem]="(size || 2) * 0.5">
+      <span class="initials" *ngIf="userAuth.name">
+        {{ userAuth.name.substr(0, 1) }}
+      </span>
+    </div>
+
+    <!-- Avatar por defecto -->
+    <ng-template #defaultAvatar>
+      <ion-avatar class="user-avatar"
+                  [style.width.rem]="size || 2" 
+                  [style.height.rem]="size || 2">
+        <img src="assets/img/default-avatar.png" alt="Default" />
+      </ion-avatar>
+    </ng-template>
+  </ng-template>
+
+</div>

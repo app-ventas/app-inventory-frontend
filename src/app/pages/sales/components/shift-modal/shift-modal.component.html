@@ -1,0 +1,342 @@
+<ion-header>
+  <ion-toolbar class="background-color-dark-blue">
+    <ion-title class="font-weight-500">
+      {{
+      counter === 1 ? 'Iniciar Turno' :
+      counter === 2 ? 'Cerrar Turno ' + (activeEmployeeShift.shift?.name || '') :
+      counter === 3 ? 'Resumen de Inicio de Turno' :
+      'Resumen de Cierre de Turno'
+      }}
+    </ion-title>
+    <ion-buttons slot="end">
+      <ion-button fill="clear" color="light" size="small" (click)="closeModal()" class="icon-close">
+        <ion-icon slot="icon-only" name="close"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+
+  <ng-template #loadedContent>
+    <form [formGroup]="shiftForm" (ngSubmit)="onSubmit()">
+      <ion-grid class="ion-padding" *ngIf="userAuth" [@animImageSlider]="counter">
+
+        <!-- TAB 1: start shift form-->
+        <ng-container *ngIf="counter === 1">
+          <ion-row class="ion-align-items-center ion-justify-content-center">
+            <ion-col size="6">
+              <div class="custom-ion-label-stacked cursor-pointer">
+                <div>Tipo de Turno</div>
+                <select class="native-select" formControlName="shiftId" (ionChange)="changeSelectedShift($event)"
+                  placeholder="Selecciona un turno...">
+                  <option [disabled]="true" value="">Selecciona un turno...</option>
+                  <option *ngFor="let shift of shiftList" [value]="shift.id">
+                    {{ shift.name }}
+                  </option>
+                </select>
+              </div>
+              <div class="custom-ion-label-stacked cursor-pointer margin-top-1">
+                <div>Ubicación</div>
+                <select label="Local" class="native-select" formControlName="locationId"
+                  placeholder="Selecciona un local..." (ionChange)="changeSelectedLocation($event)">
+                  <option [disabled]="true" value="">Selecciona un local...</option>
+                  <option *ngFor="let location of locationList" [value]="location.id">
+                    {{ location.name }}
+                  </option>
+                </select>
+              </div>
+            </ion-col>
+            <ion-col size="6">
+              <div class="user-profile">
+                <app-user-icon [userAuth]="userAuth"></app-user-icon>
+                <div class="ion-text-center ion-padding-top-sm user-name">{{ userAuth.name }}</div>
+              </div>
+              <ion-list>
+                <ion-item>
+                  <ion-input type="text" label="Fecha de Inicio" label-placement="stacked" formControlName="startDate"
+                    readonly></ion-input>
+                </ion-item>
+                <ion-item>
+                  <ion-input type="text" label="Hora de Inicio" label-placement="stacked" formControlName="startHour"
+                    readonly></ion-input>
+                </ion-item>
+              </ion-list>
+            </ion-col>
+            <ion-col size="12">
+              <div class="input-desc-position" (click)="changeNoCommentsStart($event)" [style.margin-top]="'1.5rem'"
+                [style.opacity]="!noComments || shiftForm.get('startDescription')?.value?.trim()?.length === 0 ? 1 : 0.5">
+                <ion-icon name="chatbubble-ellipses-outline"></ion-icon> Marcar sin Novedades
+              </div>
+              <ion-textarea label="Novedad Inicial" label-placement="stacked"
+                [class.error-input]="shiftForm.get('startDescription')?.invalid && ( submitClick || shiftForm.get('startDescription')?.dirty || shiftForm.get('startDescription')?.touched)"
+                class="field-required desc-field-required margin-top-2" formControlName="startDescription"
+                placeholder="Añade una descripción" rows="3" autoGrow="true"></ion-textarea>
+              <!--error -->
+              <ion-text color="danger" class="margin-left-1 font-size-80"
+                *ngIf="shiftForm.get('startDescription')?.invalid && ( submitClick || shiftForm.get('startDescription')?.dirty || shiftForm.get('startDescription')?.touched)">
+                Campo de novedad requerido
+              </ion-text>
+            </ion-col>
+            <ion-col size="6">
+            </ion-col>
+            <ion-col size="6">
+              <ion-button color="secondary" expand="block" (click)="goToTab(3)">
+                Iniciar Turno
+              </ion-button>
+            </ion-col>
+          </ion-row>
+        </ng-container>
+        <!-- TAB 2: close shift form -->
+        <ng-container *ngIf="counter === 2">
+          <ion-row class="ion-align-items-center ion-justify-content-center">
+            <ion-col size="6">
+              <ion-list>
+
+                <!-- turno y local -->
+                <ion-item>
+                  <ion-label>
+                    <h2><strong>Local: </strong>{{ activeEmployeeShift.location?.name }}</h2>
+                  </ion-label>
+                </ion-item>
+
+                <!-- resumen venta total -->
+                <ion-item>
+                  <ion-label>
+                    <h1>Venta Total: {{ totalSale }}</h1>
+                    <p>Cantidad de Productos {{ totalProducts }}</p>
+                  </ion-label>
+                </ion-item>
+
+                <!-- Métodos de pago -->
+                <ion-item lines="none" class="ion-text-wrap" style="align-items: flex-start;">
+                  <ion-label>
+                    <h5>Métodos de pago</h5>
+                    <div class="display-flex margin-top-1" *ngFor="let salePayment of salePaymentMethods">
+                      <div class="font-weight-bold" *ngIf="salePayment.paymentMethod">
+                        {{ salePayment.paymentMethod.name}}
+                      </div>
+                      <div class="margin-left-1">{{ salePayment.amount | COP }}</div>
+                    </div>
+                  </ion-label>
+                </ion-item>
+
+              </ion-list>
+            </ion-col>
+            <ion-col size="12" size-md="6" class="ion-text-center">
+              <div class="user-profile">
+                <app-user-icon [userAuth]="userAuth"></app-user-icon>
+                <div class="ion-text-center ion-padding-top-sm user-name">{{ userAuth.name }}</div>
+              </div>
+              <ion-list>
+                <ion-item>
+                  <ion-input type="text" label="Fecha de Cierre" label-placement="stacked" formControlName="endDate"
+                    readonly></ion-input>
+                </ion-item>
+                <ion-item>
+                  <ion-input type="text" label="Hora de Cierre" label-placement="stacked" formControlName="endHour"
+                    readonly></ion-input>
+                </ion-item>
+              </ion-list>
+            </ion-col>
+            <ion-col size="12" class="margin-top-1">
+              <div class="input-desc-position" [style.margin-top]="'-0.5rem'" (click)="changeNoComments($event)"
+                [style.opacity]="!noComments || shiftForm.get('endDescription')?.value?.trim()?.length === 0 ? 1 : 0.5">
+                <ion-icon name="chatbubble-ellipses-outline"></ion-icon> Marcar sin Novedades
+              </div>
+              <ion-textarea
+                [class.error-input]="shiftForm.get('endDescription')?.invalid && ( submitClick || shiftForm.get('endDescription')?.dirty || shiftForm.get('endDescription')?.touched)"
+                label="Novedad de Cierre" class="field-required desc-field-required" label-placement="stacked"
+                formControlName="endDescription" placeholder="Añade una descripción"
+                (ionInput)="endDescriptionChange($event)" rows="3" autoGrow="true"></ion-textarea>
+              <!--error -->
+              <ion-text color="danger" class="margin-left-1 font-size-80"
+                *ngIf="shiftForm.get('endDescription')?.invalid && ( submitClick || shiftForm.get('endDescription')?.dirty || shiftForm.get('endDescription')?.touched)">
+                Campo de novedad requerido
+              </ion-text>
+            </ion-col>
+            <ion-col size="6">
+            </ion-col>
+            <ion-col size="6">
+              <ion-button color="secondary" expand="block" (click)="goToTab(4)">
+                Cerrar Turno
+              </ion-button>
+            </ion-col>
+          </ion-row>
+        </ng-container>
+        <!-- TAB 3: confirmacion inicio -->
+        <ng-container *ngIf="counter === 3">
+          <ion-row class="ion-align-items-center ion-justify-content-center">
+            <ion-col size="6">
+
+              <!-- turno y local -->
+              <ion-item>
+                <ion-label>
+                  <h2><strong>Turno: </strong>{{ selectedShift?.name }}</h2>
+                  <h2><strong>Local: </strong>{{ selectedLocation?.name }}</h2>
+                </ion-label>
+              </ion-item>
+
+
+              <div class="margin-top-2 margin-left-1">
+                <div class="font-size-2 font-weight-bold">
+                  <div class="font-size-50 border-bottom">Novedad Inicial</div>
+                </div>
+                <div class="margin-top-05">{{ shiftForm.get('startDescription')?.value }}</div>
+              </div>
+
+            </ion-col>
+            <ion-col size="6">
+              <div class="user-profile">
+                <app-user-icon [userAuth]="userAuth"></app-user-icon>
+                <div class="ion-text-center ion-padding-top-sm user-name">{{ userAuth.name }}</div>
+              </div>
+              <ion-list>
+                <ion-item>
+                  <ion-input type="text" label="Fecha de Inicio" label-placement="stacked" formControlName="startDate"
+                    readonly></ion-input>
+                </ion-item>
+                <ion-item>
+                  <ion-input type="text" label="Hora de Inicio" label-placement="stacked" formControlName="startHour"
+                    readonly></ion-input>
+                </ion-item>
+              </ion-list>
+            </ion-col>
+            <ion-col size="6" class="ion-text-start padding-left-1">
+              <p class="comment-label">Confirma los datos del turno para continuar</p>
+            </ion-col>
+            <ion-col size="6" class="margin-top-1">
+              <ion-button color="secondary" expand="block" (click)="onSubmit()">
+                Confirmar
+              </ion-button>
+            </ion-col>
+          </ion-row>
+        </ng-container>
+        <!-- TAB 4: confirmacion cierre -->
+        <ng-container *ngIf="counter === 4">
+          <ion-row class="ion-align-items-center ion-justify-content-center">
+            <ion-col size="6">
+              <ion-list>
+                <!-- turno y local -->
+                <ion-item>
+                  <ion-label>
+                    <h2><strong>Turno: </strong>{{ activeEmployeeShift.shift?.name }}</h2>
+                    <h2><strong>Local: </strong>{{ activeEmployeeShift.location?.name }}</h2>
+                  </ion-label>
+                </ion-item>
+
+                <!-- resumen venta total -->
+                <ion-item>
+                  <ion-label>
+                    <h1>Venta Total: {{ totalSale }}</h1>
+                    <p>Cantidad de Productos {{ totalProducts }}</p>
+                  </ion-label>
+                </ion-item>
+
+                <!-- Métodos de pago -->
+                <ion-item lines="none" class="ion-text-wrap" style="align-items: flex-start;">
+                  <ion-label>
+                    <h5>Métodos de pago</h5>
+                    <div class="display-flex margin-top-1" *ngFor="let salePayment of salePaymentMethods">
+                      <div class="font-weight-bold" *ngIf="salePayment.paymentMethod">
+                        {{ salePayment.paymentMethod.name}}
+                      </div>
+                      <div class="margin-left-1">{{ salePayment.amount | COP }}</div>
+                    </div>
+                  </ion-label>
+                </ion-item>
+
+              </ion-list>
+            </ion-col>
+            <ion-col size="6">
+              <ion-list>
+                <ion-item>
+                  <ion-input type="text" label="Fecha de Inicio" label-placement="stacked" formControlName="startDate"
+                    readonly></ion-input>
+                </ion-item>
+                <ion-item>
+                  <ion-input type="text" label="Hora de Inicio" label-placement="stacked" formControlName="startHour"
+                    readonly></ion-input>
+                </ion-item>
+              </ion-list>
+              <ion-list>
+                <ion-item>
+                  <ion-input type="text" label="Fecha de Cierre" label-placement="stacked" formControlName="endDate"
+                    readonly></ion-input>
+                </ion-item>
+                <ion-item>
+                  <ion-input type="text" label="Hora de Cierre" label-placement="stacked" formControlName="endHour"
+                    readonly></ion-input>
+                </ion-item>
+                <p class="comment-label padding-top-5">Confirma los datos del turno para continuar</p>
+              </ion-list>
+            </ion-col>
+            <ion-col size="6" class="margin-top-1">
+              <div class="font-size-2 font-weight-bold">
+                <div class="font-size-50 border-bottom">Novedad de Cierre</div>
+              </div>
+              <div class="margin-top-05">{{ shiftForm.get('endDescription')?.value }}</div>
+            </ion-col>
+            <ion-col size="6" class="margin-top-1">
+              <ion-button color="secondary" expand="block" (click)="onSubmit()">
+                Confirmar
+              </ion-button>
+            </ion-col>
+
+          </ion-row>
+        </ng-container>
+
+      </ion-grid>
+    </form>
+  </ng-template>
+
+  <!-- Skeleton -->
+  <ng-container *ngIf="loading; else loadedContent">
+    <ion-grid class="ion-padding">
+      <ion-row class="ion-align-items-center ion-justify-content-center">
+        <ion-col size="12" size-md="6">
+          <ion-list>
+            <ion-item>
+              <ion-skeleton-text animated style="width: 80%;"></ion-skeleton-text>
+            </ion-item>
+            <ion-item>
+              <ion-skeleton-text animated style="width: 70%;"></ion-skeleton-text>
+            </ion-item>
+          </ion-list>
+        </ion-col>
+
+        <ion-col size="12" size-md="6" class="ion-text-center">
+          <ion-avatar style="margin: auto; width: 80px; height: 80px;">
+            <ion-skeleton-text animated style="border-radius: 50%; width: 100%; height: 100%;"></ion-skeleton-text>
+          </ion-avatar>
+          <ion-skeleton-text animated style="width: 60%; margin: 10px auto;"></ion-skeleton-text>
+
+          <ion-list>
+            <ion-item>
+              <ion-skeleton-text animated style="width: 80%;"></ion-skeleton-text>
+            </ion-item>
+            <ion-item>
+              <ion-skeleton-text animated style="width: 80%;"></ion-skeleton-text>
+            </ion-item>
+          </ion-list>
+        </ion-col>
+      </ion-row>
+
+      <ion-row>
+        <ion-col size="12">
+          <ion-skeleton-text animated style="width: 100%; height: 80px;"></ion-skeleton-text>
+        </ion-col>
+      </ion-row>
+
+      <ion-row class="ion-padding-vertical ion-justify-content-end">
+        <ion-col size="6" size-md="auto">
+          <ion-skeleton-text animated style="width: 100%; height: 40px;"></ion-skeleton-text>
+        </ion-col>
+        <ion-col size="6" size-md="auto">
+          <ion-skeleton-text animated style="width: 100%; height: 40px;"></ion-skeleton-text>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+  </ng-container>
+
+</ion-content>

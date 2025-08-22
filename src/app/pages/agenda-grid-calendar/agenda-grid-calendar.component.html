@@ -1,0 +1,149 @@
+<ion-content>
+  <ion-header>
+    <ion-toolbar>
+      <ion-title class="padding-left-2 ion-text-start">
+        <ion-button size="small" fill="outline" [color]="isToday(currentDate) ? 'secondary' : 'medium'">
+          Hoy
+        </ion-button>
+        <ion-button size="small" fill="outline" color="medium" (click)="prevMonth()">
+          <ion-icon name="chevron-back-outline" slot="icon-only"></ion-icon>
+        </ion-button>
+        <ion-button size="small" fill="outline" color="medium" (click)="nextMonth()">
+          <ion-icon name="chevron-forward-outline" slot="icon-only"></ion-icon>
+        </ion-button>
+      </ion-title>
+
+      <ion-buttons slot="end">
+        <ion-select class="color-gray" interface="popover" [(ngModel)]="viewMode"
+          (ionChange)="onChangeView($event.detail.value)" placeholder="Selecciona vista">
+          <ion-select-option value="day">📑Día</ion-select-option>
+          <ion-select-option value="week">📇Semana</ion-select-option>
+          <ion-select-option value="month">📅 Mes</ion-select-option>
+        </ion-select>
+      </ion-buttons>
+    </ion-toolbar>
+
+  </ion-header>
+
+  <ng-container *ngIf="!loading">
+
+    <!-- grid -->
+    <div class="calendar-container" *ngIf="viewMode=='month'">
+      <div class="calendar-header">
+        <button (click)="prevMonth()">‹</button>
+        <h2>{{ currentDate.format('MMMM YYYY') }}</h2>
+        <button (click)="nextMonth()">›</button>
+      </div>
+
+      <div class="calendar-grid">
+        <div class="calendar-week">
+          <div class="calendar-day-label col-size-14"
+            *ngFor="let d of ['Lun', 'Mar', 'Mie', 'Jue', 'Vie', 'Sab', 'Dom']">
+            {{ d }}
+          </div>
+        </div>
+        <div *ngFor="let week of weeks" class="calendar-week">
+          <div *ngFor="let day of week" class="calendar-cell  col-size-14" [class.today]="isToday(day)"
+            [class.not-current-month]="!isCurrentMonth(day)">
+            <div class="date-label">{{ day.date() }} </div>
+            <div class="agenda-list">
+              <ng-container *ngFor="let agenda of getAgendasForDay(day); let index = index;">
+                <div *ngIf="index < 2" class="agenda-item">
+                  <span>{{ agenda.time }} - {{ agenda.comments }}</span>
+                </div>
+              </ng-container>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- list -->
+    <div class="calendar-container" *ngIf="viewMode=='day'">
+      <div class="calendar-header-vertical">
+        <ion-button fill="clear" (click)="prevMonth()">‹</ion-button>
+        <h2>{{ currentDate.format('MMMM YYYY') }}</h2>
+        <ion-button fill="clear" (click)="nextMonth()">›</ion-button>
+      </div>
+
+      <div class="calendar-vertical-list">
+        <ng-container *ngFor="let day of daysOfMonth">
+          <div *ngIf="getAgendasForDay(day).length > 0" class="calendar-day-row" [class.today]="isToday(day)">
+            <div class="date-header">
+              <strong>{{ day.format('dddd d MMMM') }}</strong>
+            </div>
+            <div class="agenda-list">
+              <div *ngFor="let agenda of getAgendasForDay(day)" class="agenda-item">
+                <ion-icon name="calendar-outline"></ion-icon>
+                <span>{{ agenda.time }} - {{ agenda.comments }}</span>
+              </div>
+              <div *ngIf="getAgendasForDay(day).length === 0" class="no-agenda">
+                <em>Sin agenda</em>
+              </div>
+            </div>
+          </div>
+        </ng-container>
+        <ng-container *ngIf="isMonthEmpty()">
+          <div class="calendar-day-row">
+            <div class="no-agenda">
+              <em>Sin agenda</em>
+            </div>
+          </div>
+        </ng-container>
+      </div>
+    </div>
+
+  </ng-container>
+
+  <ion-grid *ngIf="loading">
+
+    <div class="calendar-container" *ngIf="viewMode=='month'">
+      <div class="calendar-header">
+        <ion-skeleton-text [animated]="true" style="height: 3rem;"></ion-skeleton-text>
+      </div>
+      <!-- grid -->
+      <div class="calendar-grid">
+        <div class="calendar-week">
+          <div class="calendar-day-label col-size-14"
+            *ngFor="let d of ['Lun', 'Mar', 'Mie', 'Jue', 'Vie', 'Sab', 'Dom']">
+            {{ d }}
+          </div>
+        </div>
+        <div *ngFor="let row of [].constructor(5)" class="calendar-week">
+          <div *ngFor="let col of [].constructor(7)" class="calendar-cell  col-size-14">
+            <div class="date-label">
+              <ion-skeleton-text [animated]="true"></ion-skeleton-text>
+            </div>
+            <div class="agenda-list">
+              <ion-skeleton-text [animated]="true" style="height: 4rem;"></ion-skeleton-text>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- list -->
+    <div class="calendar-container" *ngIf="viewMode=='day'">
+      <div class="calendar-header-vertical">
+        <ion-skeleton-text [animated]="true" style="height: 3rem;"></ion-skeleton-text>
+      </div>
+
+      <div class="calendar-vertical-list">
+
+        <div class="calendar-day-row">
+          <div class="date-header">
+            <ion-skeleton-text [animated]="true" style="height: 3rem;"></ion-skeleton-text>
+          </div>
+          <div class="agenda-list">
+            <div *ngFor="let row of [].constructor(5)" class="agenda-item">
+              <ion-icon name="calendar-outline"></ion-icon>
+              <ion-skeleton-text [animated]="true" style="height: 2rem;"></ion-skeleton-text>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </ion-grid>
+
+</ion-content>

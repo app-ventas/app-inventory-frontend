@@ -1,0 +1,132 @@
+<ion-header [translucent]="true">
+  <ion-toolbar class="-head">
+    <ion-buttons slot="start">
+      
+    </ion-buttons>
+    <ion-title *ngIf="!isSmallScreen">Lista de Clientes</ion-title>
+    <ion-buttons slot="end">
+      <ion-button color="secondary" fill="solid" size="small" (click)="goToNewClient()">
+        Nuevo cliente
+        <ion-icon slot="end" name="add-circle-outline"></ion-icon>
+      </ion-button>
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content color="light" [fullscreen]="true" id="content" class="ion-padding" #content (ionScroll)="onScroll($event)"
+  [scrollEvents]="true">
+
+  <!-- Botón flotante (FAB) -->
+  <ion-fab vertical="bottom" horizontal="center" slot="fixed" *ngIf="showButton">
+    <ion-fab-button (click)="scrollToTop()" class="up-botton">
+      <ion-icon name="arrow-up-outline"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+
+  <h5 class="ion-text-center" *ngIf="isSmallScreen">Lista de Clientes</h5>
+
+  <ion-item>
+    <ion-searchbar class="ion-text-start" show-clear-button="always" placeholder="Buscar Cliente"
+      (ionInput)="findClient($event)" [(ngModel)]="queryFilter"></ion-searchbar>
+  </ion-item>
+
+  <ng-container *ngIf="!loading">
+
+    <ion-grid *ngIf="_clientsFilter && _clientsFilter.length > 0">
+      <ion-row class="background-color-dark-blue ion-padding sticky ion-text-center">
+        <ng-container>
+          <ion-col size="3" (click)="changeSort('name')">
+            <strong class="display-flex">
+              <div class="column-sort">Cliente</div>
+              <div class="icon-sort margin-left-1">
+                <ion-icon name="caret-up-outline"
+                  *ngIf="sortState.field == 'name' && sortState.direction == 'asc'"></ion-icon>
+                <ion-icon name="caret-down-outline"
+                  *ngIf="sortState.field == 'name' && sortState.direction == 'desc'"></ion-icon>
+              </div>
+            </strong>
+          </ion-col>
+          <ion-col size="5" (click)="changeSort('comment')">
+            <strong class="display-flex">
+              <div class="column-sort">Comentario</div>
+              <div class="icon-sort margin-left-1">
+                <ion-icon name="caret-up-outline"
+                  *ngIf="sortState.field == 'comment' && sortState.direction == 'asc'"></ion-icon>
+                <ion-icon name="caret-down-outline"
+                  *ngIf="sortState.field == 'comment' && sortState.direction == 'desc'"></ion-icon>
+              </div>
+            </strong>
+          </ion-col>
+          <ion-col size="4">
+            <strong class="display-flex">
+              <div class="column-sort">Servicios</div>
+            </strong>
+          </ion-col>
+        </ng-container>
+      </ion-row>
+
+      <ng-container *ngFor="let client of _clientsFilter; let indexClient = index">
+        <ion-row [@filterAnimation]="clientsTotal" class="border-bottom margin-0 padding-1"
+          [ngClass]="{'new': client.state == 'new', 'unlink': indexClient  % 2 !== 0 }">
+          <ion-col size="3" class="margin-0 padding-0 ellipsis-txt">
+            {{ client.name }}
+          </ion-col>
+          <ion-col size="5" class="">
+            {{ client.comments }}
+          </ion-col>
+          <ion-col size="4" class="display-flex">
+            <div class="col-size-15">
+              <ion-button (click)="openNewProcess($event,client)" fill="solid" color="secondary">
+                <ion-icon slot="icon-only" name="add-outline"></ion-icon>
+              </ion-button>
+            </div>
+            <div *ngIf="client.legalCases" class="display-flex col-size-85 legal-case-container scroll-menu-content">
+              <div *ngFor="let legalCase of client.legalCases; let index = index">
+                <div class="legal-case-item" (click)="goToLegalCase(client,legalCase.id, legalCase.processId)">
+                  {{ legalCase.process?.name }}
+                </div>
+              </div>
+            </div>
+          </ion-col>
+
+        </ion-row>
+      </ng-container>
+    </ion-grid>
+
+  </ng-container>
+
+  <ion-list *ngIf="loading">
+    <ion-item>
+      <ion-label>
+        <ion-skeleton-text [animated]="true" style="height: 6rem;"></ion-skeleton-text>
+      </ion-label>
+    </ion-item>
+    <ion-item>
+      <ion-label>
+        <ion-skeleton-text [animated]="true" style="height: 3rem;"></ion-skeleton-text>
+      </ion-label>
+    </ion-item>
+    <ion-item *ngFor="let i of [].constructor(10); let index = index">
+      <ion-label>
+        <ion-skeleton-text [animated]="true" style="height: 3rem;"></ion-skeleton-text>
+      </ion-label>
+    </ion-item>
+  </ion-list>
+
+  <ion-popover #popoverNewProcess [isOpen]="isNewProcessOpen" (didDismiss)="isNewProcessOpen = false">
+    <ng-template>
+      <ion-content class="ion-padding">
+        <ion-list *ngIf="clientSelected">
+          <ion-item (click)="addProcessToClient(clientSelected, process.id)" [button]="true" [detail]="false"
+            *ngFor="let process of processList">
+            <ion-label>{{ process.name }}</ion-label>
+            <ion-icon slot="end" name="open-outline"></ion-icon>
+          </ion-item>
+        </ion-list>
+      </ion-content>
+    </ng-template>
+  </ion-popover>
+
+
+</ion-content>

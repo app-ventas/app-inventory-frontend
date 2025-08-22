@@ -1,0 +1,1085 @@
+/*
+ * App Global CSS
+ * ----------------------------------------------------------------------------
+ * Put style rules here that you want to apply globally. These styles are for
+ * the entire app and not just one component. Additionally, this file can be
+ * used as an entry point to import other CSS/Sass files to be included in the
+ * output CSS.
+ * For more information on global stylesheets, visit the documentation:
+ * https://ionicframework.com/docs/layout/global-stylesheets
+ */
+@use 'ion-datetime-colors' as *;
+@use "sass:math";
+
+@import "~@fortawesome/fontawesome-free/css/all.min.css";
+
+/* Core CSS required for Ionic components to work properly */
+@import "@ionic/angular/css/core.css";
+
+/* Basic CSS for apps built with Ionic */
+@import "@ionic/angular/css/normalize.css";
+@import "@ionic/angular/css/structure.css";
+@import "@ionic/angular/css/typography.css";
+@import "@ionic/angular/css/display.css";
+
+/* Optional CSS utils that can be commented out */
+@import "@ionic/angular/css/padding.css";
+@import "@ionic/angular/css/float-elements.css";
+@import "@ionic/angular/css/text-alignment.css";
+@import "@ionic/angular/css/text-transformation.css";
+@import "@ionic/angular/css/flex-utils.css";
+
+/**
+ * Ionic Dark Mode
+ * -----------------------------------------------------
+ * For more info, please see:
+ * https://ionicframework.com/docs/theming/dark-mode
+ */
+
+/* @import "@ionic/angular/css/palettes/dark.always.css"; 
+ @import "@ionic/angular/css/palettes/dark.class.css"; 
+/*@import "@ionic/angular/css/palettes/dark.system.css"; */
+
+
+ion-content {
+    --overflow: auto;
+    --scrollbar-width: thin;
+    --scrollbar-color: lightgray white;
+}
+
+ion-content.scroll-hidden {
+    --overflow: hidden;
+    overflow: hidden;
+}
+
+ion-content::part(scroll) {
+    scrollbar-width: thin;
+    scrollbar-color: lightgray white;
+}
+
+.background-transparent {
+    background: transparent !important;
+    --background: transparent !important;
+    --background-activated: transparent !important;
+    --background-focused: transparent !important;
+    --background-hover: transparent !important;
+}
+
+$font-weights: 100, 200, 300, 400, 500, 600, 700, 800, 900;
+
+// Genera las clases usando un loop
+@each $weight in $font-weights {
+    .font-weight-#{$weight} {
+        font-weight: $weight;
+    }
+}
+
+.display-flex {
+    display: flex !important;
+}
+
+.margin-auto {
+    margin: auto !important;
+}
+
+$margin-directions: (
+    left,
+    right,
+    top,
+    bottom
+);
+
+@each $dir in $margin-directions {
+    .margin-#{$dir}-auto {
+        margin-#{$dir}: auto !important;
+    }
+}
+
+.color-gray {
+    color: gray !important;
+}
+
+.background-color-white {
+    background-color: white !important;
+    --background-color: white !important;
+    --background: white !important;
+    --ion-color-base: white !important;
+}
+
+:root {
+    --background-color-light-blue: #DDEBF7;
+    --background-color-dark-blue: var(--ion-color-secondary) !important;
+    --background-color-light-gray: #F1F3F4;
+
+    --ion-detail-transaction: rgb(45 255 88 / 40%);
+    --background-color-success-light: #5ca56c !important;
+
+    --ion-color-success: #5ca56c !important;
+    --ion-color-success-shade: #5ca56c !important;
+    --ion-color-danger: #c12e2e !important;
+    --ion-detail-delivery: rgb(200, 53, 63, .8);
+
+    --success-background: rgba(50, 205, 50, 0.2) !important;
+    --small-menu-width: 5rem;
+}
+
+.background-color-dark-blue {
+    background-color: var(--background-color-dark-blue) !important;
+    --background: var(--background-color-dark-blue) !important;
+    --ion-color-base: var(--background-color-dark-blue) !important;
+    color: var(--ion-color-secondary-contrast) !important;
+    --ion-color-contrast: var(--ion-color-secondary-contrast) !important;
+}
+
+.border-pulse-effect {
+    position: relative;
+    z-index: 1;
+    border: 2px solid var(--ion-color-primary, blue);
+    animation: pulseBorder 2s ease-in-out infinite;
+}
+
+@keyframes pulseBorder {
+    0% {
+        box-shadow: 0 0 0 0 var(--ion-color-primary, blue);
+        transform: scale(1);
+    }
+
+    50% {
+        box-shadow: 0 0 10px 5px rgba(0, 123, 255, 0.6);
+        transform: scale(1.05);
+    }
+
+    100% {
+        box-shadow: 0 0 0 0 transparent;
+        transform: scale(1);
+    }
+}
+
+
+.background-color-light {
+    background-color: var(--ion-color-light) !important;
+    --background: var(--ion-color-light) !important;
+    --ion-color-base: var(--ion-color-light) !important;
+    color: #3F3F3F !important;
+    --ion-color-contrast: #3F3F3F !important;
+}
+
+.background-color-light-gray {
+    background-color: var(--background-color-light-gray) !important;
+    --background: var(--background-color-light-gray) !important;
+    --ion-color-base: var(--background-color-light-gray) !important;
+    color: #3F3F3F !important;
+    --ion-color-contrast: #3F3F3F !important;
+}
+
+.custom-toast-success-constrant {
+    color: var(--ion-color-secondary-contrast) !important;
+}
+
+.custom-toast-danger-constrant {
+    color: var(--ion-color-danger-contrast) !important;
+}
+
+.custom-toast-warning-constrant {
+    color: var(--ion-color-warning-contrast) !important;
+}
+
+.color-light-blue-constrant {
+    color: var(--ion-color-secondary-contrast) !important;
+}
+
+.color-success-constrant {
+    color: var(--ion-color-secondary-contrast) !important;
+}
+
+.background-color-dark-blue strong {
+    font-weight: 500 !important;
+}
+
+.item-selected {
+    cursor: pointer;
+}
+
+.item-selected:hover {
+    background-color: var(--background-color-light-blue) !important;
+    --background-color: var(--background-color-light-blue) !important;
+    --background: var(--background-color-light-blue) !important;
+    --ion-color-base: var(--background-color-light-blue) !important;
+}
+
+.background-color-light-blue {
+    background-color: var(--background-color-light-blue) !important;
+    --background: var(--background-color-light-blue) !important;
+    --ion-color-base: var(--background-color-light-blue) !important;
+    color: black;
+    --ion-color-contrast: black !important;
+}
+
+
+
+.background-color-success {
+    background-color: var(--ion-color-success) !important;
+    --background: var(--ion-color-success) !important;
+    --ion-color-base: var(--ion-color-success) !important;
+    --background: var(--ion-color-success) !important;
+    --background-hover: var(--ion-color-success-shade) !important;
+    --background-focused: var(--ion-color-success-shade) !important;
+}
+
+.background-color-success-outline {
+    background-color: var(--ion-color-success) !important;
+    --background: var(--ion-color-success) !important;
+    --ion-color-base: var(--ion-color-success) !important;
+    --background: var(--ion-color-success) !important;
+    --background-hover: var(--ion-color-success-shade) !important;
+    --background-focused: var(--ion-color-success-shade) !important;
+}
+
+.background-color-transparent {
+    --background: transparent !important;
+    --ion-item-background: transparent;
+}
+
+.border-bottom {
+    border-bottom: 1px solid lightgray;
+}
+
+.border-lightgray {
+    border: 1px solid lightgray;
+}
+
+.syncRequired {
+    border: 2px dashed rgb(255, 202, 34, 0.5) !important;
+}
+
+.syncRequired.negative-value {
+    color: #216f40 !important;
+}
+
+.warning {
+    color: orange !important;
+}
+
+ion-textarea .textarea-wrapper,
+ion-input .input-wrapper {
+    margin: 0 0 0 1rem;
+    background: aliceblue;
+    padding: 0;
+}
+
+ion-textarea.margin-0 .textarea-wrapper,
+ion-input.margin-0 .input-wrapper {
+    margin: 0 0 0 0rem !important;
+}
+
+
+ion-input.label-small .input-wrapper .label-text-wrapper .label-text {
+    font-size: .8rem;
+}
+
+ion-input.legal-case-code .input-wrapper {
+    margin: 0 !important;
+}
+
+ion-input.input-white label.input-wrapper .native-wrapper input.native-input {
+    background-color: white;
+}
+
+ion-input label.input-wrapper .native-wrapper input.native-input {
+    border: 1px solid var(--border-color-custom, lightgray);
+    padding-left: 1rem;
+    min-height: 2rem;
+}
+
+ion-textarea.notify-message-textarea .textarea-wrapper {
+    margin: 0 !important;
+}
+
+ion-textarea label.textarea-wrapper .native-wrapper textarea.native-textarea {
+    padding-top: .4rem;
+    border: 1px solid var(--border-color-custom, lightgray);
+    padding-left: 1rem;
+    min-height: 2rem;
+}
+
+ion-input.cursor-pointer label.input-wrapper .native-wrapper input.native-input {
+    cursor: pointer;
+}
+
+ion-input.input-font-size-07 label.input-wrapper .native-wrapper input.native-input {
+    font-size: .7rem;
+}
+
+ion-textarea.no-border label.textarea-wrapper .native-wrapper textarea.native-textarea,
+ion-input.no-border label.input-wrapper .native-wrapper input.native-input {
+    border: none;
+}
+
+ion-textarea.custom label.textarea-wrapper .native-wrapper textarea.native-textarea,
+ion-input.custom label.input-wrapper .native-wrapper input.native-input {
+    min-height: 2rem;
+    background: white;
+}
+
+ion-textarea.error-input label.textarea-wrapper .native-wrapper textarea.native-textarea {
+    border: 1px solid var(--ion-color-danger, red) !important;
+}
+
+ion-input.error-price label.input-wrapper .native-wrapper input.native-input {
+    border: 1px solid var(--ion-color-danger, red);
+}
+
+ion-textarea.label-floating .textarea-wrapper .label-text-wrapper,
+ion-input.label-floating .input-wrapper .label-text-wrapper {
+    margin-top: -0.5rem;
+    margin-bottom: 0.5rem;
+}
+
+ion-textarea.no-left .textarea-wrapper,
+ion-input.no-left .input-wrapper {
+    margin-left: 0rem;
+}
+
+ion-select.input-select::part(icon) {
+    position: absolute;
+    right: 1rem;
+}
+
+ion-select.input-select::part(container) {
+    margin-left: 1rem;
+}
+
+ion-select.input-select {
+    height: 2rem;
+    border: 1px solid lightgray;
+    border-radius: 4px;
+}
+
+ion-select.input-select:hover {
+    border: 1px solid darkgray;
+    box-shadow: 0 0 5px darkgray;
+    background-color: lightgray;
+    --background-color: lightgray;
+    --background: lightgray;
+}
+
+ion-backdrop {
+    background: var(--ion-color-dark);
+    opacity: 0.3;
+    --fixed: 100%;
+    z-index: 3;
+}
+
+.native-select {
+    padding: 0.5rem;
+    font-size: 1rem;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    appearance: none;
+    background: #fff;
+    cursor: pointer;
+}
+
+ion-modal#fingerprint-modal {
+    --width: fit-content;
+    --min-width: 19rem;
+    --height: fit-content;
+    --border-radius: 1rem;
+    --box-shadow: 0 28px 48px rgba(0, 0, 0, 0.4);
+}
+
+@for $i from -10 through 50 {
+    $remValue: $i * 1rem;
+
+    .padding-#{$i} {
+        padding: $remValue !important;
+    }
+
+    .padding-top-#{$i} {
+        padding-top: $remValue !important;
+    }
+
+    .padding-left-#{$i} {
+        padding-left: $remValue !important;
+    }
+
+    .padding-right-#{$i} {
+        padding-right: $remValue !important;
+    }
+
+    .padding-bottom-#{$i} {
+        padding-bottom: $remValue !important;
+    }
+
+    .margin-#{$i} {
+        margin: $remValue !important;
+    }
+
+    .margin-top-#{$i} {
+        margin-top: $remValue !important;
+    }
+
+    .margin-left-#{$i} {
+        margin-left: $remValue !important;
+    }
+
+    .margin-right-#{$i} {
+        margin-right: $remValue !important;
+    }
+
+    .margin-bottom-#{$i} {
+        margin-bottom: $remValue !important;
+    }
+}
+
+@for $i from 1 through 9 {
+    $remValue: $i * 0.1rem;
+
+    .margin-0#{$i} {
+        margin: $remValue !important;
+    }
+
+    .margin-left-0#{$i} {
+        margin-left: $remValue !important;
+    }
+
+    .margin-right-0#{$i} {
+        margin-right: $remValue !important;
+    }
+
+    .margin-top-0#{$i} {
+        margin-top: $remValue !important;
+    }
+
+    .margin-bottom-0#{$i} {
+        margin-bottom: $remValue !important;
+    }
+
+    .padding-0#{$i} {
+        padding: $remValue !important;
+    }
+
+    .padding-left-0#{$i} {
+        padding-left: $remValue !important;
+    }
+
+    .padding-right-0#{$i} {
+        padding-right: $remValue !important;
+    }
+
+    .padding-top-0#{$i} {
+        padding-top: $remValue !important;
+    }
+
+    .padding-bottom-0#{$i} {
+        padding-bottom: $remValue !important;
+    }
+}
+
+.magin-auto {
+    margin: auto !important;
+}
+
+.align-content-center {
+    align-content: center;
+}
+
+@for $i from 0 through 10 {
+    $remValue: $i * 1rem;
+
+    .border-radius-#{$i} {
+        border-radius: $remValue !important;
+        --border-radius: $remValue !important;
+    }
+}
+
+.justify-items-center {
+    justify-items: center !important;
+}
+
+.justify-content-center {
+    justify-content: center !important;
+}
+
+.justify-content-left {
+    justify-content: left !important;
+    text-align: left !important;
+}
+
+.justify-content-right {
+    justify-content: right !important;
+    text-align: right !important;
+}
+
+@for $i from 1 through 200 {
+    .width-#{$i}-rem {
+        width: #{$i}rem;
+    }
+}
+
+@for $i from 0 through 100 {
+
+    // REM
+    .width-#{$i} {
+        width: #{$i}rem !important;
+    }
+
+    .height-#{$i} {
+        height: #{$i}rem !important;
+    }
+
+    .min-width-#{$i} {
+        min-width: #{$i}rem !important;
+    }
+
+    .min-height-#{$i} {
+        min-height: #{$i}rem !important;
+    }
+
+    .max-width-#{$i} {
+        max-width: #{$i}rem !important;
+    }
+
+    .max-height-#{$i} {
+        max-height: #{$i}rem !important;
+    }
+
+    // VH
+    .width-#{$i}vh {
+        width: #{$i}vh !important;
+    }
+
+    .height-#{$i}vh {
+        height: #{$i}vh !important;
+    }
+
+    .min-width-#{$i}vh {
+        min-width: #{$i}vh !important;
+        --min-width: #{$i}vh !important;
+    }
+
+    .min-height-#{$i}vh {
+        min-height: #{$i}vh !important;
+        --min-height: #{$i}vh !important;
+    }
+
+    .max-width-#{$i}vh {
+        max-width: #{$i}vh !important;
+        --max-width: #{$i}vh !important;
+    }
+
+    .max-height-#{$i}vh {
+        max-height: #{$i}vh !important;
+        --max-height: #{$i}vh !important;
+    }
+}
+
+@for $i from 0 through 10 {
+    .font-size-#{$i} {
+        font-size: #{$i}rem !important;
+    }
+
+    @for $j from 1 through 9 {
+        $size: $i + ($j / 10);
+        $className: "#{$i}_#{$j}";
+
+        .font-size-#{$className} {
+            font-size: #{$size}rem !important;
+        }
+    }
+}
+
+
+@for $i from 11 through 100 {
+    $percentValue: $i * 1%;
+
+    .font-size-#{$i} {
+        font-size: $percentValue !important;
+    }
+}
+
+@for $i from 0 through 9 {
+    $remValue: $i * 0.1rem;
+    $opacityValue: $i * 0.1;
+
+    .font-size-0#{$i} {
+        font-size: $remValue !important;
+    }
+
+    .width-0#{$i} {
+        width: $remValue !important;
+    }
+
+    .opacity-0#{$i} {
+        opacity: $opacityValue !important;
+    }
+}
+
+.hidden {
+    opacity: 0 !important;
+}
+
+.alert-delete-confirm {
+    background-color: var(--ion-color-danger) !important;
+    color: var(--ion-color-danger-contrast) !important;
+    font-weight: 400 !important;
+}
+
+.alert-success-confirm {
+    background-color: #5ca56c !important;
+    color: white !important;
+    --ion-color-contrast: white !important;
+    font-weight: 400 !important;
+    --background-hover: #5ca56c !important;
+    --background: #5ca56c !important;
+}
+
+.alert-medium-confirm {
+    color: var(--ion-color-medium-contrast) !important;
+    --color-base: var(--ion-color-medium-contrast) !important;
+    background-color: var(--ion-color-medium-tint) !important;
+    --background: var(--ion-color-medium-tint) !important;
+    font-weight: 400 !important;
+}
+
+.alert-button-cancel {
+    background-color: var(--ion-color-medium) !important;
+    --background: var(--ion-color-medium) !important;
+    color: var(--ion-color-medium-contrast) !important;
+}
+
+.border {
+    border: 1px solid gray;
+}
+
+ion-popover {
+    --background: white;
+    --backdrop-opacity: 0.6;
+    --box-shadow: 0 5px 10px 0 rgba(0, 0, 0, 0.6);
+    --color: white;
+    --width: 300px;
+}
+
+ion-popover.w-200 {
+    --width: 15rem !important;
+}
+
+ion-popover ion-content {
+    --background: white;
+}
+
+ion-popover::part(backdrop) {
+    background-color: rgb(6, 14, 106, 0.72);
+    backdrop-filter: blur(5px);
+    --backdrop-opacity: 0.3;
+}
+
+input {
+    background-color: white;
+    border: 1px solid gray;
+}
+
+.ellipsis-txt {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.text-decoration-underline {
+    text-decoration: underline;
+    text-underline-offset: 0.5rem;
+    /* Ajusta la distancia de la línea */
+}
+
+.text-decoration-line-underline {
+    text-decoration-line: underline;
+    text-underline-offset: 0.5rem;
+    /* Ajusta la distancia de la línea */
+}
+
+.sticky {
+    position: -webkit-sticky;
+    position: sticky;
+    top: -1rem;
+    bottom: 0px;
+    z-index: 10;
+}
+
+.position-absolute {
+    position: absolute;
+}
+
+/* Large - máximo tamaño para desktop */
+.dialog-size-xl-large {
+    --width: 60rem;
+    --height: 40rem;
+    --min-height: 60%;
+    --max-height: 90%;
+    --border-radius: 8px;
+    --box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* Large 2 - un poco más alto que large normal */
+.dialog-size-large-2 {
+    --width: 48rem;
+    --height: 38rem;
+    --min-height: 70%;
+    --max-height: 92%;
+    --border-radius: 8px;
+    --box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* Large - tamaño Largo */
+.dialog-size-large {
+    --width: 48rem;
+    --height: 36rem;
+    --min-height: 68%;
+    --max-height: 87%;
+    --border-radius: 8px;
+    --box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* Medium 3 - un poco más alto que Medium 2 */
+.dialog-size-medium-3 {
+    --width: 42rem;
+    --min-height: 89%;
+    --max-height: 89% --border-radius: 8px;
+    --box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* Medium 2 - un poco más alto que Medium normal */
+.dialog-size-medium-2 {
+    --width: 42rem;
+    --height: 34rem;
+    --min-height: 68%;
+    --max-height: 88%;
+    --border-radius: 8px;
+    --box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* Medium - tamaño Medio estándar */
+.dialog-size-medium {
+    --width: 42rem;
+    --height: 32rem;
+    --min-height: 65%;
+    --max-height: 85%;
+    --border-radius: 8px;
+    --box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* Small - más compacto */
+.dialog-size-small {
+    --width: 36rem;
+    --height: 30rem;
+    --min-height: 65%;
+    --max-height: 80%;
+    --border-radius: 8px;
+    --box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.dialog-size-small-2 {
+    --width: 36rem;
+    --height: 38rem;
+    --min-height: 85%;
+    --max-height: 88%;
+    --border-radius: 8px;
+    --box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* Tiny - tamaño pequeño */
+.dialog-size-tiny {
+    --width: 28rem;
+    --height: 24rem;
+    --border-radius: 8px;
+    --box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* XS - tamaño extra pequeño */
+.dialog-size-xs {
+    --height: 22rem;
+    --width: 25rem;
+    --border-radius: 8px;
+    --box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* Fullscreen en pantallas pequeñas */
+@media (max-width: 768px) {
+
+    .dialog-size-xl-large,
+    .dialog-size-large-2,
+    .dialog-size-large,
+    .dialog-size-medium-3,
+    .dialog-size-medium-2,
+    .dialog-size-medium,
+    .dialog-size-small-2,
+    .dialog-size-small,
+    .dialog-size-tiny,
+    .dialog-size-xs {
+        --width: 100vw;
+        --height: 100vh;
+        --min-height: 100%;
+        --max-height: 100%;
+        --border-radius: 0;
+    }
+}
+
+ion-fab-button.up-botton {
+    --background: rgb(192, 192, 192, 0.5);
+    /* Un gris claro */
+    --background-activated: rgb(128, 128, 128, 0.5);
+    /* Un gris medio */
+    --background-hover: rgb(169, 169, 169, 0.5);
+    /* Un gris más oscuro */
+
+    --border-radius: 1rem;
+    --box-shadow: 0px 1px 2px 0px rgba(0, 0, 0, 0.3), 0px 1px 3px 1px rgba(0, 0, 0, 0.15);
+    --color: black;
+}
+
+.unlink {
+    --background-color: var(--ion-color-light, rgba(220, 220, 220, 0.4));
+    --background: var(--ion-color-light, rgba(220, 220, 220, 0.4));
+    background-color: var(--ion-color-light, rgba(220, 220, 220, 0.4));
+    transition: background-color 0.3s ease-in-out;
+}
+
+.back-button-name {
+    color: var(--ion-color-primary);
+    cursor: pointer;
+}
+
+.back-button-name:hover {
+    background-color: var(--ion-color-primary-tint);
+    --background-color: var(--ion-color-primary-tint);
+    color: var(--ion-color-primary-tint);
+}
+
+// Genera clases desde col-size-1 hasta col-size-500
+@for $i from 1 through 500 {
+    .col-size-#{$i} {
+        width: math.percentage(math.div($i, 100));
+        max-width: math.percentage(math.div($i, 100));
+        flex: 0 0 math.percentage(math.div($i, 100)); // Para uso con flexbox
+    }
+}
+
+$offset: 7;
+
+@for $i from 1 through 500 {
+
+    $minWidthStep: math.floor(($i - 10) / 2) + $offset; // Empieza en 8rem para i=10-11, luego sube 1 cada 2
+
+    .col-size-#{$i}-rem {
+        $percentage: math.percentage(math.div($i, 100));
+        width: $percentage;
+        max-width: $percentage;
+        flex: 0 0 $percentage;
+
+        @if $i <10 {
+            min-width: 6rem;
+        }
+
+        @else {
+            min-width: #{$minWidthStep}rem;
+        }
+    }
+}
+
+
+.col-size-auto {
+    width: auto;
+    max-width: auto;
+    flex: 0 0 auto; // Para uso con flexbox
+}
+
+ion-menu.menu-main-content {
+    --width: 15rem;
+    --side-width: 15rem;
+}
+
+ion-menu.menu-main-content.compact {
+    --width: var(--small-menu-width) !important;
+    --side-width: var(--small-menu-width) !important;
+    --side-max-width: var(--small-menu-width) !important;
+    --side-min-width: var(--small-menu-width) !important;
+}
+
+.cursor-pointer {
+    cursor: pointer;
+}
+
+.cursor-blocked {
+    cursor: not-allowed !important;
+    opacity: 0.6;
+    /* opcional, da efecto de deshabilitado */
+    pointer-events: none;
+    /* opcional, evita clicks */
+}
+
+.font-weight-bold {
+    font-weight: bold;
+}
+
+.ion-text-wrap {
+    white-space: normal;
+}
+
+.scroll-menu-content {
+    --overflow: auto;
+    --scrollbar-width: thin;
+    --scrollbar-color: lightgray white;
+    scrollbar-width: thin;
+    scrollbar-color: lightgray white;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+select {
+    background: white;
+}
+
+.border-none {
+    border: none;
+    --border-width: 0;
+}
+
+.dark {
+    background-color: #0100ff42;
+    border-radius: 10px;
+}
+
+.toggle-small {
+    --handle-height: 1rem;
+    --handle-width: 1rem;
+}
+
+.toggle-small::part(track) {
+    height: 1.5rem;
+}
+
+.hovered-data-param-green {
+    background-color: rgba(144, 238, 144, 0.3);
+    /* lightgreen con transparencia */
+    --background-color: rgba(144, 238, 144, 0.3);
+    --background: rgba(144, 238, 144, 0.3);
+    border-radius: 1rem;
+}
+
+.hovered-data-param-blue {
+    background-color: rgba(55, 155, 201, 0.4);
+    --background-color: rgba(55, 155, 201, 0.4);
+    --background: rgba(55, 155, 201, 0.4);
+    background-color: rgba(173, 216, 230, 0.5);
+    border-radius: 1rem;
+    border: 2px solid rgba(1, 99, 170, 1);
+    color: rgba(1, 99, 170, 1);
+}
+
+.no-text-select {
+    user-select: none;
+    -webkit-user-select: none;
+    /* Safari */
+    -moz-user-select: none;
+    /* Firefox */
+    -ms-user-select: none;
+    /* IE10+/Edge */
+}
+
+toggle-icon.toggle-small::part(track) {
+    height: 1rem !important;
+}
+
+.icon-seach-in-input {
+    position: absolute;
+    right: 1rem;
+    top: 2rem;
+    font-size: 1.2rem;
+    color: gray;
+}
+
+.field-required::after {
+    content: "*";
+    color: var(--ion-color-danger);
+    margin-left: 6.6rem;
+    font-weight: bold;
+    display: inline-block;
+    position: absolute;
+    margin-top: -2rem;
+    font-size: 2rem;
+}
+
+.form-wrapper {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    /* deja botones siempre abajo */
+}
+
+app-sort-table {
+    width: 100% !important;
+}
+
+.suggestion-item {
+    padding: 0.5rem;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.suggestion-item.selected,
+.suggestion-item:hover {
+    background-color: #e0e0e0;
+}
+
+.suggestion-panel {
+    position: absolute;
+    line-height: 1.5;
+}
+
+/* Triángulo rojo con ::before */
+.suggestion-list::before {
+    position: absolute;
+    content: '';
+    left: 50%;
+    top: 0.1rem;
+    transform: translateY(-0.8rem) rotateX(180deg);
+    width: 0;
+    height: 0;
+
+    border-style: solid;
+    border-width: 0.8rem 0.8rem 0 0.8rem;
+    border-color: lightslategrey transparent transparent transparent;
+}
+
+.suggestion-list {
+    background: #fff;
+    margin-top: 0rem;
+    border: 1px solid #ccc;
+    overflow-y: auto;
+    max-height: 40rem;
+    /* Evita que el scroll se propague fuera de este contenedor */
+    overscroll-behavior: contain;
+}
+
+.backdrop-class {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    opacity: 0.3;
+    z-index: 3;
+    background-color: rgb(6, 14, 106, 0.72);
+    backdrop-filter: blur(5px);
+}
+
+.backdrop-class-transparent {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    opacity: 0;
+    z-index: 3;
+    backdrop-filter: blur(5px);
+}

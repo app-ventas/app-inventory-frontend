@@ -1,0 +1,34 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar color="light">
+    <ion-buttons slot="start">
+      <ion-back-button *ngIf="counter === 1" defaultHref="/inventario" text="Atrás"></ion-back-button>
+      <ion-back-button *ngIf="counter === 2" defaultHref="" text="Atrás" (click)="counter = 1"></ion-back-button>
+      <ion-back-button *ngIf="counter === 3" defaultHref="" text="Atrás" (click)="counter = 1"></ion-back-button>
+    </ion-buttons>
+    <ion-title *ngIf="counter === 1">Saldo de productos en Inventario</ion-title>
+    <ion-title *ngIf="counter === 2">Movimientos de Inventario</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" color="light" class="ion-padding">
+  <ion-grid [@animImageSlider]="counter">
+    <ion-row *ngIf="counter === 1">
+      <ion-col size="12">
+
+        <!--Table Sort Header-->
+        <app-sort-table id="productSlotResumeTable" title="{{ searchQuery ? 'Resultados de Búsqueda' : 'Lista de productos' }}"
+          [dataList]="filteredProductSplots" [sortHeaders]="sortHeaders" [sortState]="sortState"
+          [noDataText]="'No hay registros en inventario ' + ( allProductSplots.length > 0 ? 'para esta búsqueda' : '' ) ">
+
+          <div class="display-flex margin-top-1">
+            <ion-searchbar placeholder="Buscar por código o nombre" [value]="searchQuery" class="col-size-100"
+              (ionInput)="onSearchChange($event)"></ion-searchbar>
+          </div>
+        </app-sort-table>
+        
+      </ion-col>
+    </ion-row>
+
+  </ion-grid>
+
+</ion-content>

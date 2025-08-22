@@ -1,0 +1,86 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Selecciona el item a evaluar</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-grid class="padding">
+    <ion-row>
+      <!-- Columna 1: Módulos -->
+      <ion-col size="6">
+        <ion-list>
+          <h5>Entidad</h5>
+          <h6>Formularios</h6>
+          <ion-item [color]="selectedModuleCss === moduleCss ? 'secondary' : ''" *ngFor="let moduleCss of modulesCss"
+            (click)="selectModule(moduleCss)" button>
+            {{ moduleCss.module.name }}
+          </ion-item>
+          <h6>Roles</h6>
+          <ion-item [color]="selectedModuleCss === roleCss ? 'secondary' : ''" *ngFor="let roleCss of rolesAssigned"
+            (click)="selectModule(roleCss)" button>
+            {{ roleCss.module.name }}
+          </ion-item>
+        </ion-list>
+      </ion-col>
+      <!-- Columna Derecha: Ítems del módulo seleccionado -->
+      <ion-col size="6">
+        <ion-list *ngIf="selectedModuleCss">
+          <h5>Campos</h5>
+          <ion-item *ngFor="let item of selectedModuleCss.items" (click)="selectItem(item)"
+            [ngClass]="{'selectedItem': selectedItem === item }"
+            [color]="selectedItem === item ? 'secondary' : ''" button>
+            {{ item.name }} 
+            <ion-buttons slot="end">
+                <div class="border-icon-primary" *ngIf="item.type == 'text'">
+                  <div class="">
+                    AB
+                  </div>
+                </div>
+                <div class="border-icon-primary" *ngIf="item.type == 'number'">
+                  <div class="">
+                    123
+                  </div>
+                </div>
+                <div class="border-icon-primary" *ngIf="item.type == 'date'">
+                  <div class="font-size-1 margin-left-03">
+                    <i class="fa fa-calendar"></i>
+                  </div>
+                </div>
+                <div class="border-icon-primary border-none" *ngIf="item.type == 'checkbox'">
+                  <div class="font-size-1 margin-left-03">
+                    <ion-icon name="checkbox-outline"></ion-icon>
+                  </div>
+                </div>
+                <div class="border-icon-primary" *ngIf="item.type == 'textarea'">
+                  <div class="textarea-icon">
+                    <div class="display-flex">
+                      <div class="letter margin-right-01"> T </div>
+                      <div class="margin-top-01">
+                        <div class="line"></div>
+                        <div class="line margin-bottom-01"></div>
+                        <div class="line"></div>
+                      </div>
+                    </div>
+                    <div>
+                      <div class="line col-size-100 margin-bottom-01"></div>
+                    </div>
+                  </div>
+                </div>                
+            </ion-buttons>
+          </ion-item>
+        </ion-list>
+      </ion-col>
+
+    </ion-row>
+  </ion-grid>
+</ion-content>
+
+<ion-footer>
+  <ion-toolbar>
+    <ion-buttons slot="end">
+      <ion-button (click)="dismiss()" color="medium" fill="solid">Cerrar</ion-button>
+      <ion-button color="primary" fill="solid" (click)="accept()" [disabled]="!selectedItem">Aceptar</ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-footer>

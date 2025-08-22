@@ -1,0 +1,36 @@
+.mini-preview-container {
+    transform: scale(0.4);
+    transform-origin: top left;
+    width: -moz-fit-content;
+    width: fit-content;
+    border: 1px solid #ccc;
+    margin-bottom: 1rem;
+    overflow: hidden;
+    height: 20rem;
+    margin-left: 3rem;
+}
+
+.default{
+    width: 18rem;
+    height: 20rem;
+    border: 1px solid gray;
+    background-color: white;
+}
+
+.file-name {
+    font-weight: bold;
+    margin-bottom: 4px;
+}
+
+ion-col {
+    height: 13rem !important;
+}
+
+ion-col:hover {
+    background-color: lightblue;
+    opacity: 0.8;
+    border: 4px solid var(--ion-color-secondary);
+    border-style: dotted;
+    border-radius: .5rem;
+    cursor: pointer;
+}

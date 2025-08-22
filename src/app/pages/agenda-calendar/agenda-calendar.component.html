@@ -1,0 +1,30 @@
+<ion-segment [(ngModel)]="viewMode" (ionChange)="changeView(viewMode)">
+  <ion-segment-button value="month">Mes</ion-segment-button>
+  <ion-segment-button value="week">Semana</ion-segment-button>
+  <ion-segment-button value="day">Día</ion-segment-button>
+</ion-segment>
+
+<ion-toolbar>
+  <ion-buttons slot="start">
+    <ion-button (click)="goToPrevious()">Anterior</ion-button>
+  </ion-buttons>
+  <ion-title>{{ currentDate.format(viewMode === 'day' ? 'DD [de] MMMM [de] YYYY' : 'MMMM [de] YYYY') }}</ion-title>
+  <ion-buttons slot="end">
+    <ion-button (click)="goToNext()">Siguiente</ion-button>
+  </ion-buttons>
+</ion-toolbar>
+
+<ion-list *ngIf="filteredAgendas.length === 0">
+  <ion-item>
+    <ion-label>No hay agendas para esta vista.</ion-label>
+  </ion-item>
+</ion-list>
+
+<ion-list *ngIf="filteredAgendas.length > 0">
+  <ion-item *ngFor="let agenda of filteredAgendas">
+    <ion-label>
+      <h2>{{ agenda.comments }}</h2>
+      <p>{{ agenda.day }} - {{ agenda.time }} ({{ agenda.durationMinutes }} min)</p>
+    </ion-label>
+  </ion-item>
+</ion-list>

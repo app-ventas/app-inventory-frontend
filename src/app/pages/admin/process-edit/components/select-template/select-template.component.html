@@ -1,0 +1,32 @@
+<ion-item>
+  <ion-label>Selecciona la plantilla</ion-label>
+  <ion-select placeholder="-- Selecciona --" (ionChange)="onTemplateChange($event.detail.value)">
+    <ion-select-option *ngFor="let tpl of templateList" [value]="tpl.fileName">
+      {{ tpl.fileName }}
+    </ion-select-option>
+  </ion-select>
+</ion-item>
+
+<ion-content>
+  <ion-row>
+    <ion-col size="6" (click)="onTemplateChange()">
+      <div>
+        <div class="file-name">Blanco</div>
+        <div class="mini-preview-container">
+          <div class="default"></div>
+        </div>
+      </div>
+    </ion-col>
+    <ion-col size="6" *ngFor="let tpl of templateList" (click)="onTemplateChange(tpl)">
+      <div>
+        <div class="file-name">{{ tpl.fileName }}</div>
+        <div *ngIf="tpl.content?.dataParams" class="mini-preview-container">
+          <preview-data-params
+            [isPreview]="true"
+            [dataParams]="tpl.content.dataParams">
+          </preview-data-params>
+        </div>
+      </div>
+    </ion-col>
+  </ion-row>
+</ion-content>

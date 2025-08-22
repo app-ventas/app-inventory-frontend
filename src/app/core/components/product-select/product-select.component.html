@@ -1,0 +1,37 @@
+<ion-header>
+  <ion-toolbar class="background-color-dark-blue">
+    <ion-title class="font-weight-500">
+     {{header}}
+    </ion-title>
+    <ion-buttons slot="end">
+      <ion-button fill="clear" color="light" size="small" (click)="closeModal()" class="icon-close">
+        <ion-icon slot="icon-only" name="close"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <!-- Mensaje informativo -->
+  <ion-item>
+    <ion-label>
+      {{ subHeader }}
+    </ion-label>
+  </ion-item>
+  <!-- Filtro por nombre -->
+  <ion-item>
+    <ion-searchbar type="text" placeholder="Buscar producto por nombre o código" [(ngModel)]="searchTerm"
+      (ionInput)="filterProducts()" clearInput></ion-searchbar>
+  </ion-item>
+
+  <!-- Lista de productos con campo para ingresar precio -->
+  <ion-list class="margin-top-2">
+    <ion-item *ngFor="let product of filteredProducts;" lines="none" (click)="onSelectProduct(product)">
+      <ion-checkbox [helperText]="product.offerCode ? 'Código: ' + product.offerCode : ''" labelPlacement="end">
+        {{ product.name }}
+      </ion-checkbox>
+    </ion-item>
+  </ion-list>
+
+</ion-content>

@@ -1,0 +1,95 @@
+.setting-button {
+  position: absolute;
+  top: 0;
+  font-size: 2rem;
+  --ion-color-base: var(--ion-color-light-shade) !important;
+}
+
+.login-container {
+  display: flex;
+  height: 100vh;
+  width: 100%;
+}
+
+.login-image {
+  flex: 1;
+  background: url('/assets/images/login-background.jpg') center/cover no-repeat;
+}
+
+.login-form {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 2rem;
+  max-width: 500px;
+  margin: auto;
+}
+
+.subtitle {
+  font-size: 0.9rem;
+  color: var(--ion-color-medium);
+  margin-bottom: 1rem;
+}
+
+.input-item {
+  border-radius: 8px;
+  background: var(--ion-color-light);
+  margin-bottom: 12px;
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  text-align: center;
+  margin-top: 2rem;
+  margin-bottom: 2rem;
+}
+
+.divider::before,
+.divider::after {
+  content: '';
+  flex: 1;
+  border-bottom: 1px solid var(--ion-color-medium);
+}
+
+.divider:not(:empty)::before {
+  margin-right: .75em;
+}
+
+.divider:not(:empty)::after {
+  margin-left: .75em;
+}
+
+/* Móvil: solo formulario, imagen arriba */
+@media (max-width: 768px) {
+  .login-container {
+    flex-direction: column;
+  }
+
+  .login-image {
+    height: 200px;
+    flex: none;
+  }
+
+  .login-form {
+    flex: none;
+    padding: 1rem;
+    width: 100%;
+  }
+}
+
+.social-buttons {
+  display: flex;
+  gap: 10px;
+  /* espacio entre botones */
+  justify-content: center;
+  /* centrarlos horizontalmente */
+}
+
+.social-buttons ion-button {
+  flex: 1;
+  /* que ambos ocupen el mismo espacio */
+  max-width: 200px;
+  /* opcional: limitar el tamaño */
+}
